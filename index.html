@@ -2,162 +2,260 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06080f">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 <title>AI Asia Summit 2026 – Team Debrief</title>
 <style>
-:root{--bg:#06080f;--fg:#f4f6ff;--mut:#98a2c3;--glass:rgba(255,255,255,.055);--bd:rgba(255,255,255,.11);--blue:#4285f4;--red:#ea4335;--yel:#fbbc04;--grn:#34a853}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;overflow:hidden}
-.orb{position:fixed;border-radius:50%;filter:blur(110px);opacity:.38;pointer-events:none;animation:float 18s ease-in-out infinite alternate}
-.o1{width:55vmax;height:55vmax;background:#2c4fd8;top:-28vmax;left:-18vmax}
-.o2{width:45vmax;height:45vmax;background:#0f9d6a;bottom:-26vmax;right:-14vmax;animation-delay:-6s;opacity:.28}
-.o3{width:30vmax;height:30vmax;background:#d6336c;top:30vh;right:-12vmax;animation-delay:-11s;opacity:.18}
+:root{--bg:#06080f;--fg:#f4f6ff;--mut:#9aa4c6;--glass:rgba(255,255,255,.06);--bd:rgba(255,255,255,.12);--blue:#4285f4;--red:#ea4335;--yel:#fbbc04;--grn:#34a853}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{font-size:clamp(14px,calc(.55vw + .9vh + 4px),24px);height:100%}
+body{height:100%;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;overflow:hidden;position:fixed;inset:0;width:100%}
+button,input{font:inherit;color:inherit}
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+.orb{position:fixed;border-radius:50%;filter:blur(110px);pointer-events:none;animation:float 18s ease-in-out infinite alternate;z-index:0}
+.o1{width:55vmax;height:55vmax;background:#2c4fd8;top:-28vmax;left:-18vmax;opacity:.36}
+.o2{width:45vmax;height:45vmax;background:#0f9d6a;bottom:-26vmax;right:-14vmax;animation-delay:-6s;opacity:.26}
+.o3{width:30vmax;height:30vmax;background:#d6336c;top:30vh;right:-12vmax;animation-delay:-11s;opacity:.16}
 @keyframes float{to{transform:translate(4vmax,3vmax) scale(1.1)}}
-body:after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px) 0 0/30px 30px;mask-image:radial-gradient(ellipse at center,#000 30%,transparent 80%)}
-.prog{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--red),var(--yel),var(--grn));z-index:20;transition:width .4s}
-.deck{position:relative;height:100%;z-index:2}
-.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:7vh 7vw 9vh;opacity:0;pointer-events:none;transition:opacity .4s}
-.slide.on{opacity:1;pointer-events:auto}
-.slide>*{opacity:0;transform:translateY(22px);transition:opacity .6s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.2,.8,.2,1)}
+.prog{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--red),var(--yel),var(--grn));z-index:30;transition:width .4s}
+.deck{position:fixed;inset:0;z-index:2}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;padding:clamp(1.2rem,5vh,3.6rem) clamp(1.1rem,6vw,6rem) 5.6rem;overflow-y:auto;overflow-x:hidden;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s;overscroll-behavior:contain;scrollbar-width:none}
+.slide::-webkit-scrollbar{display:none}
+.slide.on{opacity:1;visibility:visible}
+.slide>:first-child{margin-top:auto}.slide>:last-child{margin-bottom:auto}
+.slide>*{flex:none;opacity:0;transform:translateY(1.4rem);transition:opacity .6s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.2,.8,.2,1)}
 .slide.on>*{opacity:1;transform:none}
-.slide.on>*:nth-child(2){transition-delay:.08s}.slide.on>*:nth-child(3){transition-delay:.16s}.slide.on>*:nth-child(4){transition-delay:.24s}
-h1,h2,h3,.big{font-family:Manrope,Inter,sans-serif}
-h1{font-size:clamp(42px,8vw,124px);line-height:.98;font-weight:800;letter-spacing:-.04em}
-h2{font-size:clamp(28px,4.2vw,64px);line-height:1.04;font-weight:800;letter-spacing:-.03em;margin-bottom:3vh}
+.slide.on>*:nth-child(2){transition-delay:.08s}.slide.on>*:nth-child(3){transition-delay:.16s}.slide.on>*:nth-child(4){transition-delay:.24s}.slide.on>*:nth-child(5){transition-delay:.3s}
+h1,h2,h3,.big,.quote{font-family:Manrope,Inter,sans-serif}
+h1{font-size:clamp(2.7rem,7.2vw,7.4rem);line-height:.98;font-weight:800;letter-spacing:-.04em}
+h2{font-size:clamp(1.8rem,3.5vw,3.8rem);line-height:1.06;font-weight:800;letter-spacing:-.03em;margin-bottom:1.3rem}
 .grad{background:linear-gradient(90deg,#8ab4f8,#c58af9 45%,#ff8a80);-webkit-background-clip:text;background-clip:text;color:transparent}
-.kick{display:inline-flex;align-items:center;gap:.7em;font-size:clamp(11px,1.05vw,14px);font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-bottom:2vh}
-.kick b{width:.55em;height:.55em;border-radius:50%;background:var(--k,var(--blue));box-shadow:0 0 14px var(--k,var(--blue))}
-.lead{font-size:clamp(16px,1.9vw,28px);color:var(--mut);max-width:44ch;margin-top:3vh;line-height:1.45}
-.chips{margin-top:5vh;display:flex;gap:.8vw;flex-wrap:wrap}
-.chip{padding:.9vh 1.3vw;border-radius:99px;background:var(--glass);border:1px solid var(--bd);backdrop-filter:blur(10px);font-size:clamp(12px,1.2vw,17px);color:var(--mut)}
-.grid{display:grid;gap:1.3vw}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
-.card,.tool{position:relative;text-align:left;font:inherit;color:inherit;background:var(--glass);border:1px solid var(--bd);border-radius:20px;padding:2.2vh 1.3vw;backdrop-filter:blur(14px);transition:transform .25s,border-color .25s,box-shadow .25s,background .25s;overflow:hidden}
-.card h3,.tool h3{font-size:clamp(16px,1.8vw,26px);font-weight:800;letter-spacing:-.01em}
-.card p,.tool p{font-size:clamp(12px,1.2vw,17px);color:var(--mut);line-height:1.35;margin-top:.5vh}
-.card .lb{font-size:clamp(10px,.9vw,12px);font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--c1,var(--blue));margin-bottom:.8vh}
-.tool,.card.go{cursor:pointer}
-.tool:hover,.card.go:hover{transform:translateY(-6px);border-color:var(--c1,var(--blue));box-shadow:0 18px 50px -12px var(--c1,var(--blue));background:rgba(255,255,255,.085)}
-.tool:before{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 0 0,var(--c1),transparent 55%);opacity:.14;pointer-events:none}
-.tool{display:flex;gap:1vw;align-items:center;min-height:14vh}
-.tool .tx{flex:1;position:relative}
-.tool .arr{position:absolute;right:1vw;top:1.4vh;font-size:12px;color:var(--mut);opacity:0;transition:.25s}
+.kick{display:inline-flex;align-items:center;gap:.7em;font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-bottom:1rem}
+.kick b{width:.6em;height:.6em;border-radius:50%;background:var(--k,var(--blue));box-shadow:0 0 14px var(--k,var(--blue))}
+.lead{font-size:clamp(1.05rem,1.8vw,1.9rem);color:var(--mut);max-width:42ch;margin-top:1.3rem;line-height:1.45}
+.chips{margin-top:1.8rem;display:flex;gap:.6rem;flex-wrap:wrap}
+.chip{padding:.5rem .95rem;border-radius:99px;background:var(--glass);border:1px solid var(--bd);backdrop-filter:blur(10px);font-size:.85rem;color:var(--mut)}
+.grid{display:grid;gap:clamp(.7rem,1.3vw,1.2rem)}
+.ga{grid-template-columns:repeat(auto-fit,minmax(min(100%,13.5rem),1fr))}
+.gt{grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr))}
+.gw{grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr))}
+.card,.tool{position:relative;text-align:left;background:var(--glass);border:1px solid var(--bd);border-radius:1.2rem;padding:1.1rem 1.1rem;backdrop-filter:blur(14px);transition:transform .25s,border-color .25s,box-shadow .25s,background .25s;overflow:hidden;transform-style:preserve-3d}
+.card h3,.tool h3{font-size:clamp(1.05rem,1.45vw,1.55rem);font-weight:800;letter-spacing:-.01em;line-height:1.15}
+.card p,.tool p{font-size:.88rem;color:var(--mut);line-height:1.4;margin-top:.3rem}
+.card .lb{font-size:.66rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--c1,var(--blue));margin:.9rem 0 .35rem}
+.tool,.go{cursor:pointer}
+.tool:before,.go:before{content:"";position:absolute;inset:0;background:radial-gradient(18rem circle at var(--mx,0%) var(--my,0%),color-mix(in srgb,var(--c1) 38%,transparent),transparent 60%);opacity:.18;transition:opacity .3s;pointer-events:none}
+.tool:hover:before,.go:hover:before{opacity:.65}
+.tool:hover,.go:hover{border-color:var(--c1,var(--blue));box-shadow:0 18px 50px -14px var(--c1,var(--blue));background:rgba(255,255,255,.09)}
+.tool:active,.go:active{transform:scale(.97)}
+.tool{display:flex;gap:1rem;align-items:center;min-height:5.6rem}
+.tool .tx{flex:1;position:relative;min-width:0}
+.tool .arr{position:absolute;right:.8rem;top:.6rem;font-size:.7rem;color:var(--mut);opacity:0;transition:.25s}
 .tool:hover .arr{opacity:1;color:var(--c1)}
-.tool.seen:after{content:"✓";position:absolute;right:.9vw;bottom:1vh;font-size:12px;color:var(--c1)}
-.logo{flex:none;width:clamp(44px,5.4vw,80px);height:clamp(44px,5.4vw,80px);border-radius:22%;display:grid;place-items:center;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 8px 24px -6px var(--c1);color:#fff;position:relative}
+.tool.seen:after{content:"✓";position:absolute;right:.8rem;bottom:.55rem;font-size:.8rem;font-weight:700;color:var(--c1)}
+.logo{flex:none;width:clamp(3.2rem,5vw,5.2rem);height:clamp(3.2rem,5vw,5.2rem);border-radius:24%;display:grid;place-items:center;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 8px 24px -8px var(--c1);color:#fff;position:relative}
+.logo.img{background:#fff;box-shadow:0 8px 26px -10px var(--c1),0 0 0 2px color-mix(in srgb,var(--c1) 55%,transparent)}
+.logo.img>img{width:70%;height:70%;object-fit:contain;border-radius:12%}
+.logo.img.full>img{width:100%;height:100%;border-radius:24%;object-fit:cover}
 .logo svg{width:56%;height:56%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.hint{display:inline-flex;align-items:center;gap:.6em;padding:.7vh 1.1vw;border-radius:99px;font-size:clamp(11px,1.1vw,15px);color:var(--fg);background:rgba(66,133,244,.16);border:1px solid rgba(66,133,244,.4);margin-left:1.2vw;vertical-align:middle;letter-spacing:0;font-family:Inter,sans-serif;font-weight:500;animation:pulse 2.4s infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(66,133,244,0)}0%{box-shadow:0 0 0 0 rgba(66,133,244,.4)}}
-.tools{display:grid;gap:1.2vw}
-.split{display:grid;grid-template-columns:1fr 1.25fr;gap:4vw;align-items:center}
-.big{font-size:clamp(80px,15vw,230px);font-weight:800;line-height:.88;letter-spacing:-.05em}
-.quote{font-family:Manrope;font-size:clamp(24px,3.6vw,54px);font-weight:700;line-height:1.15;letter-spacing:-.02em;max-width:22ch}
-.hero{display:flex;gap:2vw;align-items:center}
-.hero .logo{width:clamp(90px,12vw,170px)}
-.list{list-style:none;display:grid;gap:2vh;max-width:40ch}
-.list li{font-size:clamp(16px,2.1vw,30px);font-weight:500;line-height:1.3;padding-left:1.6em;position:relative}
-.list li:before{content:"";position:absolute;left:0;top:.4em;width:.7em;height:.7em;border-radius:50%;background:linear-gradient(135deg,#8ab4f8,#ff8a80)}
-.hud{position:fixed;bottom:2.4vh;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:0 2.6vw;z-index:20;font-size:12px;color:var(--mut)}
-.hud button{background:var(--glass);border:1px solid var(--bd);color:var(--fg);border-radius:99px;padding:.8vh 1.2vw;cursor:pointer;font:inherit;backdrop-filter:blur(10px)}
-.hud button:hover{background:rgba(255,255,255,.14)}
-.dots{display:flex;gap:6px}.dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.2);cursor:pointer;transition:.3s}.dots i.on{background:#fff;width:20px;border-radius:6px}
+.logo .bdg{position:absolute;right:-.35rem;bottom:-.35rem;width:44%;height:44%;border-radius:50%;background:linear-gradient(135deg,var(--c1),var(--c2));display:grid;place-items:center;border:2px solid #0b0f1c}
+.logo .bdg svg{width:62%;height:62%;stroke-width:2.2}
+.hint{display:inline-flex;align-items:center;gap:.5em;padding:.3em .8em;border-radius:99px;font:500 .72rem Inter,sans-serif;letter-spacing:0;color:var(--fg);background:rgba(66,133,244,.18);border:1px solid rgba(66,133,244,.45);margin-left:.8rem;vertical-align:middle;animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(66,133,244,.45)}70%,100%{box-shadow:0 0 0 .8rem rgba(66,133,244,0)}}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:clamp(1.2rem,3.5vw,3.5rem);align-items:center}
+.big{font-size:clamp(4rem,12vw,13rem);font-weight:800;line-height:.9;letter-spacing:-.05em}
+.quote{font-size:clamp(1.6rem,3.6vw,4rem);font-weight:700;line-height:1.15;letter-spacing:-.02em;max-width:22ch}
+.hero{display:flex;gap:1.5rem;align-items:center;justify-content:center}
+.hero .logo{width:clamp(6rem,14vw,13rem)}
+.list{list-style:none;display:grid;gap:1.1rem;max-width:40ch}
+.list li{font-size:clamp(1.05rem,1.9vw,2rem);font-weight:500;line-height:1.3;padding-left:1.5em;position:relative}
+.list li:before{content:"";position:absolute;left:0;top:.42em;width:.65em;height:.65em;border-radius:50%;background:linear-gradient(135deg,#8ab4f8,#ff8a80)}
+.stat{font:800 clamp(2rem,4vw,4rem) Manrope,sans-serif;letter-spacing:-.03em}
+/* floating logo bubbles */
+.bub{display:flex;gap:.9rem;margin-top:2rem;flex-wrap:wrap}
+.bub .logo{width:clamp(2.8rem,4.2vw,4.4rem);animation:bob 4s ease-in-out infinite;cursor:pointer}
+.bub .logo:nth-child(2){animation-delay:-.7s}.bub .logo:nth-child(3){animation-delay:-1.4s}.bub .logo:nth-child(4){animation-delay:-2.1s}.bub .logo:nth-child(5){animation-delay:-2.8s}
+@keyframes bob{50%{transform:translateY(-.55rem) rotate(4deg)}}
+/* cyclone */
+.cy{display:grid;gap:clamp(.6rem,2vh,1.4rem);justify-items:center;text-align:center}
+.cy svg{width:clamp(7rem,min(24vw,28vh),16rem);height:auto;transition:transform .5s cubic-bezier(.2,.8,.2,1),filter .5s;overflow:visible}
+.cy svg g{transform-origin:50px 50px;animation:spin var(--sp,6s) linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cy .day{font:800 clamp(1.6rem,3.4vw,3.2rem) Manrope,sans-serif;letter-spacing:-.02em}
+.cy .msg{color:var(--mut);font-size:clamp(.95rem,1.5vw,1.5rem);min-height:2.6em;max-width:34ch}
+input[type=range]{-webkit-appearance:none;appearance:none;width:min(34rem,100%);height:.7rem;border-radius:99px;background:linear-gradient(90deg,var(--yel),var(--red));outline:none;touch-action:pan-y}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:2rem;height:2rem;border-radius:50%;background:#fff;box-shadow:0 0 0 .4rem rgba(251,188,4,.35),0 4px 14px rgba(0,0,0,.5);cursor:grab}
+input[type=range]::-moz-range-thumb{width:2rem;height:2rem;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 .4rem rgba(251,188,4,.35)}
+.ticks{display:flex;justify-content:space-between;width:min(34rem,100%);font-size:.72rem;color:var(--mut)}
+/* explorer */
+.ex-top{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;margin-bottom:1.1rem}
+.ex-top input[type=search]{flex:1 1 12rem;min-width:0;padding:.75rem 1.1rem;border-radius:99px;background:var(--glass);border:1px solid var(--bd);outline:none;font-size:1rem;-webkit-appearance:none}
+.ex-top input[type=search]:focus{border-color:var(--blue);box-shadow:0 0 0 .25rem rgba(66,133,244,.25)}
+.fl{display:flex;gap:.5rem;flex-wrap:wrap}
+.fl button{padding:.5rem .95rem;border-radius:99px;background:var(--glass);border:1px solid var(--bd);cursor:pointer;font-size:.8rem;color:var(--mut);transition:.2s}
+.fl button.on{background:#fff;color:#0b0f1c;border-color:#fff;font-weight:600}
+.mini{min-height:4.4rem;padding:.8rem}
+.mini .logo{width:2.8rem}
+.mini h3{font-size:.95rem}
+.mini p{font-size:.76rem}
+.none{color:var(--mut);padding:2rem;text-align:center}
+/* quiz */
+.qz{max-width:46rem}
+.qz .q{font:700 clamp(1.3rem,2.6vw,2.6rem) Manrope,sans-serif;letter-spacing:-.02em;margin-bottom:1.2rem;line-height:1.15}
+.qz .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.7rem}
+.opt{display:flex;gap:.7rem;align-items:center;padding:.7rem .9rem;border-radius:1rem;background:var(--glass);border:1px solid var(--bd);cursor:pointer;text-align:left;transition:.2s;font-weight:600;font-size:.95rem}
+.opt .logo{width:2.4rem}
+.opt:hover{border-color:#fff}
+.opt.ok{background:rgba(52,168,83,.25);border-color:var(--grn);animation:pop .4s}
+.opt.no{background:rgba(234,67,53,.22);border-color:var(--red);animation:shake .4s}
+@keyframes pop{50%{transform:scale(1.06)}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.qz .bar{height:.35rem;border-radius:9px;background:rgba(255,255,255,.12);margin-bottom:1.1rem;overflow:hidden}
+.qz .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--grn));transition:width .4s}
+.qz .fb{margin-top:1rem;min-height:2.6em;color:var(--mut);font-size:.95rem}
+.score{font:800 clamp(3rem,9vw,8rem) Manrope;letter-spacing:-.05em}
+.btn{margin-top:1.2rem;padding:.75rem 1.4rem;border-radius:99px;border:0;background:#fff;color:#0b0f1c;font-weight:700;cursor:pointer}
+/* HUD */
+.hud{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.6rem clamp(.8rem,2.4vw,2rem) calc(.7rem + env(safe-area-inset-bottom));z-index:30;font-size:.75rem;color:var(--mut);background:linear-gradient(transparent,rgba(6,8,15,.85) 55%)}
+.hud button{background:var(--glass);border:1px solid var(--bd);color:var(--fg);border-radius:99px;min-width:2.8rem;height:2.8rem;cursor:pointer;backdrop-filter:blur(10px);display:grid;place-items:center}
+.hud button:hover{background:rgba(255,255,255,.16)}
+.ring{display:flex;align-items:center;gap:.5rem;cursor:pointer;border-radius:99px;padding:.2rem .7rem .2rem .2rem;background:var(--glass);border:1px solid var(--bd)}
+.ring svg{width:2.2rem;height:2.2rem;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:4}
+.ring .tr{stroke:rgba(255,255,255,.15)}.ring .pr{stroke:var(--grn);stroke-linecap:round;transition:stroke-dashoffset .5s}
+.dots{display:flex;gap:6px;align-items:center}.dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.22);cursor:pointer;transition:.3s}.dots i.on{background:#fff;width:20px;border-radius:6px}
+.cnt{display:none;font-variant-numeric:tabular-nums}
+.timer{font-variant-numeric:tabular-nums;min-width:2.6rem;text-align:center}
+.nv{display:flex;gap:.5rem}
 /* modal */
-.ov{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(3,5,10,.7);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .25s}
+.ov{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:rgba(3,5,10,.72);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .25s}
 .ov.on{opacity:1;pointer-events:auto}
-.mod{width:min(720px,92vw);border-radius:28px;padding:4vh 2.6vw;background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.04)),#0d1120;border:1px solid var(--bd);box-shadow:0 40px 120px -20px var(--c1);transform:translateY(24px) scale(.96);transition:transform .35s cubic-bezier(.2,.8,.2,1);position:relative}
+.mod{width:min(44rem,92vw);max-height:88dvh;overflow:auto;border-radius:1.8rem;padding:2rem 1.8rem 1.6rem;background:linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.04)),#0d1120;border:1px solid var(--bd);box-shadow:0 40px 120px -20px var(--c1);transform:translateY(1.5rem) scale(.96);transition:transform .35s cubic-bezier(.2,.8,.2,1);position:relative}
 .ov.on .mod{transform:none}
-.mod .top{display:flex;gap:1.4vw;align-items:center;margin-bottom:3vh}
-.mod .logo{width:clamp(64px,7vw,96px);height:clamp(64px,7vw,96px)}
-.mod h3{font-size:clamp(26px,3.2vw,44px);font-weight:800;letter-spacing:-.02em}
-.mod .pill{display:inline-block;margin-top:.6vh;padding:.4vh .9vw;border-radius:99px;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--c1);border:1px solid var(--c1)}
-.mod .lbl{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:.8vh}
-.mod .what{font-size:clamp(16px,1.7vw,23px);line-height:1.5}
-.mod .kn{margin-top:3vh;padding:1.6vh 1.2vw;border-radius:14px;background:rgba(255,255,255,.06);border-left:3px solid var(--c1);font-size:clamp(14px,1.4vw,19px)}
-.mod .nav{display:flex;justify-content:space-between;margin-top:3.5vh;color:var(--mut);font-size:13px}
-.mod .nav button,.mod .x{background:var(--glass);border:1px solid var(--bd);color:var(--fg);border-radius:99px;padding:.8vh 1.2vw;cursor:pointer;font:inherit}
-.mod .x{position:absolute;right:1.4vw;top:2vh;padding:.5vh .9vw}
-@media(max-width:800px){.g2,.g3,.g4,.split{grid-template-columns:1fr 1fr}.slide{overflow:auto;justify-content:flex-start;padding-top:8vh}}
+.mod .top{display:flex;gap:1.1rem;align-items:center;margin-bottom:1.4rem;padding-right:3rem}
+.mod .logo{width:clamp(4.2rem,7vw,6.4rem)}
+.mod h3{font-size:clamp(1.5rem,3vw,2.8rem);font-weight:800;letter-spacing:-.02em;line-height:1.05}
+.pill{display:inline-block;margin-top:.5rem;padding:.25rem .7rem;border-radius:99px;font-size:.66rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--c1);border:1px solid var(--c1)}
+.by{display:block;margin-top:.45rem;font-size:.78rem;color:var(--mut)}
+.mod .lbl{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:.5rem}
+.mod .what{font-size:clamp(1rem,1.5vw,1.45rem);line-height:1.55}
+.mod .kn{margin-top:1.3rem;padding:.9rem 1rem;border-radius:.9rem;background:rgba(255,255,255,.07);border-left:3px solid var(--c1);font-size:.95rem}
+.mod .nav{display:flex;justify-content:space-between;align-items:center;margin-top:1.6rem;color:var(--mut);font-size:.8rem}
+.mod .nav button,.mod .x{background:var(--glass);border:1px solid var(--bd);border-radius:99px;padding:.6rem 1.1rem;cursor:pointer}
+.mod .x{position:absolute;right:1.1rem;top:1.1rem;padding:.5rem .8rem}
+.mod .grab{display:none}
+#cf{position:fixed;inset:0;z-index:60;pointer-events:none}
+.toast{position:fixed;left:50%;top:1.2rem;transform:translate(-50%,-6rem);z-index:70;padding:.8rem 1.4rem;border-radius:99px;background:#fff;color:#0b0f1c;font-weight:700;box-shadow:0 12px 40px rgba(0,0,0,.5);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.toast.on{transform:translate(-50%,0)}
+/* mobile */
+@media(max-width:640px){
+  .dots{display:none}.cnt{display:block}
+  .ov{align-items:flex-end}
+  .mod{width:100%;max-height:86dvh;border-radius:1.6rem 1.6rem 0 0;padding:1.6rem 1.3rem calc(1.4rem + env(safe-area-inset-bottom));transform:translateY(100%)}
+  .mod .grab{display:block;width:3rem;height:.3rem;border-radius:9px;background:rgba(255,255,255,.3);margin:-.6rem auto 1rem}
+  .hint{display:block;margin:.6rem 0 0;width:max-content}
+  .timer{display:none}
+  .hero{justify-content:flex-start}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<canvas id="bg"></canvas>
 <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
 <div class="prog" id="bar"></div>
 <main class="deck" id="deck">
 
-<!-- 1 -->
 <section class="slide on" data-id="title">
   <span class="kick"><b></b>Team debrief</span>
   <h1>AI Asia<br><span class="grad">Summit 2026</span></h1>
-  <p class="lead">“AI the Multiplier” — what I saw, and everything Google showed. Click the cards to explore.</p>
-  <div class="chips"><span class="chip">12 Nov 2026</span><span class="chip">Cinnamon Grand, Colombo</span><span class="chip">SLASSCOM</span></div>
+  <p class="lead">“AI the Multiplier” — what I saw, and everything Google showed. Tap the cards to explore.</p>
+  <div><div class="chips"><span class="chip">12 Nov 2026</span><span class="chip">Cinnamon Grand, Colombo</span><span class="chip">SLASSCOM</span></div>
+  <div class="bub" id="bub"></div></div>
 </section>
 
-<!-- 2 agenda -->
 <section class="slide" data-id="day">
   <span class="kick"><b></b>The day</span>
-  <h2>8 sessions. <span class="grad">Click to jump.</span></h2>
-  <div class="grid g4" id="agenda"></div>
+  <h2>8 sessions. <span class="grad">Tap to jump.</span></h2>
+  <div class="grid ga" id="agenda"></div>
 </section>
 
-<!-- 3 AWS -->
 <section class="slide" data-id="aws">
   <span class="kick" style="--k:#ff9900"><b></b>Opening keynote · AWS</span>
   <div class="split">
-    <div class="hero"><div class="logo" style="--c1:#ff9900;--c2:#ffcf66" data-svg="cloud"></div></div>
+    <div class="hero"><div class="logo img full" style="--c1:#ff9900;--c2:#ffcf66"><img src="assets/logos/aws.png" alt="AWS"></div></div>
     <div><h2>It’s all about <span class="grad">data</span></h2>
     <p class="lead" style="margin-top:0">The keynote speaker from AWS: data, and what you can do with it on cloud services.</p></div>
   </div>
 </section>
 
-<!-- 4 UoC -->
 <section class="slide" data-id="uoc">
   <span class="kick" style="--k:#fbbc04"><b></b>University of Colombo · Faculty of Medicine</span>
-  <p class="quote">So much medical data… <span class="grad">waiting for people to collaborate</span> and build useful applications.</p>
-  <div class="chips"><span class="chip">Healthcare data</span><span class="chip">Open to collaboration</span><span class="chip">Opportunity for us</span></div>
-</section>
-
-<!-- 5 Google intro -->
-<section class="slide" data-id="google">
-  <span class="kick" style="--k:#4285f4"><b></b>Keynote · Google · our focus</span>
-  <h2>What Google <span class="grad">showed</span></h2>
-  <div class="grid g4" id="gintro"></div>
-</section>
-
-<!-- 6 research -->
-<section class="slide" data-id="research">
-  <span class="kick" style="--k:#4285f4"><b></b>Google · 1 of 4</span>
-  <h2>Research &amp; build <span class="hint">👆 tap a tool</span></h2>
-  <div class="tools g3 grid" data-group="research"></div>
-</section>
-
-<!-- 7 genomics -->
-<section class="slide" data-id="genomics">
-  <span class="kick" style="--k:#34a853"><b></b>Google · 2 of 4</span>
-  <h2>Genomics &amp; life science <span class="hint">👆 tap a tool</span></h2>
-  <div class="tools g3 grid" data-group="genomics"></div>
-</section>
-
-<!-- 8 earth sys -->
-<section class="slide" data-id="earthsys">
-  <span class="kick" style="--k:#ea4335"><b></b>Google · 3 of 4</span>
-  <h2>Earth, people &amp; chips <span class="hint">👆 tap a tool</span></h2>
-  <div class="tools g2 grid" data-group="earthsys"></div>
-</section>
-
-<!-- 9 earth apps -->
-<section class="slide" data-id="earthapps">
-  <span class="kick" style="--k:#fbbc04"><b></b>Google · 4 of 4</span>
-  <h2>AI for weather &amp; Earth <span class="hint">👆 tap</span></h2>
   <div class="split">
-    <div class="hero" style="flex-direction:column;align-items:flex-start;gap:2vh">
-      <div class="big grad" style="font-size:clamp(60px,9.5vw,150px);white-space:nowrap">5 days</div>
-      <p class="lead" style="margin-top:0">Cyclone <b>Melissa</b> predicted 5 days in advance.</p>
-    </div>
-    <div class="tools g2 grid" data-group="earthapps"></div>
+    <div class="hero"><div class="logo img" style="--c1:#fbbc04;--c2:#ffe082"><img src="assets/logos/colombo.png" alt="University of Colombo"></div></div>
+    <div><p class="quote">So much medical data… <span class="grad">waiting for people to collaborate</span> and build useful applications.</p>
+    <div class="chips"><span class="chip">Healthcare data</span><span class="chip">Open to collaboration</span><span class="chip">Opportunity for us</span></div></div>
   </div>
 </section>
 
-<!-- 10 agentic -->
+<section class="slide" data-id="google">
+  <span class="kick" style="--k:#4285f4"><b></b>Keynote · Google · our focus</span>
+  <h2>What Google <span class="grad">showed</span></h2>
+  <div class="grid ga" id="gintro"></div>
+</section>
+
+<section class="slide" data-id="research">
+  <span class="kick" style="--k:#4285f4"><b></b>Google · 1 of 4</span>
+  <h2>Research &amp; build <span class="hint">👆 tap a tool</span></h2>
+  <div class="grid gt tools" data-group="research"></div>
+</section>
+
+<section class="slide" data-id="genomics">
+  <span class="kick" style="--k:#34a853"><b></b>Google · 2 of 4</span>
+  <h2>Genomics &amp; life science <span class="hint">👆 tap a tool</span></h2>
+  <div class="grid gt tools" data-group="genomics"></div>
+</section>
+
+<section class="slide" data-id="earthsys">
+  <span class="kick" style="--k:#ea4335"><b></b>Google · 3 of 4</span>
+  <h2>Earth, people &amp; chips <span class="hint">👆 tap a tool</span></h2>
+  <div class="grid gw tools" data-group="earthsys"></div>
+</section>
+
+<section class="slide" data-id="earthapps">
+  <span class="kick" style="--k:#fbbc04"><b></b>Google · 4 of 4</span>
+  <h2>AI for weather &amp; Earth <span class="hint">👆 tap</span></h2>
+  <div class="grid gt tools" data-group="earthapps"></div>
+</section>
+
+<section class="slide" data-id="cyclone">
+  <span class="kick" style="--k:#ea4335"><b></b>Google · AI for weather</span>
+  <div class="cy">
+    <h2 style="margin:0">Cyclone <span class="grad">Melissa</span> — predicted 5 days ahead</h2>
+    <svg viewBox="0 0 100 100" id="cysvg"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbbc04"/><stop offset="1" stop-color="#ea4335"/></linearGradient></defs>
+      <g fill="none" stroke="url(#cg)" stroke-linecap="round"><path d="M50 50m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0" stroke-width="3"/><path d="M50 40a10 10 0 1 1-10 10" stroke-width="4"/><path d="M50 28a22 22 0 1 1-22 22" stroke-width="4.5" opacity=".85"/><path d="M50 14a36 36 0 1 1-36 36" stroke-width="5" opacity=".6"/><path d="M50 4a46 46 0 0 1 46 46" stroke-width="3" opacity=".35"/></g></svg>
+    <div class="day" id="cyday">5 days before</div>
+    <input type="range" id="cyr" min="0" max="5" step="1" value="0" aria-label="Days before the cyclone">
+    <div class="ticks"><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span><span>0</span></div>
+    <div class="msg" id="cymsg"></div>
+  </div>
+</section>
+
+<section class="slide" data-id="explorer">
+  <span class="kick" style="--k:#c58af9"><b></b>Explorer</span>
+  <h2>Every tool, <span class="grad">one place</span></h2>
+  <div>
+    <div class="ex-top"><input type="search" id="q" placeholder="Search tools…" autocomplete="off" aria-label="Search tools"><div class="fl" id="fl"></div></div>
+    <div class="grid gt" id="exg"></div>
+  </div>
+</section>
+
+<section class="slide" data-id="quiz">
+  <span class="kick" style="--k:#34a853"><b></b>Quick quiz</span>
+  <div class="qz" id="quiz"></div>
+</section>
+
 <section class="slide" data-id="agentic">
   <span class="kick" style="--k:#34a853"><b></b>Session</span>
   <div class="split">
@@ -167,7 +265,6 @@ h2{font-size:clamp(28px,4.2vw,64px);line-height:1.04;font-weight:800;letter-spac
   </div>
 </section>
 
-<!-- 11 governance -->
 <section class="slide" data-id="gov">
   <span class="kick" style="--k:#ea4335"><b></b>Panel discussion</span>
   <div class="split">
@@ -177,28 +274,25 @@ h2{font-size:clamp(28px,4.2vw,64px);line-height:1.04;font-weight:800;letter-spac
   </div>
 </section>
 
-<!-- 12 breakouts -->
 <section class="slide" data-id="breakouts">
   <span class="kick" style="--k:#fbbc04"><b></b>Breakout sessions</span>
   <h2>Three <span class="grad">industry tracks</span></h2>
-  <div class="grid g3">
-    <div class="card"><div class="logo" style="--c1:#4285f4;--c2:#8ab4f8;margin-bottom:2vh" data-svg="bank"></div><h3>Banking &amp; Finance</h3></div>
-    <div class="card"><div class="logo" style="--c1:#ea4335;--c2:#ff8a80;margin-bottom:2vh" data-svg="health"></div><h3>Healthcare &amp; Life Sciences</h3></div>
-    <div class="card"><div class="logo" style="--c1:#fbbc04;--c2:#ffe082;margin-bottom:2vh;color:#2b2100" data-svg="factory"></div><h3>Manufacturing &amp; Supply Chain / Logistics</h3></div>
+  <div class="grid gt">
+    <div class="card"><div class="logo" style="--c1:#4285f4;--c2:#8ab4f8" data-svg="bank"></div><div class="lb">Track 1</div><h3>Banking &amp; Finance</h3></div>
+    <div class="card"><div class="logo" style="--c1:#ea4335;--c2:#ff8a80" data-svg="health"></div><div class="lb">Track 2</div><h3>Healthcare &amp; Life Sciences</h3></div>
+    <div class="card"><div class="logo" style="--c1:#fbbc04;--c2:#ffe082;color:#2b2100" data-svg="factory"></div><div class="lb">Track 3</div><h3>Manufacturing &amp; Supply Chain / Logistics</h3></div>
   </div>
 </section>
 
-<!-- 13 culture + 2027 -->
 <section class="slide" data-id="culture">
   <span class="kick" style="--k:#4285f4"><b></b>Final sessions</span>
   <h2>People first, <span class="grad">then 2027</span></h2>
-  <div class="grid g2">
-    <div class="card"><div class="logo" style="--c1:#4285f4;--c2:#8ab4f8;margin-bottom:2vh" data-svg="people"></div><h3>Building an AI-ready culture</h3></div>
-    <div class="card"><div class="logo" style="--c1:#34a853;--c2:#7be495;margin-bottom:2vh" data-svg="trend"></div><h3>What to expect in 2027</h3></div>
+  <div class="grid gt">
+    <div class="card"><div class="logo" style="--c1:#4285f4;--c2:#8ab4f8" data-svg="people"></div><div class="lb">Session</div><h3>Building an AI-ready culture</h3></div>
+    <div class="card"><div class="logo" style="--c1:#34a853;--c2:#7be495" data-svg="trend"></div><div class="lb">Closer</div><h3>What to expect in 2027</h3></div>
   </div>
 </section>
 
-<!-- 14 actions -->
 <section class="slide" data-id="act">
   <span class="kick"><b></b>Try this week</span>
   <h2>What <span class="grad">we can do</span></h2>
@@ -209,20 +303,24 @@ h2{font-size:clamp(28px,4.2vw,64px);line-height:1.04;font-weight:800;letter-spac
   </ul>
 </section>
 
-<!-- 15 close -->
 <section class="slide" data-id="end">
   <span class="kick"><b></b>Thank you</span>
   <h1>AI is a<br><span class="grad">multiplier.</span></h1>
-  <p class="lead">Questions? Notes and links to follow.</p>
+  <div><p class="lead" id="endmsg">Questions? Notes and links to follow.</p><button class="btn" id="toex">Explore all tools →</button></div>
 </section>
 
 </main>
 
 <div class="ov" id="ov"><div class="mod" id="mod"></div></div>
-<div class="hud"><span id="t">0:00</span><span class="dots" id="dots"></span><span><button id="p">◀</button> <button id="n">▶</button></span></div>
+<canvas id="cf"></canvas><div class="toast" id="toast"></div>
+<div class="hud">
+  <div class="ring" id="ring" title="Tools explored"><svg viewBox="0 0 36 36"><circle class="tr" cx="18" cy="18" r="15"/><circle class="pr" id="pr" cx="18" cy="18" r="15" stroke-dasharray="94.2" stroke-dashoffset="94.2"/></svg><span id="rc">0/18</span></div>
+  <span class="dots" id="dots"></span><span class="cnt" id="c"></span><span class="timer" id="t">0:00</span>
+  <span class="nv"><button id="p" aria-label="Previous">◀</button><button id="n" aria-label="Next">▶</button></span>
+</div>
 
 <script>
-/* inline icon set (original glyphs) */
+/* ---------- icons (fallback glyphs / badges) ---------- */
 const IC={
 cloud:'<path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 11a3.5 3.5 0 0 0 1 7z"/>',
 notebook:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/>',
@@ -248,78 +346,162 @@ scale:'<path d="M12 3v18M6 21h12M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 
 bank:'<path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"/>',
 health:'<path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/><path d="M7 12h3l1.5-3 2 5 1.5-2H17"/>',
 factory:'<path d="M3 21V10l6 4v-4l6 4V6h4v15zM7 21v-3h3v3"/>',
-trend:'<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>',
-db:'<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
-cyc:'<path d="M12 8a4 4 0 1 1-4 4M12 4a8 8 0 1 1-8 8M12 20a8 8 0 0 0 8-8"/><circle cx="12" cy="12" r="1"/>'
+trend:'<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>'
 };
 const svg=k=>`<svg viewBox="0 0 24 24">${IC[k]}</svg>`;
+const L=n=>`assets/logos/${n}.png`;
 
-/* tool data */
+/* ---------- data ---------- */
 const B=['#4285f4','#8ab4f8'],G=['#34a853','#7be495'],R=['#ea4335','#ff9e80'],Y=['#f9ab00','#ffe082'];
 const T={
-notebook:{n:'Gemini Notebook',g:'Research & build',c:B,i:'notebook',s:'Research with your sources',w:'A notebook-style research assistant powered by Gemini. Add your documents and notes, then ask questions, summarise and get answers grounded in your own material.'},
-cosci:{n:'AI Co-scientist',g:'Research & build',c:B,i:'flask',s:'Hypotheses on tap',w:'A multi-agent system built on Gemini that acts as a virtual research collaborator: it generates, debates and ranks scientific hypotheses and research plans.'},
-anti:{n:'Antigravity',g:'Research & build',c:B,i:'anti',s:'Agent-first coding',w:'Google’s agent-first development environment. AI agents plan, write, run and verify code across the editor, terminal and browser while you supervise.'},
-fold:{n:'AlphaFold',g:'Genomics & life science',c:G,i:'fold',s:'Protein structures',w:'Predicts the 3D structure of a protein from its amino-acid sequence. It transformed biology and earned a Nobel Prize in Chemistry (2024).'},
-agenome:{n:'AlphaGenome',g:'Genomics & life science',c:G,i:'dna',s:'DNA changes → effects',w:'Predicts how changes in DNA sequence, including in the non-coding regions, affect gene regulation and other molecular processes.'},
-miss:{n:'AlphaMissense',g:'Genomics & life science',c:G,i:'miss',s:'Harmful mutations',w:'Classifies missense genetic variants as likely benign or likely pathogenic, helping researchers prioritise which mutations may cause disease.'},
-dvar:{n:'DeepVariant',g:'Genomics & life science',c:G,i:'variant',s:'Variant calling',w:'A deep-learning variant caller that turns raw DNA-sequencing reads into accurate lists of genetic variants.'},
-dsom:{n:'DeepSomatic',g:'Genomics & life science',c:G,i:'cell',s:'Tumour mutations',w:'Identifies somatic variants, the mutations acquired in tumour cells, from sequencing data to support cancer research.'},
-dcons:{n:'DeepConsensus',g:'Genomics & life science',c:G,i:'cons',s:'Cleaner reads',w:'Uses a transformer model to correct errors in long-read DNA sequencing data, giving more accurate reads.'},
-aearth:{n:'AlphaEarth',g:'Earth & systems',c:R,i:'globe',s:'The planet, embedded',w:'Turns satellite and geospatial data into compact embeddings of the Earth’s surface, making it easier to map and monitor land and environmental change.'},
-pop:{n:'Population Dynamics',g:'Earth & systems',c:R,i:'people',s:'How people & places interact',w:'Foundation-model approach to understanding population-scale patterns, such as how people, places and environments interact, for public-health and planning uses.'},
-eai:{n:'Earth AI',g:'Earth & systems',c:R,i:'earthai',s:'Geospatial reasoning',w:'A family of geospatial AI models combined with Gemini reasoning, so questions about imagery, population and environment can be answered together.'},
-achip:{n:'AlphaChip',g:'Earth & systems',c:R,i:'chip',s:'AI-designed chips',w:'Uses reinforcement learning to design chip floorplans, the layout of components on a chip. It has been used in Google’s own AI accelerators.'},
-agri:{n:'AI for Agriculture',g:'AI for Earth',c:Y,i:'leaf',s:'APIs available',w:'AI-powered insights for farming and land use, made available to developers through APIs.',k:'Keynote note: APIs are available to build on.'},
-wx:{n:'AI for Weather',g:'AI for Earth',c:Y,i:'wx',s:'WeatherNext 3 model',w:'Google’s AI weather-forecasting model family. The latest generation, WeatherNext 3, produces fast, high-accuracy forecasts.',k:'Keynote note: it predicted Cyclone Melissa 5 days in advance.'},
-flood:{n:'Flood Hub',g:'AI for Earth',c:Y,i:'wave',s:'Flood forecasts',w:'Flood forecasting and early-warning information from Google, to help communities and responders prepare.'},
-fire:{n:'Wildfire',g:'AI for Earth',c:Y,i:'fire',s:'Accurate to 25 m²',w:'Detects and tracks wildfires from satellite data to support faster response.',k:'Keynote note: accurate down to a 25 m² area.'},
-air:{n:'Air quality',g:'AI for Earth',c:Y,i:'air',s:'Local air data',w:'Detailed, location-level air-quality information, available to build into apps and services.'}
+notebook:{n:'Gemini Notebook',g:'Research & build',c:B,i:'notebook',l:'notebooklm',by:'Google',s:'Research with your sources',w:'A notebook-style research assistant powered by Gemini. Add your documents and notes, then ask questions, summarise and get answers grounded in your own material.'},
+cosci:{n:'AI Co-scientist',g:'Research & build',c:B,i:'flask',l:'google',by:'Google',s:'Hypotheses on tap',w:'A multi-agent system built on Gemini that acts as a virtual research collaborator: it generates, debates and ranks scientific hypotheses and research plans.'},
+anti:{n:'Antigravity',g:'Research & build',c:B,i:'anti',l:'antigravity',by:'Google',s:'Agent-first coding',w:'Google’s agent-first development environment. AI agents plan, write, run and verify code across the editor, terminal and browser while you supervise.'},
+fold:{n:'AlphaFold',g:'Genomics & life science',c:G,i:'fold',l:'alphafold',by:'Google DeepMind',s:'Protein structures',w:'Predicts the 3D structure of a protein from its amino-acid sequence. It transformed biology and earned a Nobel Prize in Chemistry (2024).'},
+agenome:{n:'AlphaGenome',g:'Genomics & life science',c:G,i:'dna',l:'deepmind',by:'Google DeepMind',s:'DNA changes → effects',w:'Predicts how changes in DNA sequence, including in the non-coding regions, affect gene regulation and other molecular processes.'},
+miss:{n:'AlphaMissense',g:'Genomics & life science',c:G,i:'miss',l:'deepmind',by:'Google DeepMind',s:'Harmful mutations',w:'Classifies missense genetic variants as likely benign or likely pathogenic, helping researchers prioritise which mutations may cause disease.'},
+dvar:{n:'DeepVariant',g:'Genomics & life science',c:G,i:'variant',l:'google',by:'Google',s:'Variant calling',w:'A deep-learning variant caller that turns raw DNA-sequencing reads into accurate lists of genetic variants.'},
+dsom:{n:'DeepSomatic',g:'Genomics & life science',c:G,i:'cell',l:'google',by:'Google',s:'Tumour mutations',w:'Identifies somatic variants, the mutations acquired in tumour cells, from sequencing data to support cancer research.'},
+dcons:{n:'DeepConsensus',g:'Genomics & life science',c:G,i:'cons',l:'google',by:'Google',s:'Cleaner reads',w:'Uses a transformer model to correct errors in long-read DNA sequencing data, giving more accurate reads.'},
+aearth:{n:'AlphaEarth',g:'Earth & systems',c:R,i:'globe',l:'deepmind',by:'Google DeepMind',s:'The planet, embedded',w:'Turns satellite and geospatial data into compact embeddings of the Earth’s surface, making it easier to map and monitor land and environmental change.'},
+pop:{n:'Population Dynamics',g:'Earth & systems',c:R,i:'people',l:'google',by:'Google',s:'How people & places interact',w:'Foundation-model approach to understanding population-scale patterns, such as how people, places and environments interact, for public-health and planning uses.'},
+eai:{n:'Earth AI',g:'Earth & systems',c:R,i:'earthai',l:'earthengine',by:'Google',s:'Geospatial reasoning',w:'A family of geospatial AI models combined with Gemini reasoning, so questions about imagery, population and environment can be answered together.'},
+achip:{n:'AlphaChip',g:'Earth & systems',c:R,i:'chip',l:'deepmind',by:'Google DeepMind',s:'AI-designed chips',w:'Uses reinforcement learning to design chip floorplans, the layout of components on a chip. It has been used in Google’s own AI accelerators.'},
+agri:{n:'AI for Agriculture',g:'AI for Earth',c:Y,i:'leaf',l:'google',by:'Google',s:'APIs available',w:'AI-powered insights for farming and land use, made available to developers through APIs.',k:'Keynote note: APIs are available to build on.'},
+wx:{n:'AI for Weather',g:'AI for Earth',c:Y,i:'wx',l:'deepmind',by:'Google DeepMind',s:'WeatherNext 3 model',w:'Google’s AI weather-forecasting model family. The latest generation, WeatherNext 3, produces fast, high-accuracy forecasts.',k:'Keynote note: it predicted Cyclone Melissa 5 days in advance.'},
+flood:{n:'Flood Hub',g:'AI for Earth',c:Y,i:'wave',l:'google',by:'Google',s:'Flood forecasts',w:'Flood forecasting and early-warning information from Google, to help communities and responders prepare.'},
+fire:{n:'Wildfire',g:'AI for Earth',c:Y,i:'fire',l:'google',by:'Google',s:'Accurate to 25 m²',w:'Detects and tracks wildfires from satellite data to support faster response.',k:'Keynote note: accurate down to a 25 m² area.'},
+air:{n:'Air quality',g:'AI for Earth',c:Y,i:'air',l:'maps',by:'Google',s:'Local air data',w:'Detailed, location-level air-quality information, available to build into apps and services.'}
 };
 const GROUPS={research:['notebook','cosci','anti'],genomics:['fold','agenome','miss','dvar','dsom','dcons'],earthsys:['aearth','pop','eai','achip'],earthapps:['agri','wx','flood','fire','air']};
+const ALL=Object.values(GROUPS).flat();
+const gOf=id=>Object.keys(GROUPS).find(g=>GROUPS[g].includes(id));
+const st=c=>`--c1:${c[0]};--c2:${c[1]}`;
+const logo=(t,extra='')=>`<div class="logo img" style="${st(t.c)};${extra}"><img src="${L(t.l)}" alt="${t.n} logo" loading="lazy"><span class="bdg">${svg(t.i)}</span></div>`;
+const hap=()=>{try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
 
-/* build */
+/* ---------- build ---------- */
 const S=[...document.querySelectorAll('.slide')];
-const style=(c)=>`--c1:${c[0]};--c2:${c[1]}`;
 document.querySelectorAll('[data-svg]').forEach(e=>e.innerHTML=svg(e.dataset.svg));
-document.querySelectorAll('.tools').forEach(box=>{
-  const ids=GROUPS[box.dataset.group];
-  box.innerHTML=ids.map(id=>{const t=T[id];return `<button class="tool" data-t="${id}" style="${style(t.c)}"><div class="logo">${svg(t.i)}</div><div class="tx"><h3>${t.n}</h3><p>${t.s}</p></div><span class="arr">tap ↗</span></button>`}).join('');
-});
-const AG=[['aws','Keynote','AWS','Data with cloud services','cloud',['#ff9900','#ffcf66']],['uoc','Talk','Univ. of Colombo','Faculty of Medicine data','health',Y],['google','Keynote · focus','Google','AI for science & Earth','globe',B],['agentic','Session','The Agentic Age','Prompting → autonomous systems','agent',G],['gov','Panel','AI Governance & Policy','Discussion','scale',R],['breakouts','Breakouts','3 industries','Finance · Health · Manufacturing','factory',Y],['culture','Session','AI-ready culture','Building one','people',B],['culture','Closer','2027','What to expect','trend',G]];
-document.getElementById('agenda').innerHTML=AG.map(a=>`<div class="card go" data-go="${a[0]}" style="${style(a[5])}"><div class="logo" style="width:clamp(36px,3.6vw,52px);height:clamp(36px,3.6vw,52px);margin-bottom:1.4vh">${svg(a[4])}</div><div class="lb">${a[1]}</div><h3>${a[2]}</h3><p>${a[3]}</p></div>`).join('');
-const GI=[['research','Research & build','3 tools',B,'notebook'],['genomics','Genomics & life science','6 tools',G,'dna'],['earthsys','Earth, people & chips','4 tools',R,'globe'],['earthapps','AI for weather & Earth','5 applications',Y,'wx']];
-document.getElementById('gintro').innerHTML=GI.map(a=>`<div class="card go" data-go="${a[0]}" style="${style(a[3])}"><div class="logo" style="margin-bottom:2vh">${svg(a[4])}</div><h3>${a[1]}</h3><p>${a[2]}</p></div>`).join('');
+const toolCard=(id,cls='')=>{const t=T[id];return `<button class="tool ${cls}" data-t="${id}" style="${st(t.c)}">${logo(t)}<div class="tx"><h3>${t.n}</h3><p>${t.s}</p></div><span class="arr">tap ↗</span></button>`};
+document.querySelectorAll('.tools').forEach(b=>b.innerHTML=GROUPS[b.dataset.group].map(id=>toolCard(id)).join(''));
+document.getElementById('bub').innerHTML=['gemini','antigravity','notebooklm','earthengine','deepmind'].map((n,k)=>`<div class="logo img" style="--c1:${['#4285f4','#8ab4f8','#34a853','#fbbc04','#ea4335'][k]};--c2:#fff" data-go="google"><img src="${L(n)}" alt="${n}"></div>`).join('');
+const AG=[['aws','Keynote','AWS','Data with cloud services',L('aws'),['#ff9900','#ffcf66'],1],['uoc','Talk','Univ. of Colombo','Faculty of Medicine data',L('colombo'),Y],['google','Keynote · focus','Google','AI for science & Earth',L('google'),B],['agentic','Session','The Agentic Age','Prompting → autonomous systems','agent',G],['gov','Panel','AI Governance & Policy','Discussion','scale',R],['breakouts','Breakouts','3 industries','Finance · Health · Manufacturing','factory',Y],['culture','Session','AI-ready culture','Building one','people',B],['culture','Closer','2027','What to expect','trend',G]];
+document.getElementById('agenda').innerHTML=AG.map(a=>`<div class="card go" data-go="${a[0]}" style="${st(a[5])}">${a[4].includes('/')?`<div class="logo img ${a[6]?'full':''}" style="width:3rem"><img src="${a[4]}" alt=""></div>`:`<div class="logo" style="width:3rem">${svg(a[4])}</div>`}<div class="lb">${a[1]}</div><h3>${a[2]}</h3><p>${a[3]}</p></div>`).join('');
+const GI=[['research','Research & build','3 tools',B,'gemini'],['genomics','Genomics & life science','6 tools',G,'alphafold'],['earthsys','Earth, people & chips','4 tools',R,'earthengine'],['earthapps','AI for weather & Earth','5 applications',Y,'maps'],['explorer','Explorer','All 18, searchable',['#c58af9','#8ab4f8'],'deepmind'],['quiz','Quick quiz','4 questions',G,'antigravity']];
+document.getElementById('gintro').innerHTML=GI.map(a=>`<div class="card go" data-go="${a[0]}" style="${st(a[3])}"><div class="logo img" style="width:3.4rem"><img src="${L(a[4])}" alt=""></div><div class="lb">Tap to open</div><h3>${a[1]}</h3><p>${a[2]}</p></div>`).join('');
 
-/* nav */
+/* ---------- explorer ---------- */
+const FL=[['all','All'],['research','Research'],['genomics','Genomics'],['earthsys','Earth & chips'],['earthapps','AI for Earth']];
+let flt='all',qs='';
+const fl=document.getElementById('fl'),exg=document.getElementById('exg'),qin=document.getElementById('q');
+fl.innerHTML=FL.map(f=>`<button data-f="${f[0]}" class="${f[0]==='all'?'on':''}">${f[1]}</button>`).join('');
+function visible(){return ALL.filter(id=>(flt==='all'||gOf(id)===flt)&&(T[id].n+' '+T[id].s+' '+T[id].w+' '+T[id].by).toLowerCase().includes(qs))}
+function renderEx(){const v=visible();exg.innerHTML=v.length?v.map(id=>toolCard(id,'mini'+(seen.has(id)?' seen':''))).join(''):'<div class="none">No tools match.</div>'}
+fl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;flt=b.dataset.f;[...fl.children].forEach(x=>x.classList.toggle('on',x===b));renderEx()});
+qin.addEventListener('input',()=>{qs=qin.value.trim().toLowerCase();renderEx()});
+
+/* ---------- explored tracking ---------- */
+const seen=new Set();let celebrated=false;
+function updateSeen(){const n=seen.size,N=ALL.length;document.getElementById('rc').textContent=n+'/'+N;document.getElementById('pr').style.strokeDashoffset=94.2*(1-n/N);
+  document.getElementById('endmsg').textContent=n===N?'🏆 Explorer badge unlocked — you opened every tool. Questions?':`You explored ${n} of ${N} tools. Questions? Notes and links to follow.`;
+  document.querySelectorAll('.tool').forEach(e=>e.classList.toggle('seen',seen.has(e.dataset.t)));
+  if(n===N&&!celebrated){celebrated=true;confetti();toast('🏆 Explorer badge unlocked!')}}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),3200)}
+
+/* ---------- navigation ---------- */
 let i=0,t0=null;
-const bar=document.getElementById('bar'),dots=document.getElementById('dots');
+const bar=document.getElementById('bar'),dots=document.getElementById('dots'),cnt=document.getElementById('c');
 dots.innerHTML=S.map((_,k)=>`<i data-k="${k}"></i>`).join('');
-function go(k){i=Math.max(0,Math.min(S.length-1,k));S.forEach((e,j)=>e.classList.toggle('on',j===i));bar.style.width=((i+1)/S.length*100)+'%';[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===i));if(!t0&&i>0)t0=Date.now();}
-const goId=id=>go(S.findIndex(s=>s.dataset.id===id));
+function go(k,noHash){i=Math.max(0,Math.min(S.length-1,k));S.forEach((e,j)=>{e.classList.toggle('on',j===i);if(j===i)e.scrollTop=0});bar.style.width=((i+1)/S.length*100)+'%';[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===i));cnt.textContent=(i+1)+' / '+S.length;if(!t0&&i>0)t0=Date.now();
+  if(!noHash){try{history.replaceState(null,'','#'+S[i].dataset.id)}catch(e){}}
+  if(S[i].dataset.id==='quiz'&&!quizStarted)quizReset();}
+const goId=id=>{const k=S.findIndex(s=>s.dataset.id===id);if(k>=0){hap();go(k)}};
 
-/* modal */
+/* ---------- modal ---------- */
 const ov=document.getElementById('ov'),mod=document.getElementById('mod');let cur=null,list=[];
-function open(id){cur=id;const t=T[id];list=GROUPS[Object.keys(GROUPS).find(g=>GROUPS[g].includes(id))];
-  const idx=list.indexOf(id);
-  mod.style.cssText=style(t.c);
-  mod.innerHTML=`<button class="x" id="mx">esc ✕</button><div class="top"><div class="logo">${svg(t.i)}</div><div><h3>${t.n}</h3><span class="pill">${t.g}</span></div></div><div class="lbl">What it does</div><p class="what">${t.w}</p>${t.k?`<div class="kn">${t.k}</div>`:''}<div class="nav"><button id="mp">← prev</button><span>${idx+1} / ${list.length}</span><button id="mn">next →</button></div>`;
-  ov.classList.add('on');
-  document.querySelector(`.tool[data-t="${id}"]`)?.classList.add('seen');
-  mx.onclick=close;mp.onclick=()=>step(-1);mn.onclick=()=>step(1);}
-function step(d){open(list[(list.indexOf(cur)+d+list.length)%list.length])}
-function close(){ov.classList.remove('on');cur=null}
+function open(id,from){cur=id;const t=T[id];list=from&&from.length>1?from:GROUPS[gOf(id)];const idx=list.indexOf(id);hap();
+  mod.style.cssText=st(t.c);
+  mod.innerHTML=`<div class="grab"></div><button class="x" id="mx" aria-label="Close">✕</button><div class="top">${logo(t)}<div><h3>${t.n}</h3><span class="pill">${t.g}</span><span class="by">${t.by}</span></div></div><div class="lbl">What it does</div><p class="what">${t.w}</p>${t.k?`<div class="kn">${t.k}</div>`:''}<div class="nav"><button id="mp">← prev</button><span>${idx+1} / ${list.length}</span><button id="mn">next →</button></div>`;
+  ov.classList.add('on');seen.add(id);updateSeen();
+  mod.querySelector('.x').onclick=close;mod.querySelector('#mp').onclick=()=>step(-1);mod.querySelector('#mn').onclick=()=>step(1);mod.scrollTop=0}
+function step(d){open(list[(list.indexOf(cur)+d+list.length)%list.length],list)}
+function close(){ov.classList.remove('on');cur=null;mod.style.transform=''}
 ov.addEventListener('click',e=>{if(e.target===ov)close()});
-document.addEventListener('click',e=>{const tl=e.target.closest('.tool');if(tl)return open(tl.dataset.t);const g=e.target.closest('[data-go]');if(g)goId(g.dataset.go);const d=e.target.closest('.dots i');if(d)go(+d.dataset.k)});
+document.addEventListener('click',e=>{
+  const tl=e.target.closest('.tool');if(tl){const inEx=!!tl.closest('#exg');return open(tl.dataset.t,inEx?visible():null)}
+  const g=e.target.closest('[data-go]');if(g)return goId(g.dataset.go);
+  const d=e.target.closest('.dots i');if(d)go(+d.dataset.k)});
+document.getElementById('ring').onclick=()=>goId('explorer');
+document.getElementById('toex').onclick=()=>goId('explorer');
 document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT'&&e.target.type==='search')return;
   if(cur){if(e.key==='Escape')close();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1);e.preventDefault();return}
+  if(e.target.type==='range'&&['ArrowLeft','ArrowRight'].includes(e.key))return;
   if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(i+1)}
   if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(i-1)}
   if(e.key==='f')document.documentElement.requestFullscreen?.()});
 document.getElementById('n').onclick=()=>go(i+1);document.getElementById('p').onclick=()=>go(i-1);
-let x0;document.addEventListener('touchstart',e=>x0=e.touches[0].clientX);document.addEventListener('touchend',e=>{if(cur)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>60)go(i+(d<0?1:-1))});
+
+/* swipe (horizontal = slides, down on sheet = close) */
+let sx,sy,sT;
+document.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;sT=e.target},{passive:true});
+document.addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+  if(cur){if(dy>90&&Math.abs(dx)<60&&mod.scrollTop===0)close();else if(Math.abs(dx)>70&&Math.abs(dx)>1.6*Math.abs(dy))step(dx<0?1:-1);return}
+  if(sT&&sT.closest&&sT.closest('input,.ex-top'))return;
+  if(Math.abs(dx)>70&&Math.abs(dx)>1.6*Math.abs(dy))go(i+(dx<0?1:-1))},{passive:true});
+
+/* tilt + spotlight */
+document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.tool,.go');if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+  c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%');
+  if(e.pointerType==='mouse')c.style.transform=`perspective(700px) rotateX(${(.5-y)*7}deg) rotateY(${(x-.5)*9}deg) translateY(-4px)`});
+document.addEventListener('pointerout',e=>{const c=e.target.closest&&e.target.closest('.tool,.go');if(c&&!c.contains(e.relatedTarget))c.style.transform=''});
+
+/* ---------- cyclone slider ---------- */
+const MSG=['The cyclone arrives — with 5 days of warning behind it.','1 day to go. Preparations are underway.','2 days to go. Time to act on the forecast.','3 days to go. The track is clear.','4 days to go. Lead time is building.','Day −5: Google’s AI predicts Cyclone Melissa, 5 days in advance.'];
+const cyr=document.getElementById('cyr'),cys=document.getElementById('cysvg');
+function cy(){const v=5-(+cyr.value);document.getElementById('cyday').textContent=v?`${v} day${v>1?'s':''} before`:'Landfall';document.getElementById('cymsg').textContent=MSG[v];
+  cys.style.transform=`scale(${.55+(5-v)*.09})`;cys.style.filter=`drop-shadow(0 0 ${6+(5-v)*7}px rgba(234,67,53,${.25+(5-v)*.1}))`;cys.querySelector('g').style.setProperty('--sp',(7-(5-v)*1.2)+'s')}
+cyr.addEventListener('input',cy);cy();
+
+/* ---------- quiz ---------- */
+const QZ=[
+['Which tool would you use to predict a cyclone days ahead?','wx',['achip','wx','fold','anti'],'AI for Weather / WeatherNext 3 predicted Cyclone Melissa 5 days ahead.'],
+['You need to spot which genetic mutations may cause disease.','miss',['dcons','miss','flood','eai'],'AlphaMissense classifies missense variants as likely benign or pathogenic.'],
+['Build software while AI agents plan, code and test.','anti',['anti','dsom','aearth','air'],'Antigravity is Google’s agent-first coding environment.'],
+['Generate and rank new research hypotheses.','cosci',['fold','cosci','fire','achip'],'AI Co-scientist is a multi-agent virtual research collaborator.']
+];
+let qi=0,score=0,quizStarted=false;const quiz=document.getElementById('quiz');
+function quizReset(){qi=0;score=0;quizStarted=true;quizShow()}
+function quizShow(){
+  if(qi>=QZ.length){quiz.innerHTML=`<div class="score grad">${score}/${QZ.length}</div><p class="lead" style="margin-top:0">${score===QZ.length?'Perfect! You know your Google AI.':score>=2?'Nice work! Check the Explorer for the rest.':'Have a look at the tools and try again.'}</p><button class="btn" id="qr">Play again</button> <button class="btn" id="qe">Open Explorer</button>`;
+    if(score===QZ.length)confetti();quiz.querySelector('#qr').onclick=quizReset;quiz.querySelector('#qe').onclick=()=>goId('explorer');return}
+  const q=QZ[qi];
+  quiz.innerHTML=`<div class="bar"><i style="width:${qi/QZ.length*100}%"></i></div><div class="q">${q[0]}</div><div class="opts">${[...q[2]].sort(()=>Math.random()-.5).map(id=>`<button class="opt" data-q="${id}">${logo(T[id])}<span>${T[id].n}</span></button>`).join('')}</div><div class="fb" id="fb">Question ${qi+1} of ${QZ.length}</div>`;
+  quiz.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(quiz.dataset.lock)return;quiz.dataset.lock=1;hap();const ok=b.dataset.q===q[1];b.classList.add(ok?'ok':'no');if(ok)score++;else quiz.querySelector(`[data-q="${q[1]}"]`).classList.add('ok');
+    document.getElementById('fb').textContent=(ok?'✅ Correct. ':'❌ Not quite. ')+q[3];setTimeout(()=>{delete quiz.dataset.lock;qi++;quizShow()},1900)})}
+
+/* ---------- constellation background ---------- */
+const cv=document.getElementById('bg'),cx=cv.getContext('2d');let W,H,P=[],pmx=-999,pmy=-999;
+function rs(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);const n=W<640?34:70;P=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,c:['#4285f4','#ea4335','#fbbc04','#34a853'][Math.random()*4|0]}))}
+addEventListener('resize',rs);rs();
+addEventListener('pointermove',e=>{pmx=e.clientX;pmy=e.clientY});
+function draw(){cx.clearRect(0,0,W,H);const R=W<640?90:130;
+  for(const p of P){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;const dx=p.x-pmx,dy=p.y-pmy,dd=Math.hypot(dx,dy);if(dd<140){p.x+=dx/dd*1.2;p.y+=dy/dd*1.2}
+    cx.fillStyle=p.c;cx.globalAlpha=.7;cx.beginPath();cx.arc(p.x,p.y,1.8,0,7);cx.fill()}
+  for(let a=0;a<P.length;a++)for(let b=a+1;b<P.length;b++){const d=Math.hypot(P[a].x-P[b].x,P[a].y-P[b].y);if(d<R){cx.globalAlpha=(1-d/R)*.22;cx.strokeStyle='#9db4ff';cx.beginPath();cx.moveTo(P[a].x,P[a].y);cx.lineTo(P[b].x,P[b].y);cx.stroke()}}
+  requestAnimationFrame(draw)}
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)draw();
+
+/* ---------- confetti ---------- */
+function confetti(){const c=document.getElementById('cf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+  const cs=['#4285f4','#ea4335','#fbbc04','#34a853','#c58af9'],ps=Array.from({length:150},()=>({x:innerWidth/2,y:innerHeight*.6,vx:(Math.random()-.5)*16,vy:-Math.random()*16-4,r:Math.random()*6+3,c:cs[Math.random()*5|0],a:Math.random()*6}));let f=0;
+  (function t(){x.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.a+=.2;x.fillStyle=p.c;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillRect(-p.r,-p.r/2,p.r*2,p.r);x.restore()});if(++f<140)requestAnimationFrame(t);else x.clearRect(0,0,c.width,c.height)})()}
+
+/* ---------- timer / init ---------- */
 setInterval(()=>{if(!t0)return;const d=Math.floor((Date.now()-t0)/1000);document.getElementById('t').textContent=Math.floor(d/60)+':'+String(d%60).padStart(2,'0')},500);
-go(0);
+renderEx();updateSeen();
+const h=location.hash.slice(1);go(Math.max(0,S.findIndex(s=>s.dataset.id===h)),true);
 </script>
 </body>
 </html>
