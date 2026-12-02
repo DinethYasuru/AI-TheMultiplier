@@ -78,7 +78,7 @@
     p.last = Date.now();
     if (m.t === 'hb') { if (!p.on) { p.on = 1; renderPlayers(); badge(); } return; }
     if (m.t === 'r') { fx(m.e, p); return; }
-    if (m.t === 'pop') { if (window.BAL) BAL.pop(String(m.n), { pid: pid, n: p.n }, m.gen); return; }
+    if (m.t === 'pop') return;                      // (balloon play is individual: joiners never affect the presenter's screen)
     if (m.t === 'g') {
       if (!H.gRev && m.gen === H.gGen && D.NAMES.indexOf(m.v) >= 0 && !H.votes[pid]) { H.votes[pid] = m.v; save(); renderGuessVotes(); }
       return;

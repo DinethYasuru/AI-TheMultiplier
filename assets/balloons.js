@@ -1,8 +1,9 @@
 /* Balloon game (slide "guess"): balloons carrying names float up. Anyone can pop them.
+   INDIVIDUAL PLAY: every device (presenter and each joiner) runs its own round locally. Nothing a joiner does
+   reaches the presenter's screen (no shared pops, no shared sound, no shared story).
    The standard colleague names are always there; every logged-in player's name is added as a balloon too.
    After 5 s a balloon named "Melissa" joins them (looks exactly like the others). Popping it shows the story to everybody.
-   - presenter (and solo): the authoritative state machine lives here
-   - audience: renders the state the presenter publishes and sends pops back */
+   The presenter only publishes the list of player names, so each joiner's balloons carry the names of everyone logged in. */
 (function () {
   var APPEAR = 5000, MAXB = 18;
   var FUN = ['Sampath', 'Pramu', 'Delgolla', 'Kasun', 'Yogiiii', 'Tiran', 'Illma'];
@@ -15,7 +16,7 @@
 
   /* ================= authority (presenter / solo) ================= */
   var R = { gen: 0, t0: 0, names: [], popped: {}, found: null, started: false };
-  var hooks = { names: function () { return []; }, publish: function () {}, found: function () {}, send: function () {} };
+  var hooks = { names: function () { return []; }, publish: function () {}, found: function () {}, send: function () {}, me: function () { return 'the presenter'; } };
   function roster() {                       // standard names + every logged-in player (no duplicates)
     var ps = hooks.names().slice(0, 24), low = ps.map(lc);
     return FUN.filter(function (f) { return low.indexOf(lc(f)) < 0; }).concat(ps).filter(function (n) { return lc(n) !== 'melissa'; });
@@ -39,7 +40,7 @@
     if (!R.started) return null;
     return { gen: R.gen, appearIn: Math.max(0, APPEAR - (Date.now() - R.t0)), names: R.names.slice(), popped: Object.keys(R.popped), found: R.found ? { by: R.found.by } : null };
   }
-  function push() { if (!VIEWER) { view.update(toAct()); hooks.publish(); } }
+  function push() { view.update(toAct()); if (!VIEWER) hooks.publish(); }
 
   /* ================= pop sound (tiny, synthesised) ================= */
   var ac = null;
@@ -141,7 +142,7 @@
     showStory: function (by) {
       this.story = true; clearTimeout(this.melTimer);
       var box = this.root.querySelector('#bls'); if (!box) return;
-      var canAgain = !VIEWER, D = window.DECK || {};
+      var canAgain = true, D = window.DECK || {};
       box.hidden = false;
       box.innerHTML = '<div class="rev"><div><svg viewBox="0 0 100 100" class="cy2" width="96" height="96" style="width:clamp(4rem,9vw,7rem);height:auto;display:block;margin-bottom:.4rem"><defs><linearGradient id="cg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbbc04"/><stop offset="1" stop-color="#ea4335"/></linearGradient></defs><g fill="none" stroke="url(#cg3)" stroke-linecap="round"><path d="M50 40a10 10 0 1 1-10 10" stroke-width="5"/><path d="M50 28a22 22 0 1 1-22 22" stroke-width="5.5" opacity=".85"/><path d="M50 14a36 36 0 1 1-36 36" stroke-width="6" opacity=".6"/></g></svg>' +
         '<div class="bl-by">🎉 ' + esc(by) + ' popped it!</div><div class="big grad rn">Melissa</div>' +
@@ -161,23 +162,18 @@
   function init() {
     var root = document.getElementById('guess'); if (!root) return;
     view.mount(root, {
-      onPop: function (name) {
-        if (VIEWER) hooks.send({ t: 'pop', n: name, gen: view.gen });
-        else pop(name, { n: 'the presenter' });
-      }
+      onPop: function (name) { pop(name, { n: hooks.me() }); }          // always local
     });
-    if (!VIEWER) {
-      view.update(toAct());
-      var D = window.DECK;                                   // opened directly on this slide (link / refresh)
-      if (D && D.S[D.cur()].dataset.id === 'guess') start();
-    }
+    view.update(toAct());
+    var D = window.DECK;                                     // opened directly on this slide (link / refresh)
+    if (D && D.S[D.cur()].dataset.id === 'guess') start();
     var go = document.getElementById('gqgo');                // slide 1 → slide 2
     if (go) go.onclick = function () { var D2 = window.DECK; if (D2) D2.goSlide('guess'); };
   }
   window.BAL = {
     hooks: hooks, start: start, sync: sync, pop: pop, toAct: toAct,
-    viewUpdate: function (act) { if (VIEWER) view.update(act); },
-    onSlide: function (id) { if (!VIEWER && id === 'guess' && !R.started) start(); },
+    viewUpdate: function () { if (R.started && !R.found) sync(); },           // joiner: new player names arrive from the presenter
+    onSlide: function (id) { if (id === 'guess' && !R.started) start(); },
     isFound: function () { return !!R.found; }
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

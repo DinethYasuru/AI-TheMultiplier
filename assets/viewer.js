@@ -104,7 +104,7 @@
       var f = m.act.focus || null;
       if (f !== lastFocus) { if (f) D.openTool(f); else D.closeTool(); lastFocus = f; }
     } else if (m.act && m.act.type !== 'slide') { lastFocus = null; }
-    if (window.BAL) BAL.viewUpdate(m.bal || null);
+    if (window.BAL) BAL.viewUpdate();
     renderBack(); renderAct(); paintMe();
   }
   window.VIEW = {
@@ -145,7 +145,11 @@
 
   var pb = $('#p'), nb = $('#n'); if (pb) pb.innerHTML = '◀<span> Prev</span>'; if (nb) nb.innerHTML = '<span>Next </span>▶';
 
-  if (window.BAL) BAL.hooks.send = function (m) { if (net && net.connected()) net.pub(base + '/up/' + pid, m); };
+  if (window.BAL) {                                   // each joiner plays their own round, locally
+    BAL.hooks.names = function () { return (S && S.bal && S.bal.names) || []; };
+    BAL.hooks.me = function () { return P ? P.n : 'You'; };
+    BAL.hooks.found = function () { D.toast('🎉 You found Melissa!'); };
+  }
 
   /* ---------- boot ---------- */
   if (typeof mqtt === 'undefined') { alert('Could not load the live library — check your connection and reload.'); return; }
