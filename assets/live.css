@@ -1,0 +1,70 @@
+/* Live session UI inside the deck (join slide, guess votes, live quiz, floating reactions) */
+.jn{display:grid;grid-template-columns:1fr;gap:clamp(1.2rem,4vw,4rem);align-items:center}
+@media(min-width:900px){.jn{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}}
+.jn-l{display:grid;gap:1rem;justify-items:start}
+.jn-st{display:flex;align-items:center;gap:.5rem;font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.dot{width:.65rem;height:.65rem;border-radius:50%;background:#888;display:inline-block}
+.dot.ok{background:#34a853;box-shadow:0 0 12px #34a853}.dot.wait{background:#fbbc04;animation:bl 1s infinite}.dot.bad{background:#ea4335}
+@keyframes bl{50%{opacity:.3}}
+.jn-code{display:flex;gap:.45rem}
+.jn-code b{display:grid;place-items:center;width:clamp(2.2rem,4.6vw,4.2rem);aspect-ratio:3/4;border-radius:.9rem;background:#fff;color:#0b0f1c;font:800 clamp(1.5rem,3.4vw,3rem) Manrope,sans-serif;box-shadow:0 14px 40px -14px rgba(0,0,0,.7)}
+.jn-mid{display:flex;gap:clamp(1rem,2.4vw,2.2rem);align-items:center;flex-wrap:wrap}
+.jn-col{display:grid;gap:.7rem;min-width:0;flex:1 1 16rem}
+.jn-lbl{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.jn-qr{flex:none;width:clamp(9rem,min(22vw,36vh),15rem);aspect-ratio:1;border-radius:1.2rem;overflow:hidden;background:#fff;padding:.5rem;box-shadow:0 20px 60px -18px #4285f4}
+.jn-qr svg{display:block;width:100%;height:100%}
+.jn-wait{display:grid;place-items:center;height:100%;color:#0b0f1c;text-align:center;font-weight:600;padding:1rem}
+.jn-link{color:var(--mut);font-size:clamp(.9rem,1.4vw,1.2rem);line-height:1.5;word-break:break-all}
+.jn-link b{color:#fff}
+.jn-tools{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+.jn-tools .btn{margin-top:0;padding:.55rem 1.1rem;font-size:.85rem}
+.jn-warn{font-size:.78rem;color:var(--yel);background:rgba(251,188,4,.1);border:1px solid rgba(251,188,4,.35);border-radius:.8rem;padding:.7rem .9rem;max-width:30rem;line-height:1.5}
+.jn-warn input{margin:.5rem .5rem 0 0;padding:.45rem .7rem;border-radius:.6rem;border:1px solid var(--bd);background:rgba(0,0,0,.4);color:#fff;width:min(100%,20rem)}
+.jn-r{min-width:0}
+.jn-count{font:800 clamp(2.6rem,6vw,5.5rem) Manrope,sans-serif;line-height:1;letter-spacing:-.04em}
+.jn-count span{font-size:.35em;font-weight:600;color:var(--mut);letter-spacing:0}
+.jn-list{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem;max-height:42vh;overflow:auto;scrollbar-width:none}
+.jn-list::-webkit-scrollbar{display:none}
+.pl{display:inline-flex;align-items:center;gap:.5rem;padding:.35rem .9rem .35rem .4rem;border-radius:99px;background:var(--glass);border:1px solid var(--bd);font-weight:600;font-size:clamp(.85rem,1.3vw,1.2rem);animation:pop .5s;transition:opacity .4s}
+.pl b{display:grid;place-items:center;width:1.9em;height:1.9em;border-radius:50%;background:rgba(255,255,255,.12);font-weight:400}
+.pl.off{opacity:.38}
+.jn-note{margin-top:1rem;color:var(--mut);font-size:.8rem}
+/* hud badge */
+.lb2{cursor:pointer;font-size:.72rem;padding:.35rem .7rem;border-radius:99px;background:var(--glass);border:1px solid var(--bd);white-space:nowrap}
+.lb2.ok{color:#9be3ae}
+/* guess votes */
+.nm{position:relative}
+.vb{position:absolute;top:-.5rem;right:-.3rem;min-width:1.6rem;height:1.6rem;display:grid;place-items:center;border-radius:99px;background:#4285f4;color:#fff;font:700 .8rem Manrope,sans-serif;font-style:normal;box-shadow:0 4px 14px -2px #4285f4;animation:pop .35s}
+.gv{margin-top:.8rem;color:var(--mut);font-size:clamp(.9rem,1.4vw,1.3rem)}
+.gv b{color:#fff}
+/* live quiz */
+.lq{max-width:60rem}
+.lq-top{display:flex;gap:1rem;align-items:center;color:var(--mut);font-size:.85rem;margin-bottom:.7rem}
+.lq-top .tm{margin-left:auto;font:800 1.6rem Manrope}
+.lq-top .tm b{color:#fff}
+.qbar{height:.5rem;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden;margin-bottom:1rem}
+.qbar i{display:block;height:100%;background:linear-gradient(90deg,#34a853,#fbbc04,#ea4335)}
+.lq .q{font:700 clamp(1.3rem,2.8vw,2.8rem) Manrope,sans-serif;letter-spacing:-.02em;margin-bottom:1.1rem;line-height:1.15}
+.lq-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.7rem}
+.lo{position:relative;display:flex;align-items:center;gap:.8rem;padding:.7rem .9rem;border-radius:1rem;font-weight:700;overflow:hidden;color:#fff}
+.lo .logo{width:2.8rem;flex:none}
+.lo>span{flex:1;z-index:1}
+.lo>span i{font-style:normal;opacity:.85;margin-right:.3rem}
+.lo em{z-index:1;font:800 1.3rem Manrope;font-style:normal}
+.lo u{position:absolute;left:0;bottom:0;height:.4rem;background:rgba(255,255,255,.7)}
+.lo.q0{background:#2d6cdf}.lo.q1{background:#d83a2e}.lo.q2{background:#d89a06}.lo.q3{background:#26923f}
+.lo.dim{opacity:.35}.lo.ok{outline:4px solid #fff;box-shadow:0 0 40px -4px #7be495}
+.expl{margin-top:1rem;color:var(--mut);font-size:clamp(.95rem,1.5vw,1.3rem)}
+.lbd{list-style:none;display:grid;gap:.6rem;margin-top:1rem}
+.lbd li{position:relative;display:flex;align-items:center;gap:.8rem;padding:.7rem 1rem;border-radius:1rem;background:var(--glass);border:1px solid var(--bd);overflow:hidden;font-weight:700;font-size:clamp(1rem,1.8vw,1.7rem)}
+.lbd li:before{content:"";position:absolute;inset:0;width:var(--w);background:linear-gradient(90deg,rgba(66,133,244,.45),rgba(197,138,249,.3));transition:width .8s}
+.lbd li>*{position:relative}
+.lbd li i{font-style:normal;font-family:Manrope;width:1.6em;color:var(--yel)}
+.lbd li span{flex:1}
+.lbd li em{font:800 1em Manrope;font-style:normal}
+.btnrow{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1rem}
+/* floating reactions */
+.fx{position:fixed;bottom:5rem;z-index:45;text-align:center;pointer-events:none;animation:rise 3s ease-out forwards}
+.fx span{display:block;font-size:clamp(2rem,5vw,4rem)}
+.fx small{display:block;font-size:.7rem;color:#fff;background:rgba(0,0,0,.5);padding:.1rem .5rem;border-radius:99px}
+@keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}10%{opacity:1;transform:translateY(-2rem) scale(1.1)}100%{transform:translateY(-70vh) scale(1) rotate(8deg);opacity:0}}

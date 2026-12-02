@@ -214,6 +214,7 @@ input[type=range]::-moz-range-thumb{width:2rem;height:2rem;border-radius:50%;bac
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<link rel="stylesheet" href="assets/live.css">
 </head>
 <body>
 <canvas id="bg"></canvas>
@@ -222,7 +223,13 @@ input[type=range]::-moz-range-thumb{width:2rem;height:2rem;border-radius:50%;bac
 <nav class="chbar" id="chbar" aria-label="Chapters"></nav><div class="cflash" id="cflash"></div>
 <main class="deck" id="deck">
 
-<section class="slide on" data-id="title" data-ch="intro">
+<section class="slide on" data-id="join" data-ch="intro">
+  <span class="kick"><b></b>Join the session</span>
+  <h2>Join on your <span class="grad">phone</span></h2>
+  <div class="jn" id="joinroot"></div>
+</section>
+
+<section class="slide" data-id="title" data-ch="intro">
   <span class="kick"><b></b>Team debrief</span>
   <h1>AI Asia<br><span class="grad">Summit 2026</span></h1>
   <p class="lead">“AI the Multiplier” — what I saw, and everything Google showed. Tap the cards to explore.</p>
@@ -395,10 +402,13 @@ input[type=range]::-moz-range-thumb{width:2rem;height:2rem;border-radius:50%;bac
 <canvas id="cf"></canvas><div class="toast" id="toast"></div>
 <div class="hud">
   <div class="ring" id="ring" title="Tools explored"><svg viewBox="0 0 36 36"><circle class="tr" cx="18" cy="18" r="15"/><circle class="pr" id="pr" cx="18" cy="18" r="15" stroke-dasharray="94.2" stroke-dashoffset="94.2"/></svg><span id="rc">0/18</span></div>
-  <span class="dots" id="dots"></span><span class="cnt" id="c"></span><span class="timer" id="t">0:00</span>
+  <span class="lb2" id="livebadge" title="Players joined — tap for the join screen">○ 👥 0</span><span class="dots" id="dots"></span><span class="cnt" id="c"></span><span class="timer" id="t">0:00</span>
   <span class="nv"><button id="pc" class="dskip" aria-label="Previous chapter" title="Previous chapter (Shift+←)">⏮</button><button id="p" aria-label="Previous">◀</button><button id="n" aria-label="Next">▶</button><button id="nc" class="dskip" aria-label="Next chapter" title="Next chapter (Shift+→)">⏭</button></span>
 </div>
 
+<script src="assets/vendor/qrcode.js"></script>
+<script src="assets/vendor/mqtt.min.js"></script>
+<script src="assets/live.js"></script>
 <script>
 /* ---------- icons (fallback glyphs / badges) ---------- */
 const IC={
@@ -523,7 +533,8 @@ function go(k,noHash){i=Math.max(0,Math.min(S.length-1,k));S.forEach((e,j)=>{e.c
   const ab=document.querySelector('.chbar button.on');if(ab)ab.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
   if(c!==prevCh&&prevCh!==null&&!noHash)flash(c);prevCh=c;
   if(!noHash){try{history.replaceState(null,'','#'+S[i].dataset.id)}catch(e){}}
-  if(S[i].dataset.id==='quiz'&&!quizStarted)quizReset();}
+  if(S[i].dataset.id==='quiz'&&!quizStarted)quizReset();
+  window.LIVE&&LIVE.onSlide&&LIVE.onSlide(S[i].dataset.id);}
 const goId=id=>{const k=chIdx(id)>0?firstOf(id):S.findIndex(s=>s.dataset.id===id);if(k>=0){hap();go(k)}};
 function chap(d){const ci=chIdx(chOf(i));if(d<0&&i>firstOf(CH[ci].id))return go(firstOf(CH[ci].id));const t=CH[Math.max(0,Math.min(CH.length-1,ci+d))];go(firstOf(t.id))}
 document.addEventListener('click',e=>{const b=e.target.closest('.chbar button,.road button');if(b){hap();go(firstOf(b.dataset.ch))}});
@@ -577,9 +588,10 @@ const QUIPS=['Nope 😄','Not even close!','Nice try!','Haha, no!','Cold ❄️'
 const gs=document.getElementById('guess');let wrong=0,guessed=false;
 function guessReset(){wrong=0;guessed=false;
   gs.innerHTML=`<h2>This app announced a cyclone <span class="grad">5 days in advance</span>.<br>Can anyone guess its name? 🌀</h2><div class="names">${NAMES.map((n,k)=>`<button class="nm" data-n="${n}" style="--h:${k*45}"><i>${n[0]}</i>${n}</button>`).join('')}</div><div class="gmsg" id="gmsg">Tap a name…</div>`;
-  gs.querySelectorAll('.nm').forEach(b=>b.onclick=()=>pick(b))}
+  gs.querySelectorAll('.nm').forEach(b=>b.onclick=()=>pick(b));
+  window.LIVE&&LIVE.onGuessReset&&LIVE.onGuessReset()}
 function pick(b){if(guessed||b.classList.contains('no'))return;hap();const m=document.getElementById('gmsg');
-  if(b.dataset.n==='Melissa'){guessed=true;b.classList.add('yes');gs.querySelectorAll('.nm:not(.yes)').forEach(x=>x.classList.add('fade'));m.style.color='#7be495';m.textContent='🎉 Yes! It’s Melissa!';confetti();setTimeout(guessReveal,1500)}
+  if(b.dataset.n==='Melissa'){guessed=true;window.LIVE&&LIVE.onGuessReveal&&LIVE.onGuessReveal();b.classList.add('yes');gs.querySelectorAll('.nm:not(.yes)').forEach(x=>x.classList.add('fade'));m.style.color='#7be495';m.textContent='🎉 Yes! It’s Melissa!';confetti();setTimeout(guessReveal,1500)}
   else{b.classList.add('no');m.textContent=QUIPS[wrong++%QUIPS.length]+' It’s not '+b.dataset.n+'.'}}
 function guessReveal(){
   gs.innerHTML=`<div class="rev"><div><svg viewBox="0 0 100 100"><defs><linearGradient id="cg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbbc04"/><stop offset="1" stop-color="#ea4335"/></linearGradient></defs><g fill="none" stroke="url(#cg2)" stroke-linecap="round"><path d="M50 40a10 10 0 1 1-10 10" stroke-width="5"/><path d="M50 28a22 22 0 1 1-22 22" stroke-width="5.5" opacity=".85"/><path d="M50 14a36 36 0 1 1-36 36" stroke-width="6" opacity=".6"/></g></svg><div class="big grad rn">Melissa</div><p class="lead" style="margin-top:.8rem">Cyclone (hurricane) Melissa, forecast 5 days in advance. And yes, we have a Melissa in the room 😄</p><div class="chips" style="margin-top:1rem"><span class="chip">Landfall: Jamaica</span><span class="chip">Oct 2025</span><span class="chip">Category 5</span></div></div>
@@ -604,7 +616,7 @@ const QZ=[
 ['Generate and rank new research hypotheses.','cosci',['fold','cosci','fire','achip'],'AI Co-scientist is a multi-agent virtual research collaborator.']
 ];
 let qi=0,score=0,quizStarted=false;const quiz=document.getElementById('quiz');
-function quizReset(){qi=0;score=0;quizStarted=true;quizShow()}
+function quizReset(){if(window.LIVE&&LIVE.takeQuiz&&LIVE.takeQuiz()){quizStarted=true;return}qi=0;score=0;quizStarted=true;quizShow()}
 function quizShow(){
   if(qi>=QZ.length){quiz.innerHTML=`<div class="score grad">${score}/${QZ.length}</div><p class="lead" style="margin-top:0">${score===QZ.length?'Perfect! You know your Google AI.':score>=2?'Nice work! Check the Explorer for the rest.':'Have a look at the tools and try again.'}</p><button class="btn" id="qr">Play again</button> <button class="btn" id="qe">Open Explorer</button>`;
     if(score===QZ.length)confetti();quiz.querySelector('#qr').onclick=quizReset;quiz.querySelector('#qe').onclick=()=>goId('explorer');return}
@@ -632,8 +644,10 @@ function confetti(){const c=document.getElementById('cf'),x=c.getContext('2d');c
 
 /* ---------- timer / init ---------- */
 setInterval(()=>{if(!t0)return;const d=Math.floor((Date.now()-t0)/1000);document.getElementById('t').textContent=Math.floor(d/60)+':'+String(d%60).padStart(2,'0')},500);
+window.DECK={S,T,QZ,NAMES,logo,go,goId,confetti,quizEl:quiz,cur:()=>i,chapterName:()=>CH[chIdx(chOf(i))].n,soloQuiz:()=>{qi=0;score=0;quizStarted=true;quizShow()}};
 renderEx();updateSeen();
 const h=location.hash.slice(1);go(Math.max(0,S.findIndex(s=>s.dataset.id===h)),true);
 </script>
+<script src="assets/host.js"></script>
 </body>
 </html>

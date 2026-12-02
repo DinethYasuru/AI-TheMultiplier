@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#06080f">
+<title>Join · AI Asia Summit debrief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#06080f;--fg:#f4f6ff;--mut:#9aa4c6;--glass:rgba(255,255,255,.07);--bd:rgba(255,255,255,.13);--blue:#4285f4;--red:#ea4335;--yel:#fbbc04;--grn:#34a853}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{height:100%;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;overscroll-behavior:none}
+button,input{font:inherit;color:inherit}
+body{background:radial-gradient(60vmax 40vmax at 100% 0,rgba(66,133,244,.28),transparent 60%),radial-gradient(50vmax 40vmax at 0 100%,rgba(52,168,83,.2),transparent 60%),var(--bg);display:flex;flex-direction:column;min-height:100dvh}
+h1,h2,h3,.big{font-family:Manrope,Inter,sans-serif}
+.grad{background:linear-gradient(90deg,#8ab4f8,#c58af9 45%,#ff8a80);-webkit-background-clip:text;background-clip:text;color:transparent}
+header{display:flex;align-items:center;gap:.7rem;padding:calc(.8rem + env(safe-area-inset-top)) 1rem .6rem}
+header .av{font-size:1.6rem;width:2.6rem;height:2.6rem;border-radius:50%;display:grid;place-items:center;background:var(--glass);border:1px solid var(--bd)}
+header .nm{flex:1;min-width:0;font:800 1.05rem Manrope;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header .nm small{display:block;font:500 .72rem Inter;color:var(--mut)}
+.pts{font:800 1.15rem Manrope;padding:.35rem .8rem;border-radius:99px;background:var(--glass);border:1px solid var(--bd)}
+.conn{display:flex;align-items:center;gap:.5rem;margin:0 1rem;font-size:.74rem;color:var(--mut)}
+.dot{width:.6rem;height:.6rem;border-radius:50%;background:#888;display:inline-block}
+.dot.ok{background:#34a853;box-shadow:0 0 10px #34a853}.dot.wait{background:#fbbc04;animation:bl 1s infinite}.dot.bad{background:#ea4335}
+@keyframes bl{50%{opacity:.3}}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:1rem 1.1rem}
+.card{background:var(--glass);border:1px solid var(--bd);border-radius:1.4rem;padding:1.4rem;backdrop-filter:blur(14px)}
+.center{text-align:center}
+h1{font-size:2.2rem;line-height:1;font-weight:800;letter-spacing:-.03em}
+h2{font-size:1.5rem;line-height:1.15;font-weight:800;letter-spacing:-.02em;margin-bottom:.9rem}
+p{color:var(--mut);line-height:1.5}
+label{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:1rem 0 .4rem}
+input.t{width:100%;padding:1rem 1.1rem;border-radius:1rem;border:1px solid var(--bd);background:rgba(0,0,0,.35);font-size:1.15rem;outline:none;-webkit-appearance:none}
+input.t:focus{border-color:var(--blue);box-shadow:0 0 0 .25rem rgba(66,133,244,.25)}
+input.code{text-align:center;letter-spacing:.5em;font:800 1.7rem Manrope;text-transform:uppercase}
+.btn{width:100%;margin-top:1.2rem;padding:1.05rem;border-radius:1rem;border:0;background:#fff;color:#0b0f1c;font-weight:800;font-size:1.05rem;cursor:pointer}
+.btn:disabled{opacity:.5}
+.err{color:#ff8a80;margin-top:.8rem;font-size:.9rem;min-height:1.2em}
+.big{font-size:4.5rem;line-height:1}
+.opts{display:grid;gap:.7rem}
+.opts.two{grid-template-columns:1fr 1fr}
+.ob{display:flex;align-items:center;gap:.8rem;padding:1.1rem 1rem;border-radius:1.1rem;border:0;font-weight:800;font-size:1.05rem;text-align:left;color:#fff;cursor:pointer;min-height:4.4rem;box-shadow:0 8px 24px -10px rgba(0,0,0,.6)}
+.ob i{font-style:normal;font-size:1.3rem;opacity:.9}
+.o0{background:#2d6cdf}.o1{background:#d83a2e}.o2{background:#d89a06}.o3{background:#26923f}
+.nb{padding:.9rem .6rem;border-radius:1rem;background:var(--glass);border:1px solid var(--bd);font:700 1rem Manrope;cursor:pointer;min-height:3.4rem;display:flex;align-items:center;justify-content:center;gap:.4rem}
+.nb:active,.ob:active{transform:scale(.96)}
+.tbar{height:.45rem;border-radius:9px;background:rgba(255,255,255,.14);margin-bottom:1rem;overflow:hidden}
+.tbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--grn),var(--yel),var(--red))}
+.res{font:800 2rem Manrope}
+.res.ok{color:#7be495}.res.no{color:#ff8a80}
+.rx{display:flex;justify-content:center;gap:.5rem;padding:.6rem 1rem calc(.8rem + env(safe-area-inset-bottom))}
+.rx button{font-size:1.6rem;width:3.3rem;height:3.3rem;border-radius:50%;background:var(--glass);border:1px solid var(--bd);cursor:pointer;transition:transform .15s}
+.rx button:active{transform:scale(1.35)}
+.foot{text-align:center;font-size:.72rem;color:var(--mut);padding:0 1rem .4rem}
+.foot a{color:var(--mut)}
+.spin{width:2.4rem;height:2.4rem;border-radius:50%;border:4px solid rgba(255,255,255,.15);border-top-color:#fff;animation:sp 1s linear infinite;margin:0 auto 1rem}
+@keyframes sp{to{transform:rotate(360deg)}}
+.pop{animation:pop .5s}@keyframes pop{0%{transform:scale(.8);opacity:0}60%{transform:scale(1.06)}100%{transform:none;opacity:1}}
+</style>
+</head>
+<body>
+<header id="hd" hidden><div class="av" id="hav"></div><div class="nm" id="hnm"></div><div class="pts" id="hpt">0</div></header>
+<div class="conn" id="conn" hidden><span class="dot wait" id="cd"></span><span id="ct">Connecting…</span></div>
+<main id="main"></main>
+<div class="foot" id="foot" hidden>Keep this page open — it reconnects by itself. <a href="#" id="leave">Not you? Leave</a></div>
+<div class="rx" id="rx" hidden></div>
+
+<script src="assets/vendor/mqtt.min.js"></script>
+<script src="assets/live.js"></script>
+<script>
+(function(){
+const LL=window.LIVELIB,$=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const AV=['🦊','🐼','🦄','🐯','🐙','🦉','🐧','🦁','🐸','🐳','🦋','🐝','🦖','🐨','🦜','🐢'];
+const SH=['▲','◆','●','■'];
+const KEY='aimult.player.v2';
+const main=$('#main');
+let P=null;try{P=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+const urlCode=LL.normCode(new URLSearchParams(location.search).get('c'));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+const hap=()=>{try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}};
+let net=null,base='',pid='',S=null,ME=null,status='connecting',lastState=0,joined=false,tm=null;
+
+/* ---------- join form ---------- */
+function showForm(msg){
+  $('#hd').hidden=true;$('#conn').hidden=true;$('#foot').hidden=true;$('#rx').hidden=true;
+  const code=urlCode||(P&&P.code)||'';
+  main.innerHTML=`<div class="card pop"><h1>Join the <span class="grad">session</span></h1><p style="margin-top:.6rem">Enter the code on the big screen and pick a name.</p>
+  <label>Code</label><input class="t code" id="fc" maxlength="5" autocomplete="off" autocapitalize="characters" inputmode="text" value="${esc(code)}" placeholder="• • • • •">
+  <label>Your name</label><input class="t" id="fn" maxlength="18" autocomplete="nickname" value="${esc((P&&P.n)||'')}" placeholder="e.g. Kasun">
+  <div class="err" id="fe">${msg||''}</div><button class="btn" id="fgo">Join</button></div>`;
+  $('#fc').oninput=e=>e.target.value=LL.normCode(e.target.value);
+  const go=()=>{const c=LL.normCode($('#fc').value),n=$('#fn').value.replace(/\s+/g,' ').trim().slice(0,18);
+    if(c.length!==5)return $('#fe').textContent='Enter the 5-character code.';
+    if(!n)return $('#fe').textContent='Please type your name.';
+    const same=P&&P.code===c;
+    P={pid:(same&&P.pid)||('p'+LL.rid(9)),code:c,n:n,av:(P&&P.av)||AV[Math.floor(Math.random()*AV.length)]};
+    save();hap();enter()};
+  $('#fgo').onclick=go;$('#fn').onkeydown=e=>{if(e.key==='Enter')go()};
+  (code&&!(P&&P.n)?$('#fn'):$('#fc')).focus&&0;
+}
+
+/* ---------- connection (never gives up, never discards the identity) ---------- */
+function enter(){
+  pid=P.pid;base=LL.base(P.code);joined=false;S=null;ME=null;pending=null;try{my=JSON.parse(localStorage.getItem('aimult.my.'+P.code)||'{}')}catch(e){my={}}
+  $('#hd').hidden=false;$('#conn').hidden=false;$('#foot').hidden=false;$('#rx').hidden=false;
+  $('#hav').textContent=P.av;$('#hnm').innerHTML=esc(P.n)+'<small>Session '+esc(P.code)+'</small>';
+  renderRx();render(true);
+  if(net)net.end();
+  net=LL.connect({url:LL.brokerFor(P.code),clientId:'c-'+pid+'-'+LL.rid(4),subs:[base+'/state',base+'/down/'+pid],
+    onStatus:s=>{status=s;paintConn()},
+    onUp:()=>{sendJoin()},
+    onMessage:onMsg});
+  clearInterval(tm);
+  tm=setInterval(()=>{ if(net&&net.connected()){net.pub(base+'/up/'+pid,{t:'hb'});if(!joined)sendJoin();retryPending()} paintConn()},4000);
+  wake();
+}
+const sendJoin=()=>net&&net.pub(base+'/up/'+pid,{t:'join',n:P.n,av:P.av});
+function onMsg(topic,m){
+  if(topic.endsWith('/state')){S=m;lastState=Date.now();S._at=Date.now();
+    const a=S.act||{};if(a.type==='quiz'&&a.phase==='q')a._end=S._at+a.left;
+    if(pending&&pending.t==='a'&&(a.type!=='quiz'||a.phase!=='q'||a.idx!==pending.q))pending=null;
+    if(pending&&pending.t==='g'&&(a.type!=='guess'||a.result||a.gen!==pending.gen))pending=null;
+    render();return}
+  if(m.t==='rejoin'){sendJoin();return}
+  ME=m;joined=true;if(m.n&&m.n!==P.n){P.n=m.n;save();$('#hnm').innerHTML=esc(P.n)+'<small>Session '+esc(P.code)+'</small>'}
+  $('#hpt').textContent=m.score||0;render();
+}
+function paintConn(){
+  const up=net&&net.connected(),hostOk=Date.now()-lastState<30000;
+  const d=$('#cd'),t=$('#ct');
+  if(!up){d.className='dot wait';t.textContent='Reconnecting… (you stay in the game)';}
+  else if(!joined){d.className='dot wait';t.textContent='Joining…';}
+  else if(!hostOk){d.className='dot wait';t.textContent='Connected — waiting for the presenter…';}
+  else{d.className='dot ok';t.textContent='Connected';}
+}
+async function wake(){try{if('wakeLock' in navigator)window._wl=await navigator.wakeLock.request('screen')}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&P){wake();if(net&&net.connected()){sendJoin()}}});
+
+/* ---------- reactions ---------- */
+function renderRx(){$('#rx').innerHTML=['👏','🔥','🤯','❤️','😂'].map(e=>`<button data-e="${e}" aria-label="React ${e}">${e}</button>`).join('');}
+let lastRx=0;
+$('#rx').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||Date.now()-lastRx<350||!net)return;lastRx=Date.now();hap();net.pub(base+'/up/'+pid,{t:'r',e:b.dataset.e})});
+$('#leave').onclick=e=>{e.preventDefault();if(confirm('Leave this session?')){try{localStorage.removeItem(KEY)}catch(x){}location.href=location.pathname}};
+
+/* ---------- activities ---------- */
+let my=JSON.parse(localStorage.getItem('aimult.my.'+(P&&P.code))||'{}');
+const saveMy=()=>{try{localStorage.setItem('aimult.my.'+P.code,JSON.stringify(my))}catch(e){}};
+let pending=null;
+function retryPending(){if(pending&&net&&net.connected())net.pub(base+'/up/'+pid,pending)}
+function sendPending(m){pending=m;retryPending()}
+let lastKey='',raf=0;
+function render(force){
+  const a=(S&&S.act)||{type:'none'};
+  const key=JSON.stringify([a.type,a.phase,a.idx,a.gen,a.result,a.correct,my.g,my.q,ME&&ME.score,ME&&ME.rank,ME&&ME.last,!!S,S&&S.label,joined]);
+  if(!force&&key===lastKey)return;lastKey=key;cancelAnimationFrame(raf);
+  if(!S){main.innerHTML=`<div class="card center pop"><div class="spin"></div><h2>You’re in${joined?'':'…'}</h2><p>${joined?'Waiting for the presenter to start…':'Joining the session…'}</p></div>`;return}
+  if(a.type==='guess')return renderGuess(a);
+  if(a.type==='quiz'&&a.phase)return renderQuiz(a);
+  const sc=ME&&ME.score?`<p style="margin-top:1rem">Score <b style="color:#fff">${ME.score}</b> · Rank <b style="color:#fff">#${ME.rank}</b> of ${ME.total}</p>`:'';
+  main.innerHTML=`<div class="card center pop"><div class="big">${esc(P.av)}</div><h2 style="margin-top:.6rem">You’re in, <span class="grad">${esc(P.n)}</span>!</h2><p>Now showing</p><p style="color:#fff;font-weight:600;margin-top:.2rem">${esc(S.chapter||'')}${S.label?' · '+esc(S.label):''}</p>${sc}<p style="margin-top:1rem;font-size:.85rem">Send a reaction below 👇</p></div>`;
+}
+function renderGuess(a){
+  if(my.gGen!==a.gen){my.gGen=a.gen;my.g=null;saveMy()}
+  if(a.result){
+    const l=ME&&ME.last&&ME.last.k==='guess'?ME.last:null;
+    main.innerHTML=`<div class="card center pop"><div class="big">🌀</div><h2>It was <span class="grad">${esc(a.result)}</span>!</h2>${l?(l.ok?'<div class="res ok">🎉 You got it! +'+l.pts+'</div>':'<div class="res no">'+(l.v?'You said '+esc(l.v)+' 😅':'No guess this time')+'</div>'):''}<p style="margin-top:.8rem">Rank <b style="color:#fff">#${ME?ME.rank:'-'}</b></p></div>`;return}
+  if(my.g){main.innerHTML=`<div class="card center pop"><div class="big">🔒</div><h2>Locked in: <span class="grad">${esc(my.g)}</span></h2><p>Waiting for the big reveal…</p></div>`;return}
+  main.innerHTML=`<div class="card pop"><h2>Which name?<br><span class="grad">🌀 Guess the cyclone</span></h2><div class="opts two">${a.names.map(n=>`<button class="nb" data-n="${esc(n)}">${esc(n)}</button>`).join('')}</div></div>`;
+  main.querySelectorAll('.nb').forEach(b=>b.onclick=()=>{hap();my.g=b.dataset.n;saveMy();sendPending({t:'g',v:my.g,gen:a.gen});lastKey='';render()});
+}
+function renderQuiz(a){
+  if(my.qGen!==a.gen){my.qGen=a.gen;my.q={};saveMy()}
+  const l=ME&&ME.last&&ME.last.k==='quiz'&&ME.last.idx===a.idx?ME.last:null;
+  if(a.phase==='lobby'){main.innerHTML=`<div class="card center pop"><div class="big">🧠</div><h2>Quiz time!</h2><p>Get ready — faster answers earn more points.</p></div>`;return}
+  if(a.phase==='end'){main.innerHTML=`<div class="card center pop"><div class="big">${ME&&ME.rank<=3?['🥇','🥈','🥉'][ME.rank-1]:'🏁'}</div><h2>You finished <span class="grad">#${ME?ME.rank:'-'}</span></h2><p>of ${ME?ME.total:'-'} players</p><div class="res" style="margin-top:.6rem">${ME?ME.score:0} pts</div></div>`;return}
+  if(a.phase==='reveal'){
+    const got=my.q&&my.q[a.idx];
+    main.innerHTML=`<div class="card center pop"><div class="big">${l?(l.ok?'✅':(l.none?'⏰':'❌')):'…'}</div><h2>${l?(l.ok?'Correct!':(l.none?'Time’s up':'Not quite')):'Waiting…'}</h2>${l&&l.ok?'<div class="res ok">+'+l.pts+'</div>':''}<p style="margin-top:.8rem">Rank <b style="color:#fff">#${ME?ME.rank:'-'}</b> · ${ME?ME.score:0} pts</p></div>`;return}
+  const done=my.q&&my.q[a.idx];
+  if(done){main.innerHTML=`<div class="card center pop"><div class="big">🔒</div><h2>Locked in!</h2><p>Waiting for the others…</p></div>`;return}
+  main.innerHTML=`<div class="card pop"><div class="tbar"><i id="tb"></i></div><h2>${esc(a.text)}</h2><div class="opts">${a.opts.map((o,i)=>`<button class="ob o${i}" data-k="${esc(o.k)}"><i>${SH[i]}</i>${esc(o.n)}</button>`).join('')}</div></div>`;
+  main.querySelectorAll('.ob').forEach(b=>b.onclick=()=>{hap();my.q=my.q||{};my.q[a.idx]=b.dataset.k;saveMy();sendPending({t:'a',q:a.idx,o:b.dataset.k,gen:a.gen});lastKey='';render()});
+  const tick=()=>{const left=Math.max(0,(S.act._end||0)-Date.now()),e=$('#tb');if(e)e.style.width=(left/a.dur*100)+'%';if(left>0&&e)raf=requestAnimationFrame(tick)};tick();
+}
+
+/* ---------- boot ---------- */
+if(typeof mqtt==='undefined'){main.innerHTML='<div class="card"><h2>Something is missing</h2><p>Couldn’t load the live library. Check your connection and reload.</p></div>'}
+else if(P&&P.code&&P.n&&(!urlCode||urlCode===P.code)){enter()}
+else showForm();
+})();
+</script>
+</body>
+</html>
