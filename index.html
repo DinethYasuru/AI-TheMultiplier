@@ -3,124 +3,138 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 <title>AI Asia Summit 2026 – Team Debrief</title>
 <style>
-:root{--bg:#ffffff;--fg:#0b1530;--mut:#5b6478;--a:#e8b84b;--b:#f5c842;--c:#b8860b;--gold-d:#9a6b00;--card:#ffffff;--bd:rgba(11,21,48,.10);--sh:0 10px 30px rgba(11,21,48,.07)}
+:root{--bg:#f6f9fe;--fg:#14213d;--mut:#5f6b82;--blue:#4285f4;--red:#ea4335;--yel:#fbbc04;--grn:#34a853;--bd:rgba(20,33,61,.09);--sh:0 8px 24px rgba(20,33,61,.07)}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
-body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(60vmax 40vmax at 100% 0%,rgba(232,184,75,.14),transparent 60%),radial-gradient(50vmax 40vmax at 0% 100%,rgba(232,184,75,.08),transparent 60%),radial-gradient(rgba(11,21,48,.06) 1px,transparent 1px) 0 0/28px 28px}
-.deck{position:relative;z-index:1;height:100%}
-.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:6vh 8vw;opacity:0;transform:translateY(24px) scale(.99);pointer-events:none;transition:opacity .5s,transform .5s}
+html,body{height:100%;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;overflow:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(40vmax 30vmax at 100% 0,rgba(66,133,244,.12),transparent 65%),radial-gradient(40vmax 30vmax at 0 100%,rgba(52,168,83,.10),transparent 65%)}
+.stripe{position:fixed;top:0;left:0;right:0;height:6px;display:flex;z-index:6}
+.stripe i{flex:1}.stripe i:nth-child(1){background:var(--blue)}.stripe i:nth-child(2){background:var(--red)}.stripe i:nth-child(3){background:var(--yel)}.stripe i:nth-child(4){background:var(--grn)}
+.prog{position:fixed;top:6px;left:0;height:3px;background:var(--fg);z-index:6;transition:width .4s}
+.deck{position:relative;height:100%}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:7vh 7vw 8vh;opacity:0;transform:translateX(30px);pointer-events:none;transition:opacity .45s,transform .45s}
 .slide.on{opacity:1;transform:none;pointer-events:auto}
-.tag{display:inline-block;font-size:clamp(11px,1.1vw,15px);letter-spacing:.2em;text-transform:uppercase;color:var(--gold-d);font-weight:600;margin-bottom:2.2vh;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-h1,h2,.num,.card h3{font-family:"Space Grotesk",Inter,sans-serif}
-h1{font-size:clamp(40px,8vw,120px);line-height:.98;font-weight:800;letter-spacing:-.03em}
-h2{font-size:clamp(30px,4.6vw,68px);line-height:1.05;font-weight:800;letter-spacing:-.02em;margin-bottom:3vh}
-.g{background:linear-gradient(90deg,#b8860b,#e8b84b 60%,#f5c842);-webkit-background-clip:text;background-clip:text;color:transparent}
-p.lead{font-size:clamp(16px,1.9vw,28px);color:var(--mut);max-width:44ch;margin-top:3vh;line-height:1.4}
-.meta{margin-top:5vh;display:flex;gap:1.2vw;flex-wrap:wrap}
-.chip{padding:.7vh 1.2vw;border:1px solid var(--bd);border-radius:99px;background:#fff;box-shadow:var(--sh);font-size:clamp(12px,1.2vw,18px);color:var(--mut)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6vw}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:3vh 1.8vw;box-shadow:var(--sh);border-top:3px solid var(--a)}
-.card .n{font-size:clamp(12px,1.1vw,16px);letter-spacing:.15em;color:var(--gold-d);font-weight:700}
-.card h3{font-size:clamp(20px,2.4vw,36px);line-height:1.1;margin:1.4vh 0;font-weight:700}
-.card p{font-size:clamp(14px,1.35vw,20px);color:var(--mut);line-height:1.4}
-.big{display:grid;grid-template-columns:1.1fr 1fr;gap:4vw;align-items:center}
-.big .num{font-size:clamp(90px,18vw,280px);font-weight:900;line-height:.85;letter-spacing:-.05em}
-.pts{list-style:none;display:grid;gap:2vh}
-.pts li{font-size:clamp(16px,2vw,30px);line-height:1.3;padding-left:1.6em;position:relative}
-.pts li:before{content:"";position:absolute;left:0;top:.5em;width:.7em;height:.7em;border-radius:50%;background:linear-gradient(135deg,#e8b84b,#f5c842);box-shadow:0 0 0 4px rgba(232,184,75,.2)}
-.pts small{display:block;color:var(--mut);font-size:.65em;margin-top:.3vh}
-.for{margin-top:3.5vh;padding:2vh 1.6vw;border-left:4px solid var(--a);background:#fff;box-shadow:var(--sh);border-radius:0 14px 14px 0;font-size:clamp(14px,1.6vw,24px)}
-.for b{color:var(--gold-d)}
-.bar{position:fixed;left:0;top:0;height:4px;background:linear-gradient(90deg,#e8b84b,#f5c842);z-index:5;transition:width .4s}
-.hud{position:fixed;bottom:2.5vh;left:0;right:0;display:flex;justify-content:space-between;padding:0 4vw;z-index:5;font-size:12px;color:var(--mut);letter-spacing:.1em}
-.hud button{background:#f5c842;border:0;color:#0c0a08;font-weight:700;border-radius:99px;padding:.8vh 1.2vw;cursor:pointer;font:inherit}
-.timer{font-variant-numeric:tabular-nums}
-
-.tiles{display:flex;flex-wrap:wrap;gap:1vh .8vw;margin-top:1.6vh}
-.t{padding:.8vh 1vw;border-radius:99px;background:#fff;border:1px solid var(--bd);box-shadow:var(--sh);font-size:clamp(13px,1.45vw,22px);font-weight:600}
-.t small{color:var(--mut);font-weight:400;margin-left:.4em;font-size:.8em}
-.card.k{border-top-color:var(--fg)}
-.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2vw}
-.flow .card{padding:2.2vh 1.2vw}
-.flow .card h3{font-size:clamp(16px,1.8vw,26px)}
-.flow .card.hot{border-top-color:#e8b84b;background:linear-gradient(180deg,#fff8e1,#fff)}
-.stat{font-size:clamp(70px,12vw,180px);font-weight:900;line-height:.9;letter-spacing:-.04em}
-@media(max-width:800px){.flow{grid-template-columns:1fr 1fr}}
-@media(max-width:800px){.grid,.big{grid-template-columns:1fr}.slide{overflow:auto;justify-content:flex-start;padding-top:8vh}}
+h1,h2,h3,.big{font-family:Manrope,Inter,sans-serif}
+h1{font-size:clamp(40px,7.5vw,112px);line-height:1;font-weight:800;letter-spacing:-.035em}
+h2{font-size:clamp(28px,4vw,60px);line-height:1.05;font-weight:800;letter-spacing:-.025em;margin-bottom:2.6vh}
+.k{display:inline-flex;align-items:center;gap:.6em;font-size:clamp(11px,1.1vw,15px);font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:2vh}
+.k:before{content:"";width:2.2em;height:4px;border-radius:4px;background:var(--c,var(--blue))}
+.hl{background:linear-gradient(transparent 62%,var(--h,rgba(251,188,4,.55)) 62%);padding:0 .08em}
+p.lead{font-size:clamp(16px,1.9vw,28px);color:var(--mut);max-width:42ch;margin-top:3vh;line-height:1.4}
+.chips{margin-top:4.5vh;display:flex;gap:.9vw;flex-wrap:wrap}
+.chip{padding:.8vh 1.2vw;border-radius:10px;background:#fff;border:1px solid var(--bd);box-shadow:var(--sh);font-size:clamp(12px,1.2vw,18px);font-weight:500}
+.g{display:grid;gap:1.3vw}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.c{background:#fff;border:1px solid var(--bd);border-left:6px solid var(--c,var(--blue));border-radius:14px;padding:2.2vh 1.3vw;box-shadow:var(--sh)}
+.c .l{font-size:clamp(10px,.95vw,13px);font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--c,var(--blue))}
+.c h3{font-size:clamp(17px,1.9vw,28px);font-weight:800;margin:.6vh 0 .5vh;letter-spacing:-.01em}
+.c p{font-size:clamp(12px,1.2vw,17px);color:var(--mut);line-height:1.35}
+.b{--c:var(--blue)}.r{--c:var(--red)}.y{--c:#e8a400}.n{--c:var(--grn)}
+.focus{background:linear-gradient(180deg,#fff,#eef4ff);outline:2px solid var(--blue)}
+.col h4{font-family:Manrope;font-size:clamp(14px,1.5vw,21px);margin-bottom:1.2vh;color:var(--c)}
+.col .c{margin-bottom:1.2vh;padding:1.6vh 1.1vw}
+.col .c h3{font-size:clamp(15px,1.6vw,23px);margin:0}
+.col .c p{margin-top:.3vh}
+.split{display:grid;grid-template-columns:1fr 1.2fr;gap:4vw;align-items:center}
+.big{font-size:clamp(70px,13vw,200px);font-weight:800;line-height:.9;letter-spacing:-.05em;color:var(--c,var(--blue))}
+.list{list-style:none;display:grid;gap:1.8vh}
+.list li{font-size:clamp(16px,2vw,29px);line-height:1.3;padding-left:1.5em;position:relative;font-weight:500}
+.list li:before{content:"";position:absolute;left:0;top:.45em;width:.65em;height:.65em;border-radius:3px;background:var(--c,var(--blue));transform:rotate(45deg)}
+.list small{display:block;font-weight:400;color:var(--mut);font-size:.62em;margin-top:.3vh}
+.note{margin-top:3vh;padding:1.8vh 1.4vw;border-radius:12px;background:#fff;border:1px solid var(--bd);box-shadow:var(--sh);font-size:clamp(14px,1.6vw,23px)}
+.note b{color:var(--blue)}
+.hud{position:fixed;bottom:2.2vh;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:0 3vw;z-index:6;font-size:12px;color:var(--mut)}
+.hud button{background:var(--fg);color:#fff;border:0;border-radius:8px;padding:.8vh 1.1vw;cursor:pointer;font:inherit}
+@media(max-width:800px){.g3,.g4,.split{grid-template-columns:1fr 1fr}.slide{overflow:auto;justify-content:flex-start;padding-top:9vh}}
 </style>
 </head>
 <body>
-<div class="bar" id="bar"></div>
+<div class="stripe"><i></i><i></i><i></i><i></i></div><div class="prog" id="bar"></div>
 <main class="deck" id="deck">
 
-<!-- 1 Title -->
 <section class="slide on">
-  <span class="tag">Team Debrief · 5 min</span>
-  <h1>AI Asia<br><span class="g">Summit 2026</span></h1>
-  <p class="lead">“AI the Multiplier” — what I saw, and what Google showed that matters to us.</p>
-  <div class="meta"><span class="chip">12 Nov 2026</span><span class="chip">Cinnamon Grand, Colombo</span><span class="chip">SLASSCOM</span></div>
+  <span class="k">Team debrief · 5 min</span>
+  <h1>AI Asia<br><span class="hl">Summit 2026</span></h1>
+  <p class="lead">“AI the Multiplier” — what I saw, and everything Google showed.</p>
+  <div class="chips"><span class="chip">12 Nov 2026</span><span class="chip">Cinnamon Grand, Colombo</span><span class="chip">SLASSCOM</span></div>
 </section>
 
-<!-- 2 Day flow -->
 <section class="slide">
-  <span class="tag">0:20 · The day</span>
-  <h2>The day, <span class="g">in one line each</span></h2>
-  <div class="flow">
-    <div class="card"><div class="n">KEYNOTE</div><h3>AWS</h3><p>Data on cloud services</p></div>
-    <div class="card"><div class="n">TALK</div><h3>Univ. of Colombo</h3><p>Medical data, seeking collaborators</p></div>
-    <div class="card hot"><div class="n">KEYNOTE · OUR FOCUS</div><h3>Google</h3><p>AI for science &amp; Earth</p></div>
-    <div class="card"><div class="n">TALK</div><h3>The Agentic Age</h3><p>Prompting → autonomous systems</p></div>
-    <div class="card"><div class="n">PANEL</div><h3>AI Governance &amp; Policy</h3><p>Discussion</p></div>
-    <div class="card"><div class="n">BREAKOUTS</div><h3>3 industries</h3><p>Banking &amp; Finance · Healthcare &amp; Life Sciences · Manufacturing &amp; Supply Chain</p></div>
-    <div class="card"><div class="n">SESSION</div><h3>AI-Ready Culture</h3><p>Building it</p></div>
-    <div class="card"><div class="n">CLOSER</div><h3>2027</h3><p>What to expect</p></div>
+  <span class="k">0:20 · The day</span>
+  <h2>The day in <span class="hl">8 sessions</span></h2>
+  <div class="g g4">
+    <div class="c r"><div class="l">Keynote</div><h3>AWS</h3><p>Data with cloud services</p></div>
+    <div class="c y"><div class="l">Talk</div><h3>Univ. of Colombo</h3><p>Faculty of Medicine: medical data</p></div>
+    <div class="c b focus"><div class="l">Keynote · our focus</div><h3>Google</h3><p>AI for science &amp; Earth</p></div>
+    <div class="c n"><div class="l">Talk</div><h3>The Agentic Age</h3><p>Prompting → autonomous systems</p></div>
+    <div class="c r"><div class="l">Discussion</div><h3>AI Governance &amp; Policy</h3><p>Panel</p></div>
+    <div class="c y"><div class="l">Breakouts</div><h3>3 industries</h3><p>Banking &amp; Finance · Healthcare &amp; Life Sciences · Manufacturing &amp; Supply Chain / Logistics</p></div>
+    <div class="c b"><div class="l">Session</div><h3>AI-Ready Culture</h3><p>Building one</p></div>
+    <div class="c n"><div class="l">Closer</div><h3>2027</h3><p>What to expect</p></div>
   </div>
 </section>
 
-<!-- 3 AWS + UoC -->
 <section class="slide">
-  <span class="tag">0:30 · The opening</span>
-  <div class="big">
-    <div><div class="num g">Data</div></div>
+  <span class="k">0:30 · Opening</span>
+  <div class="split">
+    <div class="big">Data</div>
     <div>
-      <h2>Everything starts <span class="g">with data</span></h2>
-      <ul class="pts">
-        <li>AWS keynote: all about data on cloud services</li>
-        <li>University of Colombo, Faculty of Medicine: sitting on huge medical data<small>…and waiting for people to collaborate and build useful applications</small></li>
+      <h2>It all starts <span class="hl">with data</span></h2>
+      <ul class="list">
+        <li>AWS keynote: all about data, on cloud services</li>
+        <li>University of Colombo, Faculty of Medicine: sitting on huge medical data<small>…waiting for people to collaborate and build useful applications</small></li>
       </ul>
     </div>
   </div>
-  <div class="for"><b>Takeaway:</b> the data exists and the partners are open. The gap is people who build.</div>
 </section>
 
-<!-- 4 Google models -->
 <section class="slide">
-  <span class="tag">1:00 · Google keynote · The toolbox</span>
-  <h2>Google’s AI for <span class="g">science</span></h2>
-  <div class="grid">
-    <div class="card"><div class="n">RESEARCH &amp; BUILD</div>
-      <div class="tiles"><span class="t">Gemini Notebook</span><span class="t">AI Co-scientist</span><span class="t">Antigravity</span></div></div>
-    <div class="card"><div class="n">GENOMICS &amp; LIFE SCIENCE</div>
-      <div class="tiles"><span class="t">AlphaFold</span><span class="t">AlphaGenome</span><span class="t">AlphaMissense</span><span class="t">DeepVariant</span><span class="t">DeepSomatic</span><span class="t">DeepConsensus</span></div></div>
-    <div class="card"><div class="n">EARTH &amp; SYSTEMS</div>
-      <div class="tiles"><span class="t">AlphaEarth</span><span class="t">Population Dynamics</span><span class="t">Earth AI</span><span class="t">AlphaChip</span></div></div>
+  <span class="k" style="--c:var(--blue)">1:00 · Google keynote · 1 of 3</span>
+  <h2>Research, build &amp; <span class="hl">planet-scale</span> tools</h2>
+  <div class="g g3">
+    <div class="col b"><h4>Research &amp; build</h4>
+      <div class="c b"><h3>Gemini Notebook</h3><p>Notebook-style research with Gemini</p></div>
+      <div class="c b"><h3>AI Co-scientist</h3><p>Agents that help generate research hypotheses</p></div>
+      <div class="c b"><h3>Antigravity</h3><p>Agent-first coding environment</p></div>
+    </div>
+    <div class="col r"><h4>Earth &amp; society</h4>
+      <div class="c r"><h3>AlphaEarth</h3><p>Planet-scale satellite understanding</p></div>
+      <div class="c r"><h3>Population Dynamics</h3><p>Population-scale patterns</p></div>
+      <div class="c r"><h3>Earth AI</h3><p>Geospatial AI models</p></div>
+    </div>
+    <div class="col y"><h4>Hardware</h4>
+      <div class="c y"><h3>AlphaChip</h3><p>AI-designed chip layouts</p></div>
+    </div>
   </div>
-  <div class="for"><b>Link:</b> Sri Lanka’s medical data + these genomics models = a real collaboration opportunity.</div>
 </section>
 
-<!-- 5 Google Earth AI -->
 <section class="slide">
-  <span class="tag">1:00 · Google keynote · In action</span>
-  <div class="big">
-    <div><div class="stat g">5 days</div><p class="lead">Cyclone <b>Melissa</b> predicted 5 days in advance.</p></div>
+  <span class="k" style="--c:var(--grn)">1:00 · Google keynote · 2 of 3</span>
+  <h2>Genomics &amp; <span class="hl" style="--h:rgba(52,168,83,.4)">life science</span></h2>
+  <div class="g g3">
+    <div class="c n"><div class="l">Structure</div><h3>AlphaFold</h3><p>Protein structure prediction</p></div>
+    <div class="c n"><div class="l">DNA</div><h3>AlphaGenome</h3><p>How DNA changes affect the genome</p></div>
+    <div class="c n"><div class="l">Variants</div><h3>AlphaMissense</h3><p>Flags harmful missense mutations</p></div>
+    <div class="c n"><div class="l">Variants</div><h3>DeepVariant</h3><p>Calls genetic variants from sequencing data</p></div>
+    <div class="c n"><div class="l">Cancer</div><h3>DeepSomatic</h3><p>Finds somatic (tumour) mutations</p></div>
+    <div class="c n"><div class="l">Sequencing</div><h3>DeepConsensus</h3><p>Corrects sequencing errors</p></div>
+  </div>
+  <div class="note"><b>Link:</b> University of Colombo has the medical data and wants collaborators. These are the models.</div>
+</section>
+
+<section class="slide">
+  <span class="k" style="--c:var(--red)">1:00 · Google keynote · 3 of 3</span>
+  <div class="split">
     <div>
-      <h2>AI for <span class="g">Earth</span></h2>
-      <ul class="pts">
-        <li>Agriculture<small>APIs available</small></li>
-        <li>Weather<small>WeatherNext 3 model</small></li>
+      <div class="big" style="--c:var(--red)">5 days</div>
+      <p class="lead" style="margin-top:2vh">Cyclone <b>Melissa</b> predicted 5 days in advance.</p>
+    </div>
+    <div>
+      <h2>AI for <span class="hl" style="--h:rgba(234,67,53,.3)">weather &amp; Earth</span></h2>
+      <ul class="list" style="--c:var(--red)">
+        <li>AI for Agriculture<small>APIs available</small></li>
+        <li>AI for Weather<small>WeatherNext 3 model</small></li>
         <li>Flood Hub</li>
         <li>Wildfire<small>accurate down to a 25 m² area</small></li>
         <li>Air quality</li>
@@ -129,37 +143,35 @@ p.lead{font-size:clamp(16px,1.9vw,28px);color:var(--mut);max-width:44ch;margin-t
   </div>
 </section>
 
-<!-- 6 Agentic + governance -->
 <section class="slide">
-  <span class="tag">0:45 · The rest of the day</span>
-  <h2>From prompts to <span class="g">autonomous systems</span></h2>
-  <div class="grid">
-    <div class="card k"><div class="n">AGENTIC AGE</div><h3>Prompting → autonomy</h3><p>AI moves from answering to doing the work.</p></div>
-    <div class="card k"><div class="n">GOVERNANCE &amp; POLICY</div><h3>Panel discussion</h3><p>Rules and guardrails for adoption.</p></div>
-    <div class="card k"><div class="n">BREAKOUTS · CULTURE · 2027</div><h3>Industry + people</h3><p>Finance, Healthcare, Manufacturing &amp; Supply Chain; building an AI-ready culture; what to expect in 2027.</p></div>
+  <span class="k" style="--c:var(--yel)">0:45 · The rest of the day</span>
+  <h2>Agents, rules, <span class="hl">industries &amp; 2027</span></h2>
+  <div class="g g4">
+    <div class="c n"><div class="l">Agentic Age</div><h3>Prompting → autonomy</h3><p>From prompts to autonomous systems</p></div>
+    <div class="c r"><div class="l">Panel</div><h3>Governance &amp; Policy</h3><p>AI governance discussion</p></div>
+    <div class="c y"><div class="l">Breakouts</div><h3>Banking · Health · Manufacturing</h3><p>Finance; Healthcare &amp; Life Sciences; Manufacturing &amp; Supply Chain / Logistics</p></div>
+    <div class="c b"><div class="l">Culture · 2027</div><h3>AI-ready, then what next</h3><p>Building an AI-ready culture; what to expect in 2027</p></div>
   </div>
 </section>
 
-<!-- 7 Action -->
 <section class="slide">
-  <span class="tag">0:45 · Try this week</span>
-  <h2>What <span class="g">we can do</span></h2>
-  <ul class="pts">
-    <li>Explore Google’s Earth AI &amp; agriculture / weather APIs for our use cases</li>
-    <li>Look at medical-data collaboration with the University of Colombo</li>
-    <li>Pick one agentic workflow to prototype</li>
+  <span class="k">0:35 · Try this week</span>
+  <h2>What <span class="hl">we can do</span></h2>
+  <ul class="list">
+    <li>Test Google’s agriculture &amp; weather APIs (WeatherNext 3, Flood Hub)</li>
+    <li>Explore a medical-data collaboration with the University of Colombo</li>
+    <li>Prototype one agentic workflow</li>
   </ul>
 </section>
 
-<!-- 8 Close -->
 <section class="slide">
-  <span class="tag">0:10 · Close</span>
-  <h1>AI is a <span class="g">multiplier.</span></h1>
-  <p class="lead">Questions? I’ll share notes and links after. Thank you.</p>
+  <span class="k">Close</span>
+  <h1>AI is a <span class="hl">multiplier.</span></h1>
+  <p class="lead">Questions? Notes and links to follow. Thank you.</p>
 </section>
 
 </main>
-<div class="hud"><span class="timer" id="t">0:00</span><span id="c">1 / 8</span><span><button id="p">◀</button> <button id="n">▶</button></span></div>
+<div class="hud"><span id="t">0:00</span><span id="c"></span><span><button id="p">◀</button> <button id="n">▶</button></span></div>
 <script>
 const s=[...document.querySelectorAll('.slide')];let i=0,t0=null;
 const bar=document.getElementById('bar'),c=document.getElementById('c');
