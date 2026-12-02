@@ -106,3 +106,36 @@
 .vres{font:800 1.9rem Manrope}.vres.ok{color:#7be495}.vres.no{color:#ff8a80}
 #vact{bottom:4.9rem}
 #vrxbar,#vback{z-index:65}
+
+/* ---- audience look: colourful, deck stays visible ---- */
+#vjoin{background:rgba(6,8,15,.55);backdrop-filter:blur(6px)}
+.vwelcome{border:2px solid transparent;background:linear-gradient(#0d1120,#0d1120) padding-box,linear-gradient(135deg,#4285f4,#ea4335,#fbbc04,#34a853) border-box;box-shadow:0 30px 90px -20px rgba(66,133,244,.6)}
+.vlogos{display:flex;gap:.5rem;margin-bottom:1rem}
+.vlogos img{width:2.6rem;height:2.6rem;border-radius:22%;background:#fff;padding:.35rem;object-fit:contain;animation:bob 4s ease-in-out infinite}
+.vlogos img:nth-child(2){animation-delay:-.8s}.vlogos img:nth-child(3){animation-delay:-1.6s}.vlogos img:nth-child(4){animation-delay:-2.4s}.vlogos img:nth-child(5){animation-delay:-3.2s}
+.vav{display:grid;grid-template-columns:repeat(6,1fr);gap:.4rem;margin-top:1rem}
+.vav button{aspect-ratio:1;border-radius:50%;border:2px solid transparent;background:var(--glass);font-size:1.5rem;cursor:pointer}
+.vav button.on{border-color:#fff;background:rgba(255,255,255,.18);transform:scale(1.08)}
+.vsess{margin-top:.9rem;font-size:.78rem;color:var(--mut);letter-spacing:.06em}.vsess b{color:#fff;letter-spacing:.3em}
+.vcard .go{background:linear-gradient(135deg,#4285f4,#8f5cf7 55%,#ea4335);color:#fff;box-shadow:0 12px 30px -10px #4285f4}
+.vcard .go.ghost{background:var(--glass);box-shadow:none}
+#vact{align-items:flex-end;padding:0;background:rgba(3,5,10,.4);backdrop-filter:blur(2px)}
+.vsheet{width:100%;max-width:36rem;border-radius:1.6rem 1.6rem 0 0;border-top:4px solid var(--ac,#4285f4);max-height:72dvh;overflow:auto;animation:sheet .35s}
+@keyframes sheet{from{transform:translateY(100%)}}
+.vtag{display:inline-block;font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ac);margin-bottom:.7rem}
+.vnb:nth-child(8n+1){border-color:#4285f4}.vnb:nth-child(8n+2){border-color:#ea4335}.vnb:nth-child(8n+3){border-color:#fbbc04}.vnb:nth-child(8n+4){border-color:#34a853}.vnb:nth-child(8n+5){border-color:#c58af9}.vnb:nth-child(8n+6){border-color:#ff8a65}.vnb:nth-child(8n+7){border-color:#00bcd4}.vnb:nth-child(8n+8){border-color:#e91e63}
+.vnb{border-width:2px}
+/* big, obvious slide buttons for the audience */
+.viewer .hud .nv button#p,.viewer .hud .nv button#n{min-width:5.4rem;height:3rem;padding:0 1.1rem;border:0;color:#fff;font-weight:700;font-size:.9rem;background:linear-gradient(135deg,#4285f4,#8f5cf7);box-shadow:0 10px 26px -10px #4285f4}
+.viewer .hud .nv button#p{background:linear-gradient(135deg,#34a853,#4285f4)}
+.viewer .hud .nv button#p span,.viewer .hud .nv button#n span{margin:0 .3rem}
+.viewer .hud .nv{gap:.5rem}
+@media(max-width:640px){
+  .viewer .hud .ring,.viewer .hud .cnt{display:none}
+  .viewer .hud #vme{max-width:7rem}
+  .viewer .hud{gap:.4rem}
+  .viewer .hud .nv button#p,.viewer .hud .nv button#n{min-width:4.4rem;padding:0 .8rem}
+  #vrxbar,#vback{bottom:5rem}
+}
+.viewer .hud .nv button#p,.viewer .hud .nv button#n{display:flex;align-items:center;justify-content:center;white-space:nowrap}
+.hud .vme{display:flex;align-items:center;height:2.8rem}

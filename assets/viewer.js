@@ -23,23 +23,27 @@
   try { my = JSON.parse(localStorage.getItem('aimult.my.' + CODE)) || {}; } catch (e) { my = {}; }
 
   /* ---------- name form ---------- */
+  var EMO = ['🦊', '🐼', '🦄', '🐯', '🐙', '🦉', '🐧', '🦁', '🐸', '🐳', '🦋', '🐝'];
   function showForm(msg) {
     var ov = $('#vjoin');
     if (!ov) { ov = document.createElement('div'); ov.id = 'vjoin'; ov.className = 'vov'; document.body.appendChild(ov); }
     ov.hidden = false;
-    ov.innerHTML = '<div class="vcard"><h1>Join the <span class="grad">session</span></h1><p style="margin-top:.6rem">Pick a name — you’ll see the same slides as the presenter.</p>' +
-      '<label>Session</label><input id="vjc" value="' + esc(CODE) + '" readonly style="text-align:center;letter-spacing:.4em;font-weight:800">' +
+    var pick = (old && old.av) || EMO[Math.floor(Math.random() * EMO.length)];
+    ov.innerHTML = '<div class="vcard vwelcome"><div class="vlogos">' + ['gemini', 'antigravity', 'earthengine', 'deepmind', 'maps'].map(function (n) { return '<img src="assets/logos/' + n + '.png" alt="">'; }).join('') + '</div>' +
+      '<h1>Join the <span class="grad">session</span></h1><p style="margin-top:.5rem">Pick an avatar and a name. You’ll see the same slides as the presenter, live.</p>' +
+      '<div class="vav" id="vav">' + EMO.map(function (e) { return '<button type="button" data-e="' + e + '" class="' + (e === pick ? 'on' : '') + '">' + e + '</button>'; }).join('') + '</div>' +
       '<label>Your name</label><input id="vjn" maxlength="18" autocomplete="nickname" placeholder="e.g. Kasun" value="' + esc((old && old.n) || '') + '">' +
-      '<div class="err" id="vje">' + (msg || '') + '</div><button class="go" id="vjgo">Join</button></div>';
+      '<div class="vsess">Session <b>' + esc(CODE) + '</b></div><div class="err" id="vje">' + (msg || '') + '</div><button class="go" id="vjgo">Let’s go →</button></div>';
+    $('#vav').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; pick = b.dataset.e; [].forEach.call(this.children, function (x) { x.classList.toggle('on', x === b); }); hap(); };
     var go = function () {
       var n = $('#vjn').value.replace(/\s+/g, ' ').trim().slice(0, 18);
       if (!n) { $('#vje').textContent = 'Please type your name.'; return; }
-      P = { pid: (old && old.pid) || ('p' + LL.rid(9)), code: CODE, n: n, av: (old && old.av) || AV[Math.floor(Math.random() * AV.length)] };
+      P = { pid: (old && old.pid) || ('p' + LL.rid(9)), code: CODE, n: n, av: pick };
       try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {}
       hap(); ov.hidden = true; enter();
     };
     $('#vjgo').onclick = go; $('#vjn').onkeydown = function (e) { if (e.key === 'Enter') go(); };
-    setTimeout(function () { $('#vjn').focus(); }, 100);
+    setTimeout(function () { $('#vjn').focus(); }, 150);
   }
 
   /* ---------- connection: never gives up, never drops the identity ---------- */
@@ -124,7 +128,7 @@
     if (!live || actKey(a) === dismissed) { if (ov) ov.hidden = true; cancelAnimationFrame(raf); return; }
     if (!ov) { ov = document.createElement('div'); ov.id = 'vact'; ov.className = 'vov'; document.body.appendChild(ov); }
     var html = a.type === 'guess' ? guessHtml(a) : quizHtml(a);
-    if (ov.dataset.k !== html.k) { ov.innerHTML = '<div class="vcard">' + html.h + '</div>'; ov.dataset.k = html.k; bindAct(ov, a); }
+    if (ov.dataset.k !== html.k) { ov.innerHTML = '<div class="vcard vsheet" style="--ac:' + (a.type === 'guess' ? '#ea4335' : '#34a853') + '"><div class="vtag">● LIVE · ' + (a.type === 'guess' ? 'Guess the name' : 'Quiz ' + (a.idx != null && a.phase !== 'lobby' && a.phase !== 'end' ? (a.idx + 1) + '/' + a.total : '')) + '</div>' + html.h + '</div>'; ov.dataset.k = html.k; bindAct(ov, a); }
     ov.hidden = false;
   }
   function closeBtn() { return '<button class="go ghost" data-close="1">Back to the slides</button>'; }
@@ -159,6 +163,8 @@
     var a = S && S.act;
     if (pending && (!a || (pending.t === 'a' && (a.type !== 'quiz' || a.phase !== 'q' || a.idx !== pending.q)) || (pending.t === 'g' && (a.type !== 'guess' || a.result)))) pending = null;
   }, 2000);
+
+  var pb = $('#p'), nb = $('#n'); if (pb) pb.innerHTML = '◀<span> Prev</span>'; if (nb) nb.innerHTML = '<span>Next </span>▶';
 
   /* ---------- boot ---------- */
   if (typeof mqtt === 'undefined') { alert('Could not load the live library — check your connection and reload.'); return; }
