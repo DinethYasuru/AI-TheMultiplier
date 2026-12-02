@@ -181,8 +181,8 @@
 .bsvg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .bfill{fill:var(--c)}
 .bbody span{position:absolute;left:4%;right:4%;top:40%;transform:translateY(-50%);text-align:center;white-space:nowrap;color:#fff;font-family:Manrope,sans-serif;font-weight:800;text-shadow:0 1px 5px rgba(0,0,0,.45)}
-.bstr{display:block;width:1.1rem;height:calc(5.2rem * var(--sz));margin-top:-2px;overflow:visible;transform-origin:50% 0;animation:strw 2.4s ease-in-out infinite alternate}
-@keyframes strw{from{transform:skewX(-9deg)}to{transform:skewX(9deg)}}
+.bstr{display:block;width:1.5rem;height:calc(5.6rem * var(--sz));margin:-3px auto 0;overflow:visible;transform-origin:50% 0;animation:strw 2.6s ease-in-out infinite alternate}
+@keyframes strw{from{transform:skewX(-8deg) scaleX(.9)}to{transform:skewX(8deg) scaleX(1.1)}}
 .bln:hover .bbody{filter:drop-shadow(0 14px 16px rgba(0,0,0,.4)) brightness(1.15)}
 .bln.popped{pointer-events:none}
 .bln.popped .bbody{animation:bpop .2s ease-out forwards}

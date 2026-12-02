@@ -114,6 +114,19 @@
         's;--br:' + rnd(2.6, 4.2).toFixed(1) + 's;--bd:-' + rnd(0, 3).toFixed(1) + 's;z-index:' + Math.round(depth * 10);
       el.innerHTML = '<div class="bdr"><div class="bsw"><div class="bbody">' +
         '<svg class="bsvg" viewBox="0 0 100 128" aria-hidden="true">' +
+          '<path class="bfill" d="M50 2C77 2 97 23 97 51C97 80 79 103 61 110.5C57 112 55 113 54 114.5L46 114.5C45 113 43 112 39 110.5C21 103 3 80 3 51C3 23 23 2 50 2Z"/>' +
+          '<path d="M50 2C77 2 97 23 97 51C97 80 79 103 61 110.5C57 112 55 113 54 114.5L46 114.5C45 113 43 112 39 110.5C21 103 3 80 3 51C3 23 23 2 50 2Z" fill="url(#bgShade)"/>' +
+          '<path d="M50 2C77 2 97 23 97 51C97 80 79 103 61 110.5C57 112 55 113 54 114.5L46 114.5C45 113 43 112 39 110.5C21 103 3 80 3 51C3 23 23 2 50 2Z" fill="url(#bgBounce)"/>' +
+          '<path d="M50 2C77 2 97 23 97 51C97 80 79 103 61 110.5C57 112 55 113 54 114.5L46 114.5C45 113 43 112 39 110.5C21 103 3 80 3 51C3 23 23 2 50 2Z" fill="none" stroke="url(#bgRim)" stroke-width="1.6"/>' +
+          '<ellipse cx="30" cy="36" rx="13" ry="22" transform="rotate(-22 30 36)" fill="rgba(255,255,255,.42)" filter="url(#bgBlur)"/>' +
+          '<ellipse cx="27" cy="26" rx="4.2" ry="8" transform="rotate(-26 27 26)" fill="rgba(255,255,255,.55)" filter="url(#bgBlurS)"/>' +
+          '<path class="bfill" d="M46 114.5C45 118 47 121 50 121C53 121 55 118 54 114.5Z"/>' +
+          '<path d="M46 114.5C45 118 47 121 50 121C53 121 55 118 54 114.5Z" fill="rgba(0,0,0,.3)"/>' +
+          '<ellipse cx="49" cy="117" rx="1.2" ry="1.8" fill="rgba(255,255,255,.55)"/>' +
+        '</svg><span>' + esc(name) + '</span></div>' +
+        '<svg class="bstr" viewBox="0 0 24 120" aria-hidden="true"><path d="M12 0C3 9 21 17 12 28C3 39 21 47 12 58C3 69 21 77 12 88C5 97 17 104 12 118" fill="none" stroke="var(--c)" stroke-width="2.6" stroke-linecap="round"/><path d="M12 0C3 9 21 17 12 28C3 39 21 47 12 58C3 69 21 77 12 88C5 97 17 104 12 118" fill="none" stroke="rgba(255,255,255,.45)" stroke-width=".9" stroke-linecap="round"/></svg>' +
+        '</div></div>';
+        '<svg class="bsvg" viewBox="0 0 100 128" aria-hidden="true">' +
           '<path class="bfill" d="M50 2C77 2 98 22 98 50C98 78 74 102 58 112L50 114L42 112C26 102 2 78 2 50C2 22 23 2 50 2Z"/>' +
           '<path d="M50 2C77 2 98 22 98 50C98 78 74 102 58 112L50 114L42 112C26 102 2 78 2 50C2 22 23 2 50 2Z" fill="url(#bgShade)"/>' +
           '<path d="M50 2C77 2 98 22 98 50C98 78 74 102 58 112L50 114L42 112C26 102 2 78 2 50C2 22 23 2 50 2Z" fill="url(#bgBounce)"/>' +
