@@ -143,7 +143,7 @@
       var box = this.root.querySelector('#bls'); if (!box) return;
       var canAgain = !VIEWER, D = window.DECK || {};
       box.hidden = false;
-      box.innerHTML = '<div class="rev"><div><svg viewBox="0 0 100 100" class="cy2"><defs><linearGradient id="cg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbbc04"/><stop offset="1" stop-color="#ea4335"/></linearGradient></defs><g fill="none" stroke="url(#cg3)" stroke-linecap="round"><path d="M50 40a10 10 0 1 1-10 10" stroke-width="5"/><path d="M50 28a22 22 0 1 1-22 22" stroke-width="5.5" opacity=".85"/><path d="M50 14a36 36 0 1 1-36 36" stroke-width="6" opacity=".6"/></g></svg>' +
+      box.innerHTML = '<div class="rev"><div><svg viewBox="0 0 100 100" class="cy2" width="96" height="96" style="width:clamp(4rem,9vw,7rem);height:auto;display:block;margin-bottom:.4rem"><defs><linearGradient id="cg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbbc04"/><stop offset="1" stop-color="#ea4335"/></linearGradient></defs><g fill="none" stroke="url(#cg3)" stroke-linecap="round"><path d="M50 40a10 10 0 1 1-10 10" stroke-width="5"/><path d="M50 28a22 22 0 1 1-22 22" stroke-width="5.5" opacity=".85"/><path d="M50 14a36 36 0 1 1-36 36" stroke-width="6" opacity=".6"/></g></svg>' +
         '<div class="bl-by">🎉 ' + esc(by) + ' popped it!</div><div class="big grad rn">Melissa</div>' +
         '<p class="lead" style="margin-top:.8rem">Hurricane Melissa, forecast 5 days in advance. And yes, we have a Melissa among us today 😄</p>' +
         '<div class="chips" style="margin-top:1rem"><span class="chip">Landfall: Jamaica</span><span class="chip">Oct 2025</span><span class="chip">Category 5</span></div></div>' +
