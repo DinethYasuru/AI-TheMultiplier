@@ -20,7 +20,7 @@ button,input{font:inherit;color:inherit}
 @keyframes float{to{transform:translate(4vmax,3vmax) scale(1.1)}}
 .prog{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--red),var(--yel),var(--grn));z-index:30;transition:width .4s}
 .deck{position:fixed;inset:0;z-index:2}
-.slide{position:absolute;inset:0;display:flex;flex-direction:column;padding:clamp(1.2rem,5vh,3.6rem) clamp(1.1rem,6vw,6rem) 5.6rem;overflow-y:auto;overflow-x:hidden;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s;overscroll-behavior:contain;scrollbar-width:none}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;padding:clamp(4.2rem,10vh,6.2rem) clamp(1.1rem,6vw,6rem) 5.6rem;overflow-y:auto;overflow-x:hidden;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s;overscroll-behavior:contain;scrollbar-width:none}
 .slide::-webkit-scrollbar{display:none}
 .slide.on{opacity:1;visibility:visible}
 .slide>:first-child{margin-top:auto}.slide>:last-child{margin-bottom:auto}
@@ -32,7 +32,7 @@ h1{font-size:clamp(2.7rem,7.2vw,7.4rem);line-height:.98;font-weight:800;letter-s
 h2{font-size:clamp(1.8rem,3.5vw,3.8rem);line-height:1.06;font-weight:800;letter-spacing:-.03em;margin-bottom:1.3rem}
 .grad{background:linear-gradient(90deg,#8ab4f8,#c58af9 45%,#ff8a80);-webkit-background-clip:text;background-clip:text;color:transparent}
 .kick{display:inline-flex;align-items:center;gap:.7em;font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-bottom:1rem}
-.kick b{width:.6em;height:.6em;border-radius:50%;background:var(--k,var(--blue));box-shadow:0 0 14px var(--k,var(--blue))}
+.kick b{width:.6em;height:.6em;border-radius:50%;background:var(--k,var(--chc,var(--blue)));box-shadow:0 0 14px var(--k,var(--chc,var(--blue)))}
 .lead{font-size:clamp(1.05rem,1.8vw,1.9rem);color:var(--mut);max-width:42ch;margin-top:1.3rem;line-height:1.45}
 .chips{margin-top:1.8rem;display:flex;gap:.6rem;flex-wrap:wrap}
 .chip{padding:.5rem .95rem;border-radius:99px;background:var(--glass);border:1px solid var(--bd);backdrop-filter:blur(10px);font-size:.85rem;color:var(--mut)}
@@ -128,12 +128,42 @@ input[type=range]::-moz-range-thumb{width:2rem;height:2rem;border-radius:50%;bac
 .cnt{display:none;font-variant-numeric:tabular-nums}
 .timer{font-variant-numeric:tabular-nums;min-width:2.6rem;text-align:center}
 .nv{display:flex;gap:.5rem}
+
+/* chapter bar */
+.chbar{position:fixed;top:3px;left:0;right:0;z-index:25;display:flex;gap:.4rem;padding:.55rem clamp(.8rem,2.4vw,2rem) .9rem;overflow-x:auto;scrollbar-width:none;background:linear-gradient(rgba(6,8,15,.92) 55%,transparent)}
+.chbar::-webkit-scrollbar{display:none}
+.chbar button{flex:none;display:flex;align-items:center;gap:.45rem;padding:.38rem .8rem .38rem .45rem;border-radius:99px;background:var(--glass);border:1px solid var(--bd);color:var(--mut);cursor:pointer;font-size:.74rem;font-weight:500;white-space:nowrap;transition:.25s}
+.chbar button i{font-style:normal;display:grid;place-items:center;width:1.45rem;height:1.45rem;border-radius:50%;background:rgba(255,255,255,.1);font-size:.66rem;font-weight:700}
+.chbar button.done{color:#cfd6ee}
+.chbar button.on{background:var(--c);border-color:var(--c);color:#0b0f1c;font-weight:700;box-shadow:0 6px 22px -6px var(--c)}
+.chbar button.on i{background:rgba(0,0,0,.18)}
+.cflash{position:fixed;left:50%;top:4.2rem;z-index:26;transform:translate(-50%,-1rem);opacity:0;padding:.6rem 1.2rem;border-radius:99px;background:var(--c,#fff);color:#0b0f1c;font:800 1rem Manrope,sans-serif;pointer-events:none;box-shadow:0 12px 40px -8px var(--c,#fff);white-space:nowrap}
+.cflash.on{animation:fl 1.7s ease both}
+@keyframes fl{0%{opacity:0;transform:translate(-50%,-1rem)}12%,75%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-.6rem)}}
+/* dividers */
+.chno{font:800 clamp(5rem,16vw,15rem)/.82 Manrope,sans-serif;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:2px var(--chc,#fff);opacity:.95;margin-bottom:.4rem}
+.road{display:flex;gap:.4rem;margin-top:2.2rem;flex-wrap:wrap}
+.road button{display:flex;align-items:center;gap:.4rem;padding:.35rem .7rem;border-radius:99px;border:1px solid var(--bd);background:transparent;color:var(--mut);font-size:.72rem;cursor:pointer}
+.road button b{width:.55rem;height:.55rem;border-radius:50%;background:var(--c);opacity:.5}
+.road button.on{background:var(--c);color:#0b0f1c;border-color:var(--c);font-weight:700}
+.road button.on b{background:#0b0f1c;opacity:1}
+.road button.past{color:#cfd6ee}.road button.past b{opacity:1}
+/* screenshot frames */
+.shot{display:block;border-radius:.9rem;overflow:hidden;background:#fff;border:1px solid var(--bd);box-shadow:0 24px 60px -20px rgba(0,0,0,.7);text-decoration:none;color:inherit;transition:transform .3s}
+.shot:hover{transform:translateY(-4px) rotate(-.4deg)}
+.shot .bar{display:flex;align-items:center;gap:.35rem;padding:.45rem .7rem;background:#1b2033;font-size:.7rem;color:#aab2d0}
+.shot .bar i{width:.55rem;height:.55rem;border-radius:50%;background:#f66}.shot .bar i:nth-child(2){background:#fb4}.shot .bar i:nth-child(3){background:#5c5}
+.shot .bar span{margin-left:.5rem;flex:1;background:#0d1120;border-radius:99px;padding:.18rem .7rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.shot img{display:block;width:100%;height:auto;max-height:46vh;object-fit:cover;object-position:top}
+.mod .shot{margin:0 0 1.4rem}.mod .shot img{max-height:27vh}
+.live{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.2rem;padding:.65rem 1.2rem;border-radius:99px;background:var(--c1);color:#0b0f1c;font-weight:700;text-decoration:none;font-size:.9rem}
+.dskip{display:grid}
 /* modal */
 .ov{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:rgba(3,5,10,.72);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .25s}
 .ov.on{opacity:1;pointer-events:auto}
-.mod{width:min(44rem,92vw);max-height:88dvh;overflow:auto;border-radius:1.8rem;padding:2rem 1.8rem 1.6rem;background:linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.04)),#0d1120;border:1px solid var(--bd);box-shadow:0 40px 120px -20px var(--c1);transform:translateY(1.5rem) scale(.96);transition:transform .35s cubic-bezier(.2,.8,.2,1);position:relative}
+.mod{width:min(46rem,92vw);max-height:88dvh;overflow:auto;border-radius:1.8rem;padding:2rem 1.8rem 1.6rem;background:linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.04)),#0d1120;border:1px solid var(--bd);box-shadow:0 40px 120px -20px var(--c1);transform:translateY(1.5rem) scale(.96);transition:transform .35s cubic-bezier(.2,.8,.2,1);position:relative}
 .ov.on .mod{transform:none}
-.mod .top{display:flex;gap:1.1rem;align-items:center;margin-bottom:1.4rem;padding-right:3rem}
+.mod .top{display:flex;gap:1.1rem;align-items:center;margin-bottom:1rem;padding-right:3rem}
 .mod .logo{width:clamp(4.2rem,7vw,6.4rem)}
 .mod h3{font-size:clamp(1.5rem,3vw,2.8rem);font-weight:800;letter-spacing:-.02em;line-height:1.05}
 .pill{display:inline-block;margin-top:.5rem;padding:.25rem .7rem;border-radius:99px;font-size:.66rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--c1);border:1px solid var(--c1)}
@@ -150,6 +180,7 @@ input[type=range]::-moz-range-thumb{width:2rem;height:2rem;border-radius:50%;bac
 .toast.on{transform:translate(-50%,0)}
 /* mobile */
 @media(max-width:640px){
+  .hud .dskip{display:none}.cflash{top:3.8rem;font-size:.9rem}.road button span{display:none}.road button{padding:.4rem}
   .dots{display:none}.cnt{display:block}
   .ov{align-items:flex-end}
   .mod{width:100%;max-height:86dvh;border-radius:1.6rem 1.6rem 0 0;padding:1.6rem 1.3rem calc(1.4rem + env(safe-area-inset-bottom));transform:translateY(100%)}
@@ -165,9 +196,10 @@ input[type=range]::-moz-range-thumb{width:2rem;height:2rem;border-radius:50%;bac
 <canvas id="bg"></canvas>
 <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
 <div class="prog" id="bar"></div>
+<nav class="chbar" id="chbar" aria-label="Chapters"></nav><div class="cflash" id="cflash"></div>
 <main class="deck" id="deck">
 
-<section class="slide on" data-id="title">
+<section class="slide on" data-id="title" data-ch="intro">
   <span class="kick"><b></b>Team debrief</span>
   <h1>AI Asia<br><span class="grad">Summit 2026</span></h1>
   <p class="lead">“AI the Multiplier” — what I saw, and everything Google showed. Tap the cards to explore.</p>
@@ -175,61 +207,81 @@ input[type=range]::-moz-range-thumb{width:2rem;height:2rem;border-radius:50%;bac
   <div class="bub" id="bub"></div></div>
 </section>
 
-<section class="slide" data-id="day">
+<section class="slide" data-id="day" data-ch="intro">
   <span class="kick"><b></b>The day</span>
   <h2>8 sessions. <span class="grad">Tap to jump.</span></h2>
   <div class="grid ga" id="agenda"></div>
 </section>
 
-<section class="slide" data-id="aws">
-  <span class="kick" style="--k:#ff9900"><b></b>Opening keynote · AWS</span>
+<!-- 1 AWS -->
+<section class="slide divider" data-id="aws-div" data-ch="aws">
+  <div class="chno"></div>
+  <span class="kick"><b></b>Opening keynote</span>
+  <h1>AWS</h1>
+  <p class="lead">Data on cloud services.</p>
+  <div class="road"></div>
+</section>
+<section class="slide" data-id="aws" data-ch="aws">
+  <span class="kick"><b></b>Chapter 1 · AWS keynote</span>
   <div class="split">
-    <div class="hero"><div class="logo img full" style="--c1:#ff9900;--c2:#ffcf66"><img src="assets/logos/aws.png" alt="AWS"></div></div>
     <div><h2>It’s all about <span class="grad">data</span></h2>
-    <p class="lead" style="margin-top:0">The keynote speaker from AWS: data, and what you can do with it on cloud services.</p></div>
+    <p class="lead" style="margin-top:0">The keynote speaker from AWS focused on data, and what you can do with it on cloud services.</p>
+    <div class="chips"><span class="chip">Cloud services</span><span class="chip">Data foundations</span></div></div>
+    <a class="shot" href="https://aws.amazon.com/data/" target="_blank" rel="noopener"><div class="bar"><i></i><i></i><i></i><span>aws.amazon.com/data</span></div><img src="assets/shots/aws.jpg" alt="AWS data page screenshot"></a>
   </div>
 </section>
 
-<section class="slide" data-id="uoc">
-  <span class="kick" style="--k:#fbbc04"><b></b>University of Colombo · Faculty of Medicine</span>
+<!-- 2 UoC -->
+<section class="slide divider" data-id="uoc-div" data-ch="uoc">
+  <div class="chno"></div>
+  <span class="kick"><b></b>Talk</span>
+  <h1>University<br>of Colombo</h1>
+  <p class="lead">Faculty of Medicine — a different speaker, a different topic.</p>
+  <div class="road"></div>
+</section>
+<section class="slide" data-id="uoc" data-ch="uoc">
+  <span class="kick"><b></b>Chapter 2 · Faculty of Medicine</span>
   <div class="split">
-    <div class="hero"><div class="logo img" style="--c1:#fbbc04;--c2:#ffe082"><img src="assets/logos/colombo.png" alt="University of Colombo"></div></div>
     <div><p class="quote">So much medical data… <span class="grad">waiting for people to collaborate</span> and build useful applications.</p>
     <div class="chips"><span class="chip">Healthcare data</span><span class="chip">Open to collaboration</span><span class="chip">Opportunity for us</span></div></div>
+    <a class="shot" href="https://med.cmb.ac.lk/" target="_blank" rel="noopener"><div class="bar"><i></i><i></i><i></i><span>med.cmb.ac.lk</span></div><img src="assets/shots/uoc.jpg" alt="Faculty of Medicine, University of Colombo website"></a>
   </div>
 </section>
 
-<section class="slide" data-id="google">
-  <span class="kick" style="--k:#4285f4"><b></b>Keynote · Google · our focus</span>
+<!-- 3 Google -->
+<section class="slide divider" data-id="google-div" data-ch="google">
+  <div class="chno"></div>
+  <span class="kick"><b></b>Keynote · our focus</span>
+  <h1>Google</h1>
+  <p class="lead">AI for science and for the Earth: 13 tools and 5 real-world applications.</p>
+  <div class="road"></div>
+</section>
+<section class="slide" data-id="gover" data-ch="google">
+  <span class="kick"><b></b>Chapter 3 · Google</span>
   <h2>What Google <span class="grad">showed</span></h2>
   <div class="grid ga" id="gintro"></div>
 </section>
-
-<section class="slide" data-id="research">
+<section class="slide" data-id="research" data-ch="google">
   <span class="kick" style="--k:#4285f4"><b></b>Google · 1 of 4</span>
   <h2>Research &amp; build <span class="hint">👆 tap a tool</span></h2>
   <div class="grid gt tools" data-group="research"></div>
 </section>
-
-<section class="slide" data-id="genomics">
+<section class="slide" data-id="genomics" data-ch="google">
   <span class="kick" style="--k:#34a853"><b></b>Google · 2 of 4</span>
   <h2>Genomics &amp; life science <span class="hint">👆 tap a tool</span></h2>
   <div class="grid gt tools" data-group="genomics"></div>
 </section>
-
-<section class="slide" data-id="earthsys">
+<section class="slide" data-id="earthsys" data-ch="google">
   <span class="kick" style="--k:#ea4335"><b></b>Google · 3 of 4</span>
   <h2>Earth, people &amp; chips <span class="hint">👆 tap a tool</span></h2>
   <div class="grid gw tools" data-group="earthsys"></div>
 </section>
-
-<section class="slide" data-id="earthapps">
+<section class="slide" data-id="earthapps" data-ch="google">
   <span class="kick" style="--k:#fbbc04"><b></b>Google · 4 of 4</span>
   <h2>AI for weather &amp; Earth <span class="hint">👆 tap</span></h2>
   <div class="grid gt tools" data-group="earthapps"></div>
 </section>
-
-<section class="slide" data-id="cyclone">
+<section class="slide" data-id="cyclone" data-ch="google">
   <span class="kick" style="--k:#ea4335"><b></b>Google · AI for weather</span>
   <div class="cy">
     <h2 style="margin:0">Cyclone <span class="grad">Melissa</span> — predicted 5 days ahead</h2>
@@ -241,8 +293,7 @@ input[type=range]::-moz-range-thumb{width:2rem;height:2rem;border-radius:50%;bac
     <div class="msg" id="cymsg"></div>
   </div>
 </section>
-
-<section class="slide" data-id="explorer">
+<section class="slide" data-id="explorer" data-ch="google">
   <span class="kick" style="--k:#c58af9"><b></b>Explorer</span>
   <h2>Every tool, <span class="grad">one place</span></h2>
   <div>
@@ -250,50 +301,53 @@ input[type=range]::-moz-range-thumb{width:2rem;height:2rem;border-radius:50%;bac
     <div class="grid gt" id="exg"></div>
   </div>
 </section>
-
-<section class="slide" data-id="quiz">
+<section class="slide" data-id="quiz" data-ch="google">
   <span class="kick" style="--k:#34a853"><b></b>Quick quiz</span>
   <div class="qz" id="quiz"></div>
 </section>
 
-<section class="slide" data-id="agentic">
-  <span class="kick" style="--k:#34a853"><b></b>Session</span>
-  <div class="split">
-    <div class="hero"><div class="logo" style="--c1:#34a853;--c2:#7be495" data-svg="agent"></div></div>
-    <div><h2>The <span class="grad">Agentic Age</span></h2>
-    <p class="lead" style="margin-top:0">From prompting to autonomous systems.</p></div>
-  </div>
+<!-- 4-8 -->
+<section class="slide divider" data-id="agentic" data-ch="agentic">
+  <div class="chno"></div>
+  <span class="kick"><b></b>Session</span>
+  <h1>The <span class="grad">Agentic Age</span></h1>
+  <p class="lead">From prompting to autonomous systems.</p>
+  <div class="road"></div>
 </section>
-
-<section class="slide" data-id="gov">
-  <span class="kick" style="--k:#ea4335"><b></b>Panel discussion</span>
-  <div class="split">
-    <div class="hero"><div class="logo" style="--c1:#ea4335;--c2:#ff8a65" data-svg="scale"></div></div>
-    <div><h2>AI governance <span class="grad">&amp; policy</span></h2>
-    <p class="lead" style="margin-top:0">A discussion on the rules and guardrails around AI.</p></div>
-  </div>
+<section class="slide divider" data-id="gov" data-ch="gov">
+  <div class="chno"></div>
+  <span class="kick"><b></b>Panel discussion</span>
+  <h1>AI governance <span class="grad">&amp; policy</span></h1>
+  <p class="lead">A discussion on the rules and guardrails around AI.</p>
+  <div class="road"></div>
 </section>
-
-<section class="slide" data-id="breakouts">
-  <span class="kick" style="--k:#fbbc04"><b></b>Breakout sessions</span>
+<section class="slide" data-id="breakouts" data-ch="breakouts">
+  <div class="chno"></div>
+  <span class="kick"><b></b>Breakout sessions</span>
   <h2>Three <span class="grad">industry tracks</span></h2>
   <div class="grid gt">
     <div class="card"><div class="logo" style="--c1:#4285f4;--c2:#8ab4f8" data-svg="bank"></div><div class="lb">Track 1</div><h3>Banking &amp; Finance</h3></div>
     <div class="card"><div class="logo" style="--c1:#ea4335;--c2:#ff8a80" data-svg="health"></div><div class="lb">Track 2</div><h3>Healthcare &amp; Life Sciences</h3></div>
     <div class="card"><div class="logo" style="--c1:#fbbc04;--c2:#ffe082;color:#2b2100" data-svg="factory"></div><div class="lb">Track 3</div><h3>Manufacturing &amp; Supply Chain / Logistics</h3></div>
   </div>
+  <div class="road"></div>
+</section>
+<section class="slide divider" data-id="culture" data-ch="culture">
+  <div class="chno"></div>
+  <span class="kick"><b></b>Session</span>
+  <h1>Building an <span class="grad">AI-ready culture</span></h1>
+  <p class="lead">People first: skills, habits and mindset.</p>
+  <div class="road"></div>
+</section>
+<section class="slide divider" data-id="y2027" data-ch="y2027">
+  <div class="chno"></div>
+  <span class="kick"><b></b>Closing session</span>
+  <h1>What to expect<br>in <span class="grad">2027</span></h1>
+  <p class="lead">Where AI is heading next.</p>
+  <div class="road"></div>
 </section>
 
-<section class="slide" data-id="culture">
-  <span class="kick" style="--k:#4285f4"><b></b>Final sessions</span>
-  <h2>People first, <span class="grad">then 2027</span></h2>
-  <div class="grid gt">
-    <div class="card"><div class="logo" style="--c1:#4285f4;--c2:#8ab4f8" data-svg="people"></div><div class="lb">Session</div><h3>Building an AI-ready culture</h3></div>
-    <div class="card"><div class="logo" style="--c1:#34a853;--c2:#7be495" data-svg="trend"></div><div class="lb">Closer</div><h3>What to expect in 2027</h3></div>
-  </div>
-</section>
-
-<section class="slide" data-id="act">
+<section class="slide" data-id="act" data-ch="wrap">
   <span class="kick"><b></b>Try this week</span>
   <h2>What <span class="grad">we can do</span></h2>
   <ul class="list">
@@ -302,8 +356,7 @@ input[type=range]::-moz-range-thumb{width:2rem;height:2rem;border-radius:50%;bac
     <li>Prototype one agentic workflow</li>
   </ul>
 </section>
-
-<section class="slide" data-id="end">
+<section class="slide" data-id="end" data-ch="wrap">
   <span class="kick"><b></b>Thank you</span>
   <h1>AI is a<br><span class="grad">multiplier.</span></h1>
   <div><p class="lead" id="endmsg">Questions? Notes and links to follow.</p><button class="btn" id="toex">Explore all tools →</button></div>
@@ -316,7 +369,7 @@ input[type=range]::-moz-range-thumb{width:2rem;height:2rem;border-radius:50%;bac
 <div class="hud">
   <div class="ring" id="ring" title="Tools explored"><svg viewBox="0 0 36 36"><circle class="tr" cx="18" cy="18" r="15"/><circle class="pr" id="pr" cx="18" cy="18" r="15" stroke-dasharray="94.2" stroke-dashoffset="94.2"/></svg><span id="rc">0/18</span></div>
   <span class="dots" id="dots"></span><span class="cnt" id="c"></span><span class="timer" id="t">0:00</span>
-  <span class="nv"><button id="p" aria-label="Previous">◀</button><button id="n" aria-label="Next">▶</button></span>
+  <span class="nv"><button id="pc" class="dskip" aria-label="Previous chapter" title="Previous chapter (Shift+←)">⏮</button><button id="p" aria-label="Previous">◀</button><button id="n" aria-label="Next">▶</button><button id="nc" class="dskip" aria-label="Next chapter" title="Next chapter (Shift+→)">⏭</button></span>
 </div>
 
 <script>
@@ -374,6 +427,12 @@ fire:{n:'Wildfire',g:'AI for Earth',c:Y,i:'fire',l:'google',by:'Google',s:'Accur
 air:{n:'Air quality',g:'AI for Earth',c:Y,i:'air',l:'maps',by:'Google',s:'Local air data',w:'Detailed, location-level air-quality information, available to build into apps and services.'}
 };
 const GROUPS={research:['notebook','cosci','anti'],genomics:['fold','agenome','miss','dvar','dsom','dcons'],earthsys:['aearth','pop','eai','achip'],earthapps:['agri','wx','flood','fire','air']};
+const U={notebook:['https://notebooklm.google/','notebook'],cosci:['https://research.google/blog/accelerating-scientific-breakthroughs-with-an-ai-co-scientist/','cosci'],anti:['https://antigravity.google/','anti'],fold:['https://alphafold.com/','fold'],agenome:['https://deepmind.google/science/alphagenome/','agenome'],miss:['https://deepmind.google/blog/alphamissense-catalogue-of-genetic-mutations-to-help-pinpoint-the-cause-of-diseases/','miss'],dvar:['https://github.com/google/deepvariant','dvar'],dsom:['https://github.com/google/deepsomatic','dsom'],dcons:['https://github.com/google/deepconsensus','dcons'],aearth:['https://deepmind.google/discover/blog/alphaearth-foundations-helps-map-our-planet-in-unprecedented-detail/','aearth'],pop:['https://research.google/blog/insights-into-population-dynamics-a-foundation-model-for-geospatial-inference/','pop'],eai:['https://blog.google/technology/ai/google-earth-ai/','eai'],achip:['https://deepmind.google/discover/blog/how-alphachip-transformed-computer-chip-design/','achip'],agri:['https://developers.google.com/agricultural-understanding','agri'],wx:['https://deepmind.google/science/weathernext/','wx'],flood:['https://sites.research.google/floods/',''],fire:['https://sites.research.google/gr/wildfires/firesat/','fire'],air:['https://developers.google.com/maps/documentation/air-quality','air']};
+for(const k in U){T[k].u=U[k][0];if(U[k][1])T[k].sh=U[k][1]}
+T.notebook.l='gemini';T.notebook.w='A research and thinking partner powered by Gemini. Add your files and sources, ask questions, and turn them into summaries, slide decks and more.';
+T.fire.w='Detects and tracks wildfires from satellite data to support faster response. The preview shows Google Research’s related FireSat project.';
+const host=u=>{const x=new URL(u);return x.host+(x.pathname.length>1?x.pathname.replace(/\/$/,''):'')};
+const shotHtml=t=>t.sh?`<a class="shot" href="${t.u}" target="_blank" rel="noopener"><div class="bar"><i></i><i></i><i></i><span>${host(t.u)}</span></div><img src="assets/shots/${t.sh}.jpg" alt="${t.n} website preview" loading="lazy"></a>`:'';
 const ALL=Object.values(GROUPS).flat();
 const gOf=id=>Object.keys(GROUPS).find(g=>GROUPS[g].includes(id));
 const st=c=>`--c1:${c[0]};--c2:${c[1]}`;
@@ -386,7 +445,7 @@ document.querySelectorAll('[data-svg]').forEach(e=>e.innerHTML=svg(e.dataset.svg
 const toolCard=(id,cls='')=>{const t=T[id];return `<button class="tool ${cls}" data-t="${id}" style="${st(t.c)}">${logo(t)}<div class="tx"><h3>${t.n}</h3><p>${t.s}</p></div><span class="arr">tap ↗</span></button>`};
 document.querySelectorAll('.tools').forEach(b=>b.innerHTML=GROUPS[b.dataset.group].map(id=>toolCard(id)).join(''));
 document.getElementById('bub').innerHTML=['gemini','antigravity','notebooklm','earthengine','deepmind'].map((n,k)=>`<div class="logo img" style="--c1:${['#4285f4','#8ab4f8','#34a853','#fbbc04','#ea4335'][k]};--c2:#fff" data-go="google"><img src="${L(n)}" alt="${n}"></div>`).join('');
-const AG=[['aws','Keynote','AWS','Data with cloud services',L('aws'),['#ff9900','#ffcf66'],1],['uoc','Talk','Univ. of Colombo','Faculty of Medicine data',L('colombo'),Y],['google','Keynote · focus','Google','AI for science & Earth',L('google'),B],['agentic','Session','The Agentic Age','Prompting → autonomous systems','agent',G],['gov','Panel','AI Governance & Policy','Discussion','scale',R],['breakouts','Breakouts','3 industries','Finance · Health · Manufacturing','factory',Y],['culture','Session','AI-ready culture','Building one','people',B],['culture','Closer','2027','What to expect','trend',G]];
+const AG=[['aws','Keynote','AWS','Data with cloud services',L('aws'),['#ff9900','#ffcf66'],1],['uoc','Talk','Univ. of Colombo','Faculty of Medicine data',L('colombo'),Y],['google','Keynote · focus','Google','AI for science & Earth',L('google'),B],['agentic','Session','The Agentic Age','Prompting → autonomous systems','agent',G],['gov','Panel','AI Governance & Policy','Discussion','scale',R],['breakouts','Breakouts','3 industries','Finance · Health · Manufacturing','factory',Y],['culture','Session','AI-ready culture','Building one','people',B],['y2027','Closer','2027','What to expect','trend',G]];
 document.getElementById('agenda').innerHTML=AG.map(a=>`<div class="card go" data-go="${a[0]}" style="${st(a[5])}">${a[4].includes('/')?`<div class="logo img ${a[6]?'full':''}" style="width:3rem"><img src="${a[4]}" alt=""></div>`:`<div class="logo" style="width:3rem">${svg(a[4])}</div>`}<div class="lb">${a[1]}</div><h3>${a[2]}</h3><p>${a[3]}</p></div>`).join('');
 const GI=[['research','Research & build','3 tools',B,'gemini'],['genomics','Genomics & life science','6 tools',G,'alphafold'],['earthsys','Earth, people & chips','4 tools',R,'earthengine'],['earthapps','AI for weather & Earth','5 applications',Y,'maps'],['explorer','Explorer','All 18, searchable',['#c58af9','#8ab4f8'],'deepmind'],['quiz','Quick quiz','4 questions',G,'antigravity']];
 document.getElementById('gintro').innerHTML=GI.map(a=>`<div class="card go" data-go="${a[0]}" style="${st(a[3])}"><div class="logo img" style="width:3.4rem"><img src="${L(a[4])}" alt=""></div><div class="lb">Tap to open</div><h3>${a[1]}</h3><p>${a[2]}</p></div>`).join('');
@@ -413,16 +472,41 @@ function toast(m){const t=document.getElementById('toast');t.textContent=m;t.cla
 let i=0,t0=null;
 const bar=document.getElementById('bar'),dots=document.getElementById('dots'),cnt=document.getElementById('c');
 dots.innerHTML=S.map((_,k)=>`<i data-k="${k}"></i>`).join('');
+const CH=[
+{id:'intro',n:'Intro',c:'#8ab4f8',lab:'⌂'},
+{id:'aws',n:'AWS',c:'#ff9900',num:1,tag:'Keynote'},
+{id:'uoc',n:'Univ. of Colombo',c:'#fbbc04',num:2,tag:'Talk'},
+{id:'google',n:'Google',c:'#4285f4',num:3,tag:'Keynote'},
+{id:'agentic',n:'Agentic Age',c:'#34a853',num:4,tag:'Session'},
+{id:'gov',n:'Governance',c:'#ea4335',num:5,tag:'Panel'},
+{id:'breakouts',n:'Breakouts',c:'#fbbc04',num:6,tag:'Industry tracks'},
+{id:'culture',n:'AI-ready culture',c:'#4285f4',num:7,tag:'Session'},
+{id:'y2027',n:'2027',c:'#34a853',num:8,tag:'Closer'},
+{id:'wrap',n:'Wrap-up',c:'#c58af9',lab:'✓'}];
+const chIdx=id=>CH.findIndex(c=>c.id===id),chOf=k=>S[k].dataset.ch,firstOf=id=>S.findIndex(x=>x.dataset.ch===id);
+S.forEach(sl=>sl.style.setProperty('--chc',CH[chIdx(sl.dataset.ch)].c));
+document.getElementById('chbar').innerHTML=CH.map(c=>`<button data-ch="${c.id}" style="--c:${c.c}"><i>${c.num||c.lab}</i>${c.n}</button>`).join('');
+document.querySelectorAll('.road').forEach(r=>r.innerHTML=CH.filter(c=>c.num).map(c=>`<button data-ch="${c.id}" style="--c:${c.c}"><b></b><span>${c.num} · ${c.n}</span></button>`).join(''));
+document.querySelectorAll('.chno').forEach(e=>{const c=CH[chIdx(e.closest('.slide').dataset.ch)];e.textContent=String(c.num).padStart(2,'0')});
+const flash=id=>{const c=CH[chIdx(id)],f=document.getElementById('cflash');f.textContent=(c.num?'0'+c.num+' · ':'')+c.n+(c.tag?' · '+c.tag:'');f.style.setProperty('--c',c.c);f.classList.remove('on');void f.offsetWidth;f.classList.add('on')};
+let prevCh=null;
 function go(k,noHash){i=Math.max(0,Math.min(S.length-1,k));S.forEach((e,j)=>{e.classList.toggle('on',j===i);if(j===i)e.scrollTop=0});bar.style.width=((i+1)/S.length*100)+'%';[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===i));cnt.textContent=(i+1)+' / '+S.length;if(!t0&&i>0)t0=Date.now();
+  const c=chOf(i),ci=chIdx(c);
+  document.querySelectorAll('.chbar button,.road button').forEach(b=>{const bi=chIdx(b.dataset.ch);b.classList.toggle('on',bi===ci);b.classList.toggle('done',bi<ci);b.classList.toggle('past',bi<ci)});
+  const ab=document.querySelector('.chbar button.on');if(ab)ab.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
+  if(c!==prevCh&&prevCh!==null&&!noHash)flash(c);prevCh=c;
   if(!noHash){try{history.replaceState(null,'','#'+S[i].dataset.id)}catch(e){}}
   if(S[i].dataset.id==='quiz'&&!quizStarted)quizReset();}
-const goId=id=>{const k=S.findIndex(s=>s.dataset.id===id);if(k>=0){hap();go(k)}};
+const goId=id=>{const k=chIdx(id)>0?firstOf(id):S.findIndex(s=>s.dataset.id===id);if(k>=0){hap();go(k)}};
+function chap(d){const ci=chIdx(chOf(i));if(d<0&&i>firstOf(CH[ci].id))return go(firstOf(CH[ci].id));const t=CH[Math.max(0,Math.min(CH.length-1,ci+d))];go(firstOf(t.id))}
+document.addEventListener('click',e=>{const b=e.target.closest('.chbar button,.road button');if(b){hap();go(firstOf(b.dataset.ch))}});
+document.getElementById('pc').onclick=()=>chap(-1);document.getElementById('nc').onclick=()=>chap(1);
 
 /* ---------- modal ---------- */
 const ov=document.getElementById('ov'),mod=document.getElementById('mod');let cur=null,list=[];
 function open(id,from){cur=id;const t=T[id];list=from&&from.length>1?from:GROUPS[gOf(id)];const idx=list.indexOf(id);hap();
   mod.style.cssText=st(t.c);
-  mod.innerHTML=`<div class="grab"></div><button class="x" id="mx" aria-label="Close">✕</button><div class="top">${logo(t)}<div><h3>${t.n}</h3><span class="pill">${t.g}</span><span class="by">${t.by}</span></div></div><div class="lbl">What it does</div><p class="what">${t.w}</p>${t.k?`<div class="kn">${t.k}</div>`:''}<div class="nav"><button id="mp">← prev</button><span>${idx+1} / ${list.length}</span><button id="mn">next →</button></div>`;
+  mod.innerHTML=`<div class="grab"></div><button class="x" id="mx" aria-label="Close">✕</button><div class="top">${logo(t)}<div><h3>${t.n}</h3><span class="pill">${t.g}</span><span class="by">${t.by}</span></div></div>${shotHtml(t)}<div class="lbl">What it does</div><p class="what">${t.w}</p>${t.k?`<div class="kn">${t.k}</div>`:''}${t.u?`<a class="live" href="${t.u}" target="_blank" rel="noopener">Open live site ↗</a>`:''}<div class="nav"><button id="mp">← prev</button><span>${idx+1} / ${list.length}</span><button id="mn">next →</button></div>`;
   ov.classList.add('on');seen.add(id);updateSeen();
   mod.querySelector('.x').onclick=close;mod.querySelector('#mp').onclick=()=>step(-1);mod.querySelector('#mn').onclick=()=>step(1);mod.scrollTop=0}
 function step(d){open(list[(list.indexOf(cur)+d+list.length)%list.length],list)}
@@ -437,6 +521,8 @@ document.getElementById('toex').onclick=()=>goId('explorer');
 document.addEventListener('keydown',e=>{
   if(e.target.tagName==='INPUT'&&e.target.type==='search')return;
   if(cur){if(e.key==='Escape')close();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1);e.preventDefault();return}
+  if(e.shiftKey&&e.key==='ArrowRight'){e.preventDefault();return chap(1)}
+  if(e.shiftKey&&e.key==='ArrowLeft'){e.preventDefault();return chap(-1)}
   if(e.target.type==='range'&&['ArrowLeft','ArrowRight'].includes(e.key))return;
   if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(i+1)}
   if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(i-1)}
