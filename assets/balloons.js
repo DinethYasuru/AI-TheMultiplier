@@ -151,7 +151,11 @@
         else pop(name, { n: 'the presenter' });
       }
     });
-    if (!VIEWER) view.update(toAct());
+    if (!VIEWER) {
+      view.update(toAct());
+      var D = window.DECK;                                  // opened directly on this slide (link / refresh)
+      if (D && D.S[D.cur()].dataset.id === 'guess') start();
+    }
   }
   window.BAL = {
     hooks: hooks, start: start, sync: sync, pop: pop, toAct: toAct,
