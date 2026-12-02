@@ -1,31 +1,29 @@
-/* Balloon game: balloons carrying the joined players' names float up the slide. Anyone can pop them.
-   After 5 s a golden "Melissa" balloon appears. Popping it shows the story to everybody.
-   - presenter (and solo): authoritative state machine lives here
+/* Balloon game (slide "guess"): balloons carrying names float up. Anyone can pop them.
+   The standard colleague names are always there; every logged-in player's name is added as a balloon too.
+   After 5 s a balloon named "Melissa" joins them (looks exactly like the others). Popping it shows the story to everybody.
+   - presenter (and solo): the authoritative state machine lives here
    - audience: renders the state the presenter publishes and sends pops back */
 (function () {
-  var APPEAR = 5000;
+  var APPEAR = 5000, MAXB = 18;
   var FUN = ['Sampath', 'Pramu', 'Delgolla', 'Kasun', 'Yogiiii', 'Tiran', 'Illma'];
-  var COL = ['#4285f4', '#ea4335', '#34a853', '#c58af9', '#ff8a65', '#00bcd4', '#e91e63', '#7cb342'];
+  var COL = ['#4285f4', '#ea4335', '#34a853', '#c58af9', '#ff8a65', '#00bcd4', '#e91e63', '#7cb342', '#fbbc04', '#5c6bc0'];
   var QUIPS = ['Nope 😄', 'Not even close!', 'Nice try!', 'Haha, no!', 'Cold ❄️', 'Wrong storm!', 'Brave pop 😅', 'Keep going!'];
   var VIEWER = !!window.VIEWER;
   var lc = function (s) { return String(s).toLowerCase(); };
+  var rnd = function (a, b) { return a + Math.random() * (b - a); };
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
 
   /* ================= authority (presenter / solo) ================= */
   var R = { gen: 0, t0: 0, names: [], popped: {}, found: null, started: false };
   var hooks = { names: function () { return []; }, publish: function () {}, found: function () {}, send: function () {} };
-  function padded() {
-    var ps = hooks.names().slice(0, 24), out = ps.slice(), low = ps.map(lc);
-    FUN.forEach(function (f) { if (out.length < 8 && low.indexOf(lc(f)) < 0) out.push(f); });
-    return out;
+  function roster() {                       // standard names + every logged-in player (no duplicates)
+    var ps = hooks.names().slice(0, 24), low = ps.map(lc);
+    return FUN.filter(function (f) { return low.indexOf(lc(f)) < 0; }).concat(ps).filter(function (n) { return lc(n) !== 'melissa'; });
   }
-  function start() {
-    R = { gen: R.gen + 1, t0: Date.now(), names: padded(), popped: {}, found: null, started: true };
-    push();
-  }
-  function sync() {                       // a new player logged in while the round runs: they get a balloon too
+  function start() { R = { gen: R.gen + 1, t0: Date.now(), names: roster(), popped: {}, found: null, started: true }; push(); }
+  function sync() {                         // a new player logged in mid-round: they get a balloon too
     if (!R.started || R.found) return;
-    padded().forEach(function (n) { if (R.names.indexOf(n) < 0 && !(n in R.popped)) R.names.push(n); });
+    roster().forEach(function (n) { if (R.names.indexOf(n) < 0 && !(n in R.popped)) R.names.push(n); });
     push();
   }
   function pop(name, by, gen) {
@@ -43,85 +41,102 @@
   }
   function push() { if (!VIEWER) { view.update(toAct()); hooks.publish(); } }
 
+  /* ================= pop sound (tiny, synthesised) ================= */
+  var ac = null;
+  function popSound() {
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      var n = ac.sampleRate * 0.09, buf = ac.createBuffer(1, n, ac.sampleRate), d = buf.getChannelData(0);
+      for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3);
+      var s = ac.createBufferSource(), g = ac.createGain(); s.buffer = buf; g.gain.value = 0.22;
+      s.connect(g); g.connect(ac.destination); s.start();
+    } catch (e) {}
+  }
+
   /* ================= renderer ================= */
   var view = {
-    root: null, gen: null, balloons: {}, mel: null, melTimer: 0, story: false, opts: {}, optimistic: {}, quip: 0, field: null, msg: null,
+    root: null, gen: null, balloons: {}, mel: false, melTimer: 0, story: false, opts: {}, optimistic: {}, quip: 0, field: null, msg: null, act: null, seeded: false,
     mount: function (root, opts) { this.root = root; this.opts = opts || {}; this.update(null); },
     waiting: function () {
-      this.gen = null; this.balloons = {}; this.mel = null; clearTimeout(this.melTimer); this.story = false;
+      this.gen = null; this.balloons = {}; this.mel = false; clearTimeout(this.melTimer); this.story = false; this.act = null;
+      this.root.classList.remove('story');
       this.root.innerHTML = '<div class="bl-wait"><div class="bigE">🎈</div><h2>Balloon game</h2><p>' + (VIEWER ? 'It starts when the presenter opens this slide.' : 'Starting…') + '</p></div>';
     },
     frame: function (act) {
-      this.root.classList.remove('story'); this._seeded = false;
-      this.gen = act.gen; this.balloons = {}; this.mel = null; clearTimeout(this.melTimer); this.story = false; this.optimistic = {}; this.quip = 0;
+      this.root.classList.remove('story');
+      this.gen = act.gen; this.balloons = {}; this.mel = false; clearTimeout(this.melTimer); this.story = false; this.optimistic = {}; this.quip = 0; this.seeded = false;
+      var bubs = ''; for (var i = 0; i < 16; i++) bubs += '<i class="bbub" style="--x:' + rnd(2, 98).toFixed(1) + '%;--s:' + rnd(.4, 1.3).toFixed(2) + 'rem;--d:' + rnd(9, 20).toFixed(1) + 's;--dl:-' + rnd(0, 18).toFixed(1) + 's"></i>';
       this.root.innerHTML =
-        '<div class="bl-head"><span class="kick"><b></b>Google · Pop the balloon</span><h2>🎈 Which name is the <span class="grad">cyclone’s</span>?</h2>' +
-        '<p class="bl-sub">Google’s app announced a cyclone 5 days ahead. Pop the balloons to find its name.</p><div class="bl-msg" id="blmsg">Tap a balloon…</div></div>' +
+        '<div class="bl-bg">' + bubs + '</div>' +
+        '<div class="bl-head"><span class="kick"><b></b>Google · Pop the balloon</span><h2>🎈 Which name is the <span class="grad">hurricane’s</span>?</h2>' +
+        '<p class="bl-sub">Pop the balloons to find out.</p><div class="bl-msg" id="blmsg">Tap a balloon…</div></div>' +
         '<div class="bl-field" id="blf"></div><div class="bl-story" id="bls" hidden></div>';
       this.field = this.root.querySelector('#blf'); this.msg = this.root.querySelector('#blmsg');
     },
+    count: function () { return Object.keys(this.balloons).length; },
     update: function (act) {
       if (!this.root) return;
       if (!act) { if (this.gen !== null || !this.root.firstChild) this.waiting(); return; }
       if (this.gen !== act.gen) this.frame(act);
+      this.act = act;
       var self = this, popped = {}; act.popped.forEach(function (n) { popped[n] = 1; });
-      var now = Date.now();
-      // remove balloons that were popped (by anyone)
       Object.keys(this.balloons).forEach(function (n) { if (popped[n]) self.burst(n); });
-      // add missing balloons
-      act.names.forEach(function (n, i) {
-        if (self.balloons[n] || popped[n]) return;
-        if (self.optimistic[n] && now - self.optimistic[n] < 3000) return;
-        self.add(n, i, Object.keys(self.balloons).length < 14 && !self._seeded);
-      });
-      this._seeded = true;
-      // the golden one
+      this.fill();
       if (!this.mel && !popped.Melissa && !act.found) {
         clearTimeout(this.melTimer);
         this.melTimer = setTimeout(function () { self.addMelissa(); }, act.appearIn);
       }
-      if (popped.Melissa && this.balloons.Melissa) this.burst('Melissa');
       if (act.found && !this.story) this.showStory(act.found.by);
+    },
+    fill: function () {                     // add balloons that are missing (respecting the on-screen cap)
+      var act = this.act; if (!act || this.story) return;
+      var self = this, popped = {}, now = Date.now(); act.popped.forEach(function (n) { popped[n] = 1; });
+      act.names.forEach(function (n, i) {
+        if (self.balloons[n] || popped[n] || self.count() >= MAXB) return;
+        if (self.optimistic[n] && now - self.optimistic[n] < 3000) return;
+        self.add(n, i, !self.seeded);
+      });
+      this.seeded = true;
     },
     add: function (name, i, scatter) {
       var el = document.createElement('div'); el.className = 'bln';
-      var c = COL[(i + name.length) % COL.length], x = 4 + Math.random() * 84, d = 13 + Math.random() * 7;
-      el.style.cssText = '--x:' + x.toFixed(1) + '%;--d:' + d.toFixed(1) + 's;--dl:' + (scatter ? -(Math.random() * d).toFixed(1) : -0.01) + 's;--c:' + c + ';--sw:' + (2.6 + Math.random() * 1.6).toFixed(1) + 's;--sz:' + (0.88 + Math.random() * 0.3).toFixed(2);
-      el.innerHTML = '<div class="bsway"><div class="bbody"><span>' + esc(name) + '</span></div><i class="bknot"></i><i class="bstr"></i></div>';
-      el.onclick = el.ontouchstart = null;
+      var depth = [0.72, 0.86, 1, 1.14][Math.floor(Math.random() * 4)];       // parallax: far balloons are smaller and slower
+      var d = rnd(15, 24) / depth, c = COL[(i + name.length * 3) % COL.length];
+      el.style.cssText = '--x:' + rnd(3, 88).toFixed(1) + '%;--d:' + d.toFixed(1) + 's;--dl:' + (scatter ? -rnd(0, d).toFixed(1) : -0.01) +
+        's;--c:' + c + ';--sz:' + depth.toFixed(2) + ';--dd:' + rnd(4, 7).toFixed(1) + 's;--dx:' + rnd(14, 38).toFixed(0) + 'px;--sw:' + rnd(2.4, 4).toFixed(1) +
+        's;--br:' + rnd(2.6, 4.2).toFixed(1) + 's;--bd:-' + rnd(0, 3).toFixed(1) + 's;z-index:' + Math.round(depth * 10);
+      el.innerHTML = '<div class="bdr"><div class="bsw"><div class="bbody"><i class="bshine"></i><span>' + esc(name) + '</span></div><i class="bknot"></i><i class="bstr"></i></div></div>';
       var self = this;
       el.addEventListener('pointerdown', function (e) { e.preventDefault(); self.userPop(name); });
       this.field.appendChild(el); this.balloons[name] = el;
     },
-    addMelissa: function () {
+    addMelissa: function () {               // looks exactly like the others (no highlight)
       if (this.mel || this.story || !this.field) return;
-      var el = document.createElement('div'); el.className = 'bln mel';
-      el.style.cssText = '--x:' + (30 + Math.random() * 40).toFixed(1) + '%;--d:17s;--dl:-0.01s;--c:#fbbc04;--sw:3s;--sz:1.25';
-      el.innerHTML = '<div class="bsway"><div class="bbody"><span>Melissa</span></div><i class="bknot"></i><i class="bstr"></i></div>';
-      var self = this;
-      el.addEventListener('pointerdown', function (e) { e.preventDefault(); self.userPop('Melissa'); });
-      this.field.appendChild(el); this.balloons.Melissa = el; this.mel = el;
-      if (this.msg) { this.msg.textContent = '✨ A golden balloon is floating up…'; this.msg.style.color = '#fbbc04'; }
+      this.mel = true; this.add('Melissa', Math.floor(Math.random() * COL.length), false);
     },
     userPop: function (name) {
       if (this.balloons[name] == null || this.story) return;
       try { navigator.vibrate && navigator.vibrate(15); } catch (e) {}
       this.optimistic[name] = Date.now();
-      if (name !== 'Melissa' && this.msg) { this.msg.style.color = '#fbbc04'; this.msg.textContent = QUIPS[this.quip++ % QUIPS.length] + ' It’s not ' + name + '.'; }
+      if (name !== 'Melissa' && this.msg) { this.msg.textContent = QUIPS[this.quip++ % QUIPS.length] + ' It’s not ' + name + '.'; this.msg.classList.remove('shake'); void this.msg.offsetWidth; this.msg.classList.add('shake'); }
       this.burst(name);
       if (this.opts.onPop) this.opts.onPop(name);
     },
     burst: function (name) {
       var el = this.balloons[name]; if (!el) return; delete this.balloons[name];
-      if (el === this.mel) this.mel = null;
-      var r = el.getBoundingClientRect(), host = this.field.getBoundingClientRect();
-      for (var k = 0; k < 10; k++) {
-        var s = document.createElement('i'); s.className = 'bsp';
-        var a = k / 10 * Math.PI * 2;
-        s.style.cssText = 'left:' + (r.left - host.left + r.width / 2) + 'px;top:' + (r.top - host.top + r.height / 3) + 'px;--dx:' + Math.cos(a) * 60 + 'px;--dy:' + Math.sin(a) * 60 + 'px;background:' + (el.style.getPropertyValue('--c') || '#fff');
-        this.field.appendChild(s); setTimeout(function (n) { return function () { n.remove(); }; }(s), 700);
+      var body = el.querySelector('.bbody') || el, r = body.getBoundingClientRect(), host = this.field.getBoundingClientRect();
+      var cx = r.left - host.left + r.width / 2, cy = r.top - host.top + r.height / 2, col = el.style.getPropertyValue('--c') || '#fff', f = this.field;
+      popSound();
+      var ring = document.createElement('i'); ring.className = 'bring'; ring.style.cssText = 'left:' + cx + 'px;top:' + cy + 'px;border-color:' + col; f.appendChild(ring); setTimeout(function () { ring.remove(); }, 600);
+      var t = document.createElement('i'); t.className = 'bpopt'; t.textContent = ['POP!', 'pop!', 'POP!'][Math.floor(Math.random() * 3)]; t.style.cssText = 'left:' + cx + 'px;top:' + cy + 'px;color:' + col; f.appendChild(t); setTimeout(function () { t.remove(); }, 750);
+      for (var k = 0; k < 16; k++) {
+        var s = document.createElement('i'), a = k / 16 * Math.PI * 2 + rnd(-.2, .2), dist = rnd(50, 120), sz = rnd(.3, .8);
+        s.className = 'bsp' + (k % 3 === 0 ? ' shard' : '');
+        s.style.cssText = 'left:' + cx + 'px;top:' + cy + 'px;--dx:' + (Math.cos(a) * dist).toFixed(0) + 'px;--dy:' + (Math.sin(a) * dist + 30).toFixed(0) + 'px;--r:' + rnd(-240, 240).toFixed(0) + 'deg;width:' + sz + 'rem;height:' + sz + 'rem;background:' + col;
+        f.appendChild(s); setTimeout(function (n) { return function () { n.remove(); }; }(s), 800);
       }
-      el.classList.add('popped'); setTimeout(function () { el.remove(); }, 260);
+      el.classList.add('popped'); setTimeout(function () { el.remove(); }, 200);
+      var self = this; setTimeout(function () { self.fill(); }, 250);       // a waiting balloon takes its place
     },
     showStory: function (by) {
       this.story = true; clearTimeout(this.melTimer);
@@ -130,7 +145,7 @@
       box.hidden = false;
       box.innerHTML = '<div class="rev"><div><svg viewBox="0 0 100 100" class="cy2"><defs><linearGradient id="cg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbbc04"/><stop offset="1" stop-color="#ea4335"/></linearGradient></defs><g fill="none" stroke="url(#cg3)" stroke-linecap="round"><path d="M50 40a10 10 0 1 1-10 10" stroke-width="5"/><path d="M50 28a22 22 0 1 1-22 22" stroke-width="5.5" opacity=".85"/><path d="M50 14a36 36 0 1 1-36 36" stroke-width="6" opacity=".6"/></g></svg>' +
         '<div class="bl-by">🎉 ' + esc(by) + ' popped it!</div><div class="big grad rn">Melissa</div>' +
-        '<p class="lead" style="margin-top:.8rem">Cyclone (hurricane) Melissa, forecast 5 days in advance. And yes, we have a Melissa in the room 😄</p>' +
+        '<p class="lead" style="margin-top:.8rem">Hurricane Melissa, forecast 5 days in advance. And yes, we have a Melissa among us today 😄</p>' +
         '<div class="chips" style="margin-top:1rem"><span class="chip">Landfall: Jamaica</span><span class="chip">Oct 2025</span><span class="chip">Category 5</span></div></div>' +
         '<div><a class="news" href="https://deepmind.google/blog/how-weathernext-helped-the-national-hurricane-center-better-predict-hurricane-melissas-historic-landfall-in-jamaica/" target="_blank" rel="noopener"><img src="assets/shots/melissa-dm.jpg" alt="Google DeepMind article"><div><span class="src">Google DeepMind</span><b>How WeatherNext helped the National Hurricane Center better predict Hurricane Melissa’s historic landfall in Jamaica</b></div></a>' +
         '<a class="news" href="https://www.npr.org/2025/11/29/nx-s1-5604290/atlantic-hurricane-season-forecast-ai-google" target="_blank" rel="noopener"><img src="assets/shots/melissa-npr.jpg" alt="NPR article"><div><span class="src">NPR · 29 Nov 2025</span><b>As the 2025 Atlantic hurricane season ends, the future of forecasting is AI</b></div></a>' +
@@ -153,9 +168,11 @@
     });
     if (!VIEWER) {
       view.update(toAct());
-      var D = window.DECK;                                  // opened directly on this slide (link / refresh)
+      var D = window.DECK;                                   // opened directly on this slide (link / refresh)
       if (D && D.S[D.cur()].dataset.id === 'guess') start();
     }
+    var go = document.getElementById('gqgo');                // slide 1 → slide 2
+    if (go) go.onclick = function () { var D2 = window.DECK; if (D2) D2.goSlide('guess'); };
   }
   window.BAL = {
     hooks: hooks, start: start, sync: sync, pop: pop, toAct: toAct,

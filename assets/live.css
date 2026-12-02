@@ -151,21 +151,6 @@
 .bl-msg{margin-top:.7rem;font:700 clamp(1rem,1.8vw,1.8rem) Manrope,sans-serif;color:var(--yel);min-height:1.4em}
 .bl-field{position:absolute;inset:0;z-index:3;transition:opacity .6s}
 .bl-field.dim{opacity:.12;pointer-events:none}
-.bln{position:absolute;left:var(--x);bottom:-15rem;z-index:4;cursor:pointer;touch-action:manipulation;animation:blup var(--d) linear var(--dl) infinite}
-@keyframes blup{from{transform:translateY(0)}to{transform:translateY(-135vh)}}
-.bsway{transform-origin:50% 100%;animation:sway var(--sw) ease-in-out infinite alternate;display:flex;flex-direction:column;align-items:center}
-@keyframes sway{from{transform:rotate(-4deg) translateX(-10px)}to{transform:rotate(4deg) translateX(10px)}}
-.bbody{font-size:calc(1.05rem*var(--sz,1));min-width:5.6em;padding:1.35em 1.1em 1.9em;border-radius:50% 50% 47% 47%/58% 58% 42% 42%;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.55),transparent 36%),var(--c);color:#fff;text-align:center;font-family:Manrope,sans-serif;font-weight:800;box-shadow:inset -8px -12px 22px rgba(0,0,0,.25),0 16px 34px -12px var(--c);white-space:nowrap;user-select:none}
-.bknot{display:block;width:0;height:0;margin-top:-3px;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:11px solid var(--c)}
-.bstr{display:block;width:2px;height:5rem;background:linear-gradient(rgba(255,255,255,.5),transparent)}
-.bln.mel{z-index:6}
-.bln.mel .bbody{background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.8),transparent 36%),linear-gradient(135deg,#fbbc04,#ff8a00);color:#2b2100;box-shadow:inset -8px -12px 22px rgba(120,60,0,.3),0 0 44px 10px rgba(251,188,4,.6);animation:glow 1.2s ease-in-out infinite alternate}
-@keyframes glow{to{box-shadow:inset -8px -12px 22px rgba(120,60,0,.3),0 0 70px 18px rgba(251,188,4,.85)}}
-.bln.popped{pointer-events:none}
-.bln.popped .bbody{animation:bpop .26s ease-out forwards}
-@keyframes bpop{to{transform:scale(1.6);opacity:0}}
-.bsp{position:absolute;width:.6rem;height:.6rem;border-radius:50%;pointer-events:none;z-index:8;animation:spark .65s ease-out forwards}
-@keyframes spark{to{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}}
 .bl-story{position:absolute;inset:0;z-index:7;display:flex;align-items:center;justify-content:center;padding:5rem clamp(1rem,6vw,6rem) 6rem;overflow:auto}
 .bl-story[hidden]{display:none}
 .bl-story .rev{width:100%}
@@ -176,6 +161,48 @@
 .bl-wait{height:100%;display:grid;place-content:center;text-align:center;gap:.6rem;padding:1rem}
 .bl-wait .bigE{font-size:4rem}
 .bl-wait p{color:var(--mut)}
-@media(max-width:640px){.bbody{font-size:calc(.82rem*var(--sz,1))}.bl-head{top:4.4rem}}
 .bl-root.story .bl-head{display:none}
 .bl-story{background:rgba(6,8,15,.9)}
+
+/* ---- balloons v2: layered motion (rise / drift / sway / breathe) so everything stays smooth ---- */
+.bl-bg{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.bbub{position:absolute;bottom:-3rem;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;border:1px solid rgba(255,255,255,.22);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.35),rgba(255,255,255,.03));animation:bubup var(--d) linear var(--dl) infinite;will-change:transform}
+@keyframes bubup{from{transform:translate3d(0,0,0)}to{transform:translate3d(24px,-118vh,0)}}
+.bln{position:absolute;left:var(--x);bottom:-16rem;cursor:pointer;touch-action:manipulation;will-change:transform;animation:blup var(--d) linear var(--dl) infinite}
+@keyframes blup{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,-140vh,0)}}
+.bdr{will-change:transform;animation:drift var(--dd) ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate3d(calc(var(--dx) * -1),0,0)}to{transform:translate3d(var(--dx),0,0)}}
+.bsw{display:flex;flex-direction:column;align-items:center;transform-origin:50% 100%;animation:sway var(--sw) ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.bbody{position:relative;font-size:calc(1.05rem * var(--sz));min-width:5.6em;padding:1.35em 1.1em 1.9em;border-radius:50% 50% 47% 47%/58% 58% 42% 42%;
+  background:radial-gradient(circle at 32% 24%,rgba(255,255,255,.35),transparent 40%),var(--c);color:#fff;text-align:center;font-family:Manrope,sans-serif;font-weight:800;
+  box-shadow:inset -8px -12px 22px rgba(0,0,0,.28),inset 4px 6px 14px rgba(255,255,255,.18),0 16px 34px -12px var(--c);white-space:nowrap;user-select:none;transition:filter .2s;
+  animation:inflate .9s cubic-bezier(.2,1.5,.4,1) backwards,breathe var(--br) ease-in-out .9s infinite alternate}
+@keyframes inflate{from{transform:scale(0)}}
+@keyframes breathe{from{transform:scale(1,1)}to{transform:scale(1.05,.965)}}
+.bbody span{position:relative;text-shadow:0 1px 6px rgba(0,0,0,.25)}
+.bshine{position:absolute;top:11%;left:17%;width:27%;height:19%;border-radius:50%;background:rgba(255,255,255,.55);filter:blur(1.2px);transform:rotate(-32deg)}
+.bknot{display:block;width:0;height:0;margin-top:-3px;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:11px solid var(--c)}
+.bstr{display:block;width:2px;height:calc(5rem * var(--sz));background:linear-gradient(rgba(255,255,255,.6),rgba(255,255,255,.04));transform-origin:50% 0;animation:strw 2.1s ease-in-out infinite alternate}
+@keyframes strw{from{transform:skewX(-10deg)}to{transform:skewX(10deg)}}
+.bln:hover .bbody{filter:brightness(1.18)}
+.bln.popped{pointer-events:none}
+.bln.popped .bbody{animation:bpop .2s ease-out forwards}
+@keyframes bpop{to{transform:scale(1.55);opacity:0}}
+.bring{position:absolute;width:1rem;height:1rem;margin:-.5rem 0 0 -.5rem;border:3px solid;border-radius:50%;z-index:9;pointer-events:none;animation:ring .55s ease-out forwards}
+@keyframes ring{to{transform:scale(8);opacity:0}}
+.bpopt{position:absolute;z-index:10;pointer-events:none;font:800 1.5rem Manrope,sans-serif;text-shadow:0 2px 12px rgba(0,0,0,.6);animation:ptxt .75s ease-out forwards}
+@keyframes ptxt{0%{transform:translate(-50%,-50%) scale(.4);opacity:1}100%{transform:translate(-50%,-200%) scale(1.5);opacity:0}}
+.bsp{position:absolute;border-radius:50%;pointer-events:none;z-index:9;animation:bspark .8s cubic-bezier(.2,.8,.3,1) forwards}
+.bsp.shard{border-radius:3px 14px 3px 14px}
+@keyframes bspark{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(.1);opacity:0}}
+.bl-msg.shake{animation:shake .4s}
+@media(max-width:640px){.bbody{font-size:calc(.84rem * var(--sz))}}
+/* hurricane question slide */
+.gq{max-width:50rem}
+.gqsvg{width:clamp(5rem,12vw,9rem);display:block;margin-bottom:1rem}
+.gqsvg g{transform-origin:50px 50px;animation:spin 4s linear infinite}
+.gq-hint{margin-top:1.2rem;padding:.9rem 1.2rem;border-radius:1rem;background:rgba(251,188,4,.12);border:1px solid rgba(251,188,4,.4);color:#ffe082;font-size:clamp(1rem,1.7vw,1.6rem);display:inline-block}
+.gq .btnrow{margin-top:1.6rem}
+.gq .btn{font-size:1.1rem;padding:1rem 1.8rem;background:linear-gradient(135deg,#4285f4,#8f5cf7 55%,#ea4335);color:#fff;box-shadow:0 14px 34px -10px #4285f4}
+.gq-wait{color:var(--mut)}
