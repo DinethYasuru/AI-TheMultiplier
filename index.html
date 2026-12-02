@@ -102,6 +102,9 @@ input[type=range]::-moz-range-thumb{width:2rem;height:2rem;border-radius:50%;bac
 .none{color:var(--mut);padding:2rem;text-align:center}
 .btn{margin-top:1.2rem;padding:.75rem 1.4rem;border-radius:99px;border:0;background:#fff;color:#0b0f1c;font-weight:700;cursor:pointer;font-size:.95rem}
 .btn.ghost{background:var(--glass);color:var(--fg);border:1px solid var(--bd)}
+.dg{display:grid;gap:.8rem}
+.dg .card{border-left:4px solid var(--c1)}
+.dg .card h3{font-size:clamp(1rem,1.7vw,1.6rem)}
 /* story / news cards */
 .rev{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:clamp(1rem,3vw,3rem);align-items:center}
 .rev .rn{font-size:clamp(3.4rem,10vw,10rem);line-height:.95}
@@ -227,34 +230,38 @@ input[type=range]::-moz-range-thumb{width:2rem;height:2rem;border-radius:50%;bac
 <section class="slide divider" data-id="aws-div" data-ch="aws">
   <div class="chno"></div>
   <span class="kick"><b></b>Opening keynote</span>
-  <h1>AWS</h1>
-  <p class="lead">Data on cloud services.</p>
+  <h1>Data on the <span class="grad">cloud</span></h1>
+  <p class="lead">Making data work with cloud services.</p>
   <div class="road"></div>
 </section>
 <section class="slide" data-id="aws" data-ch="aws">
-  <span class="kick"><b></b>Chapter 1 · AWS keynote</span>
+  <span class="kick"><b></b>Chapter 1 · Opening keynote</span>
   <div class="split">
     <div><h2>It’s all about <span class="grad">data</span></h2>
-    <p class="lead" style="margin-top:0">The keynote speaker from AWS focused on data, and what you can do with it on cloud services.</p>
+    <p class="lead" style="margin-top:0">Everything starts with data, and what you can do with it on cloud services.</p>
     <div class="chips"><span class="chip">Cloud services</span><span class="chip">Data foundations</span></div></div>
     <a class="shot" href="https://aws.amazon.com/data/" target="_blank" rel="noopener"><div class="bar"><i></i><i></i><i></i><span>aws.amazon.com/data</span></div><img src="assets/shots/aws.jpg" alt="AWS data page screenshot"></a>
   </div>
 </section>
 
-<!-- 2 UoC -->
+<!-- 2 Medical data -->
 <section class="slide divider" data-id="uoc-div" data-ch="uoc">
   <div class="chno"></div>
   <span class="kick"><b></b>Talk</span>
-  <h1>University<br>of Colombo</h1>
-  <p class="lead">Faculty of Medicine — a different speaker, a different topic.</p>
+  <h1>Data in the <span class="grad">medical field</span></h1>
+  <p class="lead">Building on Sri Lanka’s digital assets.</p>
   <div class="road"></div>
 </section>
 <section class="slide" data-id="uoc" data-ch="uoc">
-  <span class="kick"><b></b>Chapter 2 · Faculty of Medicine</span>
+  <span class="kick"><b></b>Chapter 2 · Medical data</span>
   <div class="split">
     <div><p class="quote">So much medical data… <span class="grad">waiting for people to collaborate</span> and build useful applications.</p>
     <div class="chips"><span class="chip">Healthcare data</span><span class="chip">Open to collaboration</span><span class="chip">Opportunity for us</span></div></div>
-    <a class="shot" href="https://med.cmb.ac.lk/" target="_blank" rel="noopener"><div class="bar"><i></i><i></i><i></i><span>med.cmb.ac.lk</span></div><img src="assets/shots/uoc.jpg" alt="Faculty of Medicine, University of Colombo website"></a>
+    <div class="dg">
+      <div class="card" style="--c1:#fbbc04"><div class="lb">Topic</div><h3>Building on Sri Lanka’s digital assets</h3><p>The country already holds a large amount of healthcare data.</p></div>
+      <div class="card" style="--c1:#34a853"><div class="lb">The gap</div><h3>People to collaborate</h3><p>The data is waiting for builders and partners.</p></div>
+      <div class="card" style="--c1:#4285f4"><div class="lb">The goal</div><h3>Useful applications</h3><p>Turn data into tools that help people.</p></div>
+    </div>
   </div>
 </section>
 
@@ -371,7 +378,7 @@ input[type=range]::-moz-range-thumb{width:2rem;height:2rem;border-radius:50%;bac
   <h2>What <span class="grad">we can do</span></h2>
   <ul class="list">
     <li>Test Google’s agriculture &amp; weather APIs</li>
-    <li>Explore a medical-data collaboration with the University of Colombo</li>
+    <li>Explore healthcare-data collaborations that build on Sri Lanka’s digital assets</li>
     <li>Prototype one agentic workflow</li>
   </ul>
 </section>
@@ -470,7 +477,7 @@ document.querySelectorAll('[data-svg]').forEach(e=>e.innerHTML=svg(e.dataset.svg
 const toolCard=(id,cls='')=>{const t=T[id];return `<button class="tool ${cls}" data-t="${id}" style="${st(t.c)}">${logo(t)}<div class="tx"><h3>${t.n}</h3><p>${t.s}</p></div><span class="arr">tap ↗</span></button>`};
 document.querySelectorAll('.tools').forEach(b=>b.innerHTML=GROUPS[b.dataset.group].map(id=>toolCard(id)).join(''));
 document.getElementById('bub').innerHTML=['gemini','antigravity','notebooklm','earthengine','deepmind'].map((n,k)=>`<div class="logo img" style="--c1:${['#4285f4','#8ab4f8','#34a853','#fbbc04','#ea4335'][k]};--c2:#fff" data-go="google"><img src="${L(n)}" alt="${n}"></div>`).join('');
-const AG=[['aws','Keynote','AWS','Data with cloud services',L('aws'),['#ff9900','#ffcf66'],1],['uoc','Talk','Univ. of Colombo','Faculty of Medicine data',L('colombo'),Y],['google','Keynote · focus','Google','AI for science & Earth',L('google'),B],['agentic','Session','The Agentic Age','Prompting → autonomous systems','agent',G],['gov','Panel','AI Governance & Policy','Discussion','scale',R],['breakouts','Breakouts','3 industries','Finance · Health · Manufacturing','factory',Y],['culture','Session','AI-ready culture','Building one','people',B],['y2027','Closer','2027','What to expect','trend',G]];
+const AG=[['aws','Keynote','Data on the cloud','What you can do with data on cloud services','cloud',['#ff9900','#ffcf66']],['uoc','Talk','Data in the medical field','Building on Sri Lanka’s digital assets','health',Y],['google','Keynote · focus','Google','AI for science & Earth',L('google'),B],['agentic','Session','The Agentic Age','Prompting → autonomous systems','agent',G],['gov','Panel','AI Governance & Policy','Discussion','scale',R],['breakouts','Breakouts','3 industries','Finance · Health · Manufacturing','factory',Y],['culture','Session','AI-ready culture','Building one','people',B],['y2027','Closer','2027','What to expect','trend',G]];
 document.getElementById('agenda').innerHTML=AG.map(a=>`<div class="card go" data-go="${a[0]}" style="${st(a[5])}">${a[4].includes('/')?`<div class="logo img ${a[6]?'full':''}" style="width:3rem"><img src="${a[4]}" alt=""></div>`:`<div class="logo" style="width:3rem">${svg(a[4])}</div>`}<div class="lb">${a[1]}</div><h3>${a[2]}</h3><p>${a[3]}</p></div>`).join('');
 const GI=[['research','Research & build','3 tools',B,'gemini'],['genomics','Genomics & life science','6 tools',G,'alphafold'],['earthsys','Earth, people & chips','4 tools',R,'earthengine'],['earthapps','AI for weather & Earth','5 applications',Y,'maps'],['guessq','Guess the hurricane','Play with the room 🎈',R,'deepmind'],['explorer','Explorer','All 18, searchable',['#c58af9','#8ab4f8'],'deepmind']];
 document.getElementById('gintro').innerHTML=GI.map(a=>`<div class="card go" data-go="${a[0]}" style="${st(a[3])}"><div class="logo img" style="width:3.4rem"><img src="${L(a[4])}" alt=""></div><div class="lb">Tap to open</div><h3>${a[1]}</h3><p>${a[2]}</p></div>`).join('');
@@ -499,8 +506,8 @@ const bar=document.getElementById('bar'),dots=document.getElementById('dots'),cn
 dots.innerHTML=S.map((_,k)=>`<i data-k="${k}"></i>`).join('');
 const CH=[
 {id:'intro',n:'Intro',c:'#8ab4f8',lab:'⌂'},
-{id:'aws',n:'AWS',c:'#ff9900',num:1,tag:'Keynote'},
-{id:'uoc',n:'Univ. of Colombo',c:'#fbbc04',num:2,tag:'Talk'},
+{id:'aws',n:'Data on cloud',c:'#ff9900',num:1,tag:'Keynote'},
+{id:'uoc',n:'Medical data',c:'#fbbc04',num:2,tag:'Talk'},
 {id:'google',n:'Google',c:'#4285f4',num:3,tag:'Keynote'},
 {id:'agentic',n:'Agentic Age',c:'#34a853',num:4,tag:'Session'},
 {id:'gov',n:'Governance',c:'#ea4335',num:5,tag:'Panel'},
