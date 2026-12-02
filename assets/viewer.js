@@ -81,6 +81,7 @@
     if (topic.slice(-6) === '/state') { onState(m); return; }
     if (m.t === 'rejoin') { sendJoin(); return; }
     ME = m; joined = true;
+    if (m.last && m.last.k === 'guess' && m.last.ok && !my.won) { my.won = 1; saveMy(); D.toast('🎉 You found Melissa! +' + m.last.pts); }
     if (m.n && m.n !== P.n) { P.n = m.n; try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} }
     paintMe(); renderAct();
   }
@@ -102,6 +103,7 @@
       var f = m.act.focus || null;
       if (f !== lastFocus) { if (f) D.openTool(f); else D.closeTool(); lastFocus = f; }
     } else if (m.act && m.act.type !== 'slide') { lastFocus = null; }
+    if (window.BAL) BAL.viewUpdate(m.bal || null);
     renderBack(); renderAct(); paintMe();
   }
   window.VIEW = {
@@ -184,6 +186,8 @@
   }, 2000);
 
   var pb = $('#p'), nb = $('#n'); if (pb) pb.innerHTML = '◀<span> Prev</span>'; if (nb) nb.innerHTML = '<span>Next </span>▶';
+
+  if (window.BAL) BAL.hooks.send = function (m) { if (net && net.connected()) net.pub(base + '/up/' + pid, m); };
 
   /* ---------- boot ---------- */
   if (typeof mqtt === 'undefined') { alert('Could not load the live library — check your connection and reload.'); return; }

@@ -312,9 +312,8 @@ input[type=range]::-moz-range-thumb{width:2rem;height:2rem;border-radius:50%;bac
   <h2>AI for weather &amp; Earth <span class="hint">👆 tap</span></h2>
   <div class="grid gt tools" data-group="earthapps"></div>
 </section>
-<section class="slide" data-id="guess" data-ch="google">
-  <span class="kick" style="--k:#ea4335"><b></b>Google · Guess the name</span>
-  <div id="guess"></div>
+<section class="slide balloons" data-id="guess" data-ch="google">
+  <div id="guess" class="bl-root"></div>
 </section>
 <section class="slide" data-id="cyclone" data-ch="google">
   <span class="kick" style="--k:#ea4335"><b></b>Google · AI for weather</span>
@@ -539,7 +538,8 @@ function go(k,noHash){i=Math.max(0,Math.min(S.length-1,k));S.forEach((e,j)=>{e.c
   if(!noHash){try{history.replaceState(null,'','#'+S[i].dataset.id)}catch(e){}}
   if(S[i].dataset.id==='quiz'&&!quizStarted)quizReset();
   window.LIVE&&LIVE.onSlide&&LIVE.onSlide(S[i].dataset.id);
-  window.VIEW&&VIEW.onSlide&&VIEW.onSlide(S[i].dataset.id);}
+  window.VIEW&&VIEW.onSlide&&VIEW.onSlide(S[i].dataset.id);
+  window.BAL&&BAL.onSlide&&BAL.onSlide(S[i].dataset.id);}
 const goId=id=>{const k=chIdx(id)>0?firstOf(id):S.findIndex(s=>s.dataset.id===id);if(k>=0){hap();go(k)}};
 function chap(d){const ci=chIdx(chOf(i));if(d<0&&i>firstOf(CH[ci].id))return go(firstOf(CH[ci].id));const t=CH[Math.max(0,Math.min(CH.length-1,ci+d))];go(firstOf(t.id))}
 document.addEventListener('click',e=>{const b=e.target.closest('.chbar button,.road button');if(b){hap();go(firstOf(b.dataset.ch))}});
@@ -587,24 +587,8 @@ document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.c
 document.addEventListener('pointerout',e=>{const c=e.target.closest&&e.target.closest('.tool,.go');if(c&&!c.contains(e.relatedTarget))c.style.transform=''});
 
 
-/* ---------- guess the cyclone ---------- */
+/* the balloon game lives in assets/balloons.js */
 const NAMES=['Sampath','Pramu','Delgolla','Kasun','Yogiiii','Tiran','Illma','Melissa'];
-const QUIPS=['Nope 😄','Not even close!','Nice try!','Haha, no!','Cold ❄️','Wrong storm!','Brave guess 😅','Try again!'];
-const gs=document.getElementById('guess');let wrong=0,guessed=false;
-function guessReset(){wrong=0;guessed=false;
-  gs.innerHTML=`<h2>This app announced a cyclone <span class="grad">5 days in advance</span>.<br>Can anyone guess its name? 🌀</h2><div class="names">${NAMES.map((n,k)=>`<button class="nm" data-n="${n}" style="--h:${k*45}"><i>${n[0]}</i>${n}</button>`).join('')}</div><div class="gmsg" id="gmsg">Tap a name…</div>`;
-  gs.querySelectorAll('.nm').forEach(b=>b.onclick=()=>pick(b));
-  window.LIVE&&LIVE.onGuessReset&&LIVE.onGuessReset()}
-function pick(b){if(guessed||b.classList.contains('no'))return;hap();const m=document.getElementById('gmsg');
-  if(b.dataset.n==='Melissa'){guessed=true;window.LIVE&&LIVE.onGuessReveal&&LIVE.onGuessReveal();b.classList.add('yes');gs.querySelectorAll('.nm:not(.yes)').forEach(x=>x.classList.add('fade'));m.style.color='#7be495';m.textContent='🎉 Yes! It’s Melissa!';confetti();setTimeout(guessReveal,1500)}
-  else{b.classList.add('no');m.textContent=QUIPS[wrong++%QUIPS.length]+' It’s not '+b.dataset.n+'.'}}
-function guessReveal(){
-  gs.innerHTML=`<div class="rev"><div><svg viewBox="0 0 100 100"><defs><linearGradient id="cg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbbc04"/><stop offset="1" stop-color="#ea4335"/></linearGradient></defs><g fill="none" stroke="url(#cg2)" stroke-linecap="round"><path d="M50 40a10 10 0 1 1-10 10" stroke-width="5"/><path d="M50 28a22 22 0 1 1-22 22" stroke-width="5.5" opacity=".85"/><path d="M50 14a36 36 0 1 1-36 36" stroke-width="6" opacity=".6"/></g></svg><div class="big grad rn">Melissa</div><p class="lead" style="margin-top:.8rem">Cyclone (hurricane) Melissa, forecast 5 days in advance. And yes, we have a Melissa in the room 😄</p><div class="chips" style="margin-top:1rem"><span class="chip">Landfall: Jamaica</span><span class="chip">Oct 2025</span><span class="chip">Category 5</span></div></div>
-  <div><a class="news" href="https://deepmind.google/blog/how-weathernext-helped-the-national-hurricane-center-better-predict-hurricane-melissas-historic-landfall-in-jamaica/" target="_blank" rel="noopener"><img src="assets/shots/melissa-dm.jpg" alt="Google DeepMind article"><div><span class="src">Google DeepMind</span><b>How WeatherNext helped the National Hurricane Center better predict Hurricane Melissa’s historic landfall in Jamaica</b></div></a>
-  <a class="news" href="https://www.npr.org/2025/11/29/nx-s1-5604290/atlantic-hurricane-season-forecast-ai-google" target="_blank" rel="noopener"><img src="assets/shots/melissa-npr.jpg" alt="NPR article"><div><span class="src">NPR · 29 Nov 2025</span><b>As the 2025 Atlantic hurricane season ends, the future of forecasting is AI</b></div></a>
-  <div class="btnrow"><button class="btn" id="gnext">See how early →</button><button class="btn ghost" id="gagain">Play again</button></div></div></div>`;
-  gs.querySelector('#gnext').onclick=()=>go(i+1);gs.querySelector('#gagain').onclick=guessReset}
-guessReset();
 
 /* ---------- cyclone slider ---------- */
 const MSG=['The cyclone arrives — with 5 days of warning behind it.','1 day to go. Preparations are underway.','2 days to go. Time to act on the forecast.','3 days to go. The track is clear.','4 days to go. Lead time is building.','Day −5: Google’s AI predicts Cyclone Melissa, 5 days in advance.'];
@@ -653,6 +637,7 @@ window.DECK={S,T,QZ,NAMES,logo,go,goId,goSlide:id=>{const k=S.findIndex(s=>s.dat
 renderEx();updateSeen();
 const h=location.hash.slice(1);go(Math.max(0,S.findIndex(s=>s.dataset.id===h)),true);
 </script>
+<script src="assets/balloons.js"></script>
 <script src="assets/host.js"></script>
 <script src="assets/viewer.js"></script>
 </body>

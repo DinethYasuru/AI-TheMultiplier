@@ -41,7 +41,6 @@
   /* ---------- state published to phones ---------- */
   function actPayload() {
     var id = curId();
-    if (id === 'guess') return { type: 'guess', names: D.NAMES, open: !H.gRev, result: H.gRev ? 'Melissa' : null, gen: H.gGen };
     if (id === 'quiz' && QS.phase !== 'idle') {
       var q = D.QZ[QS.idx] || [];
       var a = { type: 'quiz', phase: QS.phase, idx: QS.idx, total: D.QZ.length, gen: H.qGen };
@@ -64,7 +63,7 @@
     var el = D.S[D.cur()], h = el.querySelector('h1,h2');
     net.pub(base + '/state', {
       v: 1, ts: Date.now(), slide: curId(), sync: { n: H.syncN || 0 }, auto: !!H.auto, chapter: D.chapterName(), label: h ? h.textContent.replace(/\s+/g, ' ').trim() : '',
-      act: actPayload(), n: pids().length
+      act: actPayload(), bal: window.BAL ? BAL.toAct() : null, n: pids().length
     }, true);
   }
   function pubMe(pid) {
@@ -85,12 +84,13 @@
       } else if (name && name.toLowerCase() !== p.n.replace(/ \d+$/, '').toLowerCase()) {
         p.n = name;
       }
-      p.last = Date.now(); save(); pubMe(pid); renderPlayers(); badge(); publishState(); renderGuessVotes(); return;
+      p.last = Date.now(); save(); pubMe(pid); renderPlayers(); badge(); if (window.BAL) BAL.sync(); publishState(); return;
     }
     if (!p) { net.pub(base + '/down/' + pid, { t: 'rejoin' }, false); return; } // unknown device: ask it to (re)join
     p.last = Date.now();
     if (m.t === 'hb') { if (!p.on) { p.on = 1; renderPlayers(); badge(); } return; }
     if (m.t === 'r') { fx(m.e, p); return; }
+    if (m.t === 'pop') { if (window.BAL) BAL.pop(String(m.n), { pid: pid, n: p.n }, m.gen); return; }
     if (m.t === 'g') {
       if (!H.gRev && m.gen === H.gGen && D.NAMES.indexOf(m.v) >= 0 && !H.votes[pid]) { H.votes[pid] = m.v; save(); renderGuessVotes(); }
       return;
@@ -232,21 +232,7 @@
   }
 
   /* ---------- guess game ---------- */
-  function renderGuessVotes() {
-    var root = $('#guess'); if (!root) return;
-    var names = root.querySelectorAll('.nm');
-    var cnt = {}; Object.keys(H ? H.votes : {}).forEach(function (k) { var v = H.votes[k]; cnt[v] = (cnt[v] || 0) + 1; });
-    names.forEach(function (b) {
-      var e = b.querySelector('em');
-      if (!e) { e = document.createElement('em'); e.className = 'vb'; b.appendChild(e); }
-      var n = cnt[b.dataset.n] || 0; e.textContent = n; e.style.display = n ? '' : 'none';
-    });
-    var g = $('#gvotes');
-    if (!pids().length) { if (g) g.remove(); return; }
-    if (!g) { g = document.createElement('div'); g.id = 'gvotes'; g.className = 'gv'; root.appendChild(g); }
-    var v = Object.keys(H.votes).length;
-    g.innerHTML = '🗳️ <b>' + v + '</b> of <b>' + pids().length + '</b> voted on their phones' + (v ? ' — click <b>Melissa</b> to reveal!' : '');
-  }
+  function renderGuessVotes() {}
   function onGuessReset() {
     if (!H) return; H.gGen++; H.votes = {}; H.gRev = false;
     pids().forEach(function (k) { var p = players()[k]; p.gs = 0; if (p.res && p.res.k === 'guess') p.res = null; });
@@ -328,6 +314,16 @@
       root.innerHTML = '<div class="lq"><h2>🏆 <span class="grad">Leaderboard</span></h2>' + leaderboard(5) + '<div class="btnrow"><button class="btn" id="lqagain">Play again</button><button class="btn ghost" id="lqnx">Next →</button></div></div>';
       $('#lqagain').onclick = takeQuiz; $('#lqnx').onclick = function () { D.go(D.cur() + 1); };
     }
+  }
+
+  /* ---------- balloon game hooks ---------- */
+  if (window.BAL) {
+    BAL.hooks.names = function () { return pids().map(function (k) { return players()[k].n; }); };
+    BAL.hooks.publish = function () { publishState(); };
+    BAL.hooks.found = function (f) {
+      var pp = f.pid && players()[f.pid];
+      if (pp) { pp.gs = 1000; pp.res = { k: 'guess', ok: true, pts: 1000 }; save(); pubAll(); }
+    };
   }
 
   /* ---------- hooks used by the deck ---------- */
