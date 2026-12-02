@@ -4,7 +4,7 @@
    - Drives the guess game and the live quiz, collects reactions */
 (function () {
   var LL = window.LIVELIB, D = window.DECK;
-  if (!LL || !D) return;
+  if (!LL || !D || window.VIEWER) return;
   var AV = ['🦊', '🐼', '🦄', '🐯', '🐙', '🦉', '🐧', '🦁', '🐸', '🐳', '🦋', '🐝', '🦖', '🐨', '🦜', '🐢'];
   var KEY = 'aimult.host.v2', BASEKEY = 'aimult.base';
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -34,7 +34,7 @@
     return location.href.replace(/[#?].*$/, '').replace(/[^/]*$/, '');
   }
   function joinUrl() {
-    return baseUrl() + 'play.html?c=' + (H ? H.code : '') + (LL.forced ? '&broker=' + encodeURIComponent(LL.forced) : '');
+    return baseUrl() + 'index.html?c=' + (H ? H.code : '') + (LL.forced ? '&broker=' + encodeURIComponent(LL.forced) : '');
   }
   function curId() { return D.S[D.cur()].dataset.id; }
 
@@ -56,26 +56,14 @@
     return slideAct();
   }
   var FOCUS = null;
-  function toolInfo(id) {
-    var t = D.T[id]; return { id: id, n: t.n, s: t.s, w: t.w, k: t.k || '', g: t.g, by: t.by, sh: t.sh || '', u: t.u || '', c: t.c, l: t.l };
-  }
   function slideAct() {
-    var el = D.S[D.cur()];
-    var q = function (x) { return el.querySelector(x); };
-    var tx = function (n) { return n ? n.textContent.replace(/\s+/g, ' ').trim() : ''; };
-    var a = { type: 'slide', id: el.dataset.id, color: D.chapterColor(), kick: tx(q('.kick')), title: (function () { var n = q('h1,h2,.quote'); if (!n) return ''; var c = n.cloneNode(true); [].forEach.call(c.querySelectorAll('.hint'), function (h) { h.remove(); }); [].forEach.call(c.querySelectorAll('br'), function (b) { b.replaceWith(' '); }); return tx(c); })(), lead: tx(q('.lead')), focus: FOCUS };
-    a.items = [].map.call(el.querySelectorAll('.list li'), tx);
-    a.cards = [].map.call(el.querySelectorAll('.card:not(.tool)'), function (c) { return { l: tx(c.querySelector('.lb')), t: tx(c.querySelector('h3')), p: tx(c.querySelector('p')) }; });
-    var ids = el.dataset.id === 'explorer' ? D.ALL : [].map.call(el.querySelectorAll('.tool'), function (t) { return t.dataset.t; });
-    a.tools = ids.map(toolInfo);
-    var im = q('.shot img'); if (im) { a.shot = im.getAttribute('src'); a.shotUrl = im.closest('a').href; }
-    return a;
+    return { type: 'slide', id: curId(), focus: FOCUS };
   }
   function publishState() {
     if (!net || !H) return;
     var el = D.S[D.cur()], h = el.querySelector('h1,h2');
     net.pub(base + '/state', {
-      v: 1, ts: Date.now(), chapter: D.chapterName(), label: h ? h.textContent.replace(/\s+/g, ' ').trim() : '',
+      v: 1, ts: Date.now(), slide: curId(), sync: { n: H.syncN || 0 }, auto: !!H.auto, chapter: D.chapterName(), label: h ? h.textContent.replace(/\s+/g, ' ').trim() : '',
       act: actPayload(), n: pids().length
     }, true);
   }
@@ -172,7 +160,7 @@
     var root = $('#joinroot'); if (!root) return;
     var url = H ? joinUrl() : '';
     var nonweb = /^file:/.test(location.protocol) || /^(localhost|127\.|0\.0\.0\.0)/.test(location.hostname);
-    var show = url.replace(/^https?:\/\//, '').replace(/\?c=.*/, '');
+    var show = url.replace(/^https?:\/\//, '').replace(/index\.html\?c=.*/, 'play.html');
     root.innerHTML =
       '<div class="jn-l">' +
         '<div class="jn-st" id="jnst"></div><div class="jn-diag" id="jndiag"></div>' +
@@ -355,5 +343,13 @@
     active: function () { return pids().length > 0; }
   };
   var lb = $('#livebadge'); if (lb) lb.onclick = function () { D.goId('join'); };
-  init();
+  function syncUsers() {
+    if (!H) return; H.syncN = (H.syncN || 0) + 1; save(); publishState();
+    var n = onlineIds().length; D.toast('⇄ Synced ' + n + ' user' + (n === 1 ? '' : 's') + ' to this slide');
+  }
+  function paintAuto() { var b = $('#autobtn'); if (b) { b.textContent = 'Auto: ' + (H && H.auto ? 'on' : 'off'); b.classList.toggle('on', !!(H && H.auto)); } }
+  var sb = $('#syncbtn'); if (sb) sb.onclick = syncUsers;
+  var ab = $('#autobtn'); if (ab) ab.onclick = function () { if (!H) return; H.auto = !H.auto; save(); paintAuto(); publishState(); D.toast(H.auto ? 'Auto-sync on: everyone follows you' : 'Auto-sync off'); };
+  document.addEventListener('keydown', function (e) { if ((e.key === 'y' || e.key === 'Y') && !/INPUT|TEXTAREA/.test((e.target || {}).tagName || '')) syncUsers(); });
+  init(); setTimeout(paintAuto, 500);
 })();

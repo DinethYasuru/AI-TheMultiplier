@@ -215,6 +215,7 @@ input[type=range]::-moz-range-thumb{width:2rem;height:2rem;border-radius:50%;bac
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <link rel="stylesheet" href="assets/live.css">
+<script>(function(){var c=(new URLSearchParams(location.search).get("c")||"").toUpperCase().replace(/[^A-Z2-9]/g,"").slice(0,5);window.VIEWER=c.length===5?c:"";if(window.VIEWER)document.documentElement.classList.add("viewer")})()</script>
 </head>
 <body>
 <canvas id="bg"></canvas>
@@ -398,14 +399,17 @@ input[type=range]::-moz-range-thumb{width:2rem;height:2rem;border-radius:50%;bac
 
 </main>
 
+<button class="vonly" id="vback" hidden></button>
+<div class="vonly" id="vrxbar" hidden></div>
 <div class="ov" id="ov"><div class="mod" id="mod"></div></div>
 <canvas id="cf"></canvas><div class="toast" id="toast"></div>
 <div class="hud">
   <div class="ring" id="ring" title="Tools explored"><svg viewBox="0 0 36 36"><circle class="tr" cx="18" cy="18" r="15"/><circle class="pr" id="pr" cx="18" cy="18" r="15" stroke-dasharray="94.2" stroke-dashoffset="94.2"/></svg><span id="rc">0/18</span></div>
-  <span class="lb2" id="livebadge" title="Players joined — tap for the join screen">○ 👥 0</span><span class="dots" id="dots"></span><span class="cnt" id="c"></span><span class="timer" id="t">0:00</span>
-  <span class="nv"><button id="pc" class="dskip" aria-label="Previous chapter" title="Previous chapter (Shift+←)">⏮</button><button id="p" aria-label="Previous">◀</button><button id="n" aria-label="Next">▶</button><button id="nc" class="dskip" aria-label="Next chapter" title="Next chapter (Shift+→)">⏭</button></span>
+  <span class="lb2 hostonly" id="livebadge" title="Players joined — tap for the join screen">○ 👥 0</span><span class="hostonly syncg"><button id="syncbtn" title="Bring everyone to this slide (Y)">⇄ Sync users</button><button id="autobtn" title="Keep everyone following automatically">Auto: off</button></span><button class="vonly vme" id="vme" title="You"></button><span class="dots" id="dots"></span><span class="cnt" id="c"></span><span class="timer" id="t">0:00</span>
+  <span class="nv"><button class="vonly" id="vrxbtn" aria-label="Reactions">😀</button><button id="pc" class="dskip" aria-label="Previous chapter" title="Previous chapter (Shift+←)">⏮</button><button id="p" aria-label="Previous">◀</button><button id="n" aria-label="Next">▶</button><button id="nc" class="dskip" aria-label="Next chapter" title="Next chapter (Shift+→)">⏭</button></span>
 </div>
 
+<script>if(window.VIEWER){var _j=document.querySelector('[data-id="join"]');if(_j)_j.remove();var _t=document.querySelector('[data-id="title"]');if(_t)_t.classList.add("on")}</script>
 <script src="assets/vendor/qrcode.js"></script>
 <script src="assets/vendor/mqtt.min.js"></script>
 <script src="assets/live.js"></script>
@@ -534,7 +538,8 @@ function go(k,noHash){i=Math.max(0,Math.min(S.length-1,k));S.forEach((e,j)=>{e.c
   if(c!==prevCh&&prevCh!==null&&!noHash)flash(c);prevCh=c;
   if(!noHash){try{history.replaceState(null,'','#'+S[i].dataset.id)}catch(e){}}
   if(S[i].dataset.id==='quiz'&&!quizStarted)quizReset();
-  window.LIVE&&LIVE.onSlide&&LIVE.onSlide(S[i].dataset.id);}
+  window.LIVE&&LIVE.onSlide&&LIVE.onSlide(S[i].dataset.id);
+  window.VIEW&&VIEW.onSlide&&VIEW.onSlide(S[i].dataset.id);}
 const goId=id=>{const k=chIdx(id)>0?firstOf(id):S.findIndex(s=>s.dataset.id===id);if(k>=0){hap();go(k)}};
 function chap(d){const ci=chIdx(chOf(i));if(d<0&&i>firstOf(CH[ci].id))return go(firstOf(CH[ci].id));const t=CH[Math.max(0,Math.min(CH.length-1,ci+d))];go(firstOf(t.id))}
 document.addEventListener('click',e=>{const b=e.target.closest('.chbar button,.road button');if(b){hap();go(firstOf(b.dataset.ch))}});
@@ -644,10 +649,11 @@ function confetti(){const c=document.getElementById('cf'),x=c.getContext('2d');c
 
 /* ---------- timer / init ---------- */
 setInterval(()=>{if(!t0)return;const d=Math.floor((Date.now()-t0)/1000);document.getElementById('t').textContent=Math.floor(d/60)+':'+String(d%60).padStart(2,'0')},500);
-window.DECK={S,T,QZ,NAMES,logo,go,goId,confetti,quizEl:quiz,cur:()=>i,chapterName:()=>CH[chIdx(chOf(i))].n,chapterColor:()=>CH[chIdx(chOf(i))].c,ALL,soloQuiz:()=>{qi=0;score=0;quizStarted=true;quizShow()}};
+window.DECK={S,T,QZ,NAMES,logo,go,goId,goSlide:id=>{const k=S.findIndex(s=>s.dataset.id===id);if(k>=0)go(k)},openTool:id=>open(id,null),closeTool:()=>{if(cur)close()},toast,confetti,quizEl:quiz,cur:()=>i,chapterName:()=>CH[chIdx(chOf(i))].n,chapterColor:()=>CH[chIdx(chOf(i))].c,ALL,soloQuiz:()=>{qi=0;score=0;quizStarted=true;quizShow()}};
 renderEx();updateSeen();
 const h=location.hash.slice(1);go(Math.max(0,S.findIndex(s=>s.dataset.id===h)),true);
 </script>
 <script src="assets/host.js"></script>
+<script src="assets/viewer.js"></script>
 </body>
 </html>
