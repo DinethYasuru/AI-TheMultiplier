@@ -1,7 +1,7 @@
 /* Audience side. Same deck as the presenter (index.html?c=CODE), plus:
    - a name form (identity is remembered on the device, never discarded automatically)
    - "Sync users" from the presenter jumps everyone to the presenter's slide
-   - live guess game / quiz appear as full-screen cards, emoji reactions, score chip */
+   - balloon game, emoji reactions, score chip, emoji reactions, score chip */
 (function () {
   var CODE = window.VIEWER, LL = window.LIVELIB, D = window.DECK;
   if (!CODE || !LL || !D) return;
@@ -140,50 +140,7 @@
   });
   var rxb = $('#vrxbar'); if (rxb) rxb.innerHTML = ['👏', '🔥', '🤯', '❤️', '😂'].map(function (e) { return '<button data-e="' + e + '" aria-label="React ' + e + '">' + e + '</button>'; }).join('');
 
-  /* ---------- live activities (guess / quiz) as full-screen cards ---------- */
-  function actKey(a) { return [a.type, a.phase, a.idx, a.gen, a.result].join('|'); }
-  function renderAct() {
-    var ov = $('#vact');
-    var a = S && S.act, here = D.S[D.cur()].dataset.id;
-    var live = a && ((a.type === 'guess' && here === 'guess') || (a.type === 'quiz' && here === 'quiz'));
-    if (!live || actKey(a) === dismissed) { if (ov) ov.hidden = true; cancelAnimationFrame(raf); return; }
-    if (!ov) { ov = document.createElement('div'); ov.id = 'vact'; ov.className = 'vov'; document.body.appendChild(ov); }
-    var html = a.type === 'guess' ? guessHtml(a) : quizHtml(a);
-    if (ov.dataset.k !== html.k) { ov.innerHTML = '<div class="vcard vsheet" style="--ac:' + (a.type === 'guess' ? '#ea4335' : '#34a853') + '"><div class="vtag">● LIVE · ' + (a.type === 'guess' ? 'Guess the name' : 'Quiz ' + (a.idx != null && a.phase !== 'lobby' && a.phase !== 'end' ? (a.idx + 1) + '/' + a.total : '')) + '</div>' + html.h + '</div>'; ov.dataset.k = html.k; bindAct(ov, a); }
-    ov.hidden = false;
-  }
-  function closeBtn() { return '<button class="go ghost" data-close="1">Back to the slides</button>'; }
-  function guessHtml(a) {
-    if (my.gGen !== a.gen) { my.gGen = a.gen; my.g = null; saveMy(); }
-    var me = ME && ME.last && ME.last.k === 'guess' ? ME.last : null;
-    if (a.result) return { k: 'g-res' + (me ? me.ok : ''), h: '<div class="center"><div class="bigE">🌀</div><h2>It was <span class="grad">' + esc(a.result) + '</span>!</h2>' + (me ? (me.ok ? '<div class="vres ok">🎉 You got it! +' + me.pts + '</div>' : '<div class="vres no">' + (me.v ? 'You said ' + esc(me.v) + ' 😅' : 'No guess this time') + '</div>') : '') + '<p style="margin-top:.7rem">Rank <b style="color:#fff">#' + (ME ? ME.rank : '-') + '</b></p></div>' + closeBtn() };
-    if (my.g) return { k: 'g-lock' + my.g, h: '<div class="center"><div class="bigE">🔒</div><h2>Locked in: <span class="grad">' + esc(my.g) + '</span></h2><p>Waiting for the big reveal…</p></div>' + closeBtn() };
-    return { k: 'g-pick', h: '<h2>🌀 Guess the cyclone’s <span class="grad">name</span></h2><div class="vopts two">' + a.names.map(function (n) { return '<button class="vnb" data-n="' + esc(n) + '">' + esc(n) + '</button>'; }).join('') + '</div>' };
-  }
-  function quizHtml(a) {
-    if (my.qGen !== a.gen) { my.qGen = a.gen; my.q = {}; saveMy(); }
-    var me = ME && ME.last && ME.last.k === 'quiz' && ME.last.idx === a.idx ? ME.last : null;
-    if (a.phase === 'lobby') return { k: 'q-lobby', h: '<div class="center"><div class="bigE">🧠</div><h2>Quiz time!</h2><p>Get ready — faster answers earn more points.</p></div>' + closeBtn() };
-    if (a.phase === 'end') return { k: 'q-end' + (ME ? ME.rank : ''), h: '<div class="center"><div class="bigE">' + (ME && ME.rank <= 3 ? ['🥇', '🥈', '🥉'][ME.rank - 1] : '🏁') + '</div><h2>You finished <span class="grad">#' + (ME ? ME.rank : '-') + '</span></h2><p>of ' + (ME ? ME.total : '-') + ' players</p><div class="vres" style="margin-top:.5rem">' + (ME ? ME.score : 0) + ' pts</div></div>' + closeBtn() };
-    if (a.phase === 'reveal') return { k: 'q-rev' + a.idx + (me ? me.ok : ''), h: '<div class="center"><div class="bigE">' + (me ? (me.ok ? '✅' : me.none ? '⏰' : '❌') : '…') + '</div><h2>' + (me ? (me.ok ? 'Correct!' : me.none ? 'Time’s up' : 'Not quite') : 'Waiting…') + '</h2>' + (me && me.ok ? '<div class="vres ok">+' + me.pts + '</div>' : '') + '<p style="margin-top:.7rem">Rank <b style="color:#fff">#' + (ME ? ME.rank : '-') + '</b> · ' + (ME ? ME.score : 0) + ' pts</p></div>' + closeBtn() };
-    if (my.q && my.q[a.idx]) return { k: 'q-lock' + a.idx, h: '<div class="center"><div class="bigE">🔒</div><h2>Locked in!</h2><p>Waiting for the others…</p></div>' };
-    return { k: 'q-ask' + a.idx, h: '<div class="vtb"><i id="vtb"></i></div><h2>' + esc(a.text) + '</h2><div class="vopts">' + a.opts.map(function (o, i) { return '<button class="vob q' + i + '" data-k="' + esc(o.k) + '"><i>' + SH[i] + '</i>' + esc(o.n) + '</button>'; }).join('') + '</div>' };
-  }
-  function bindAct(ov, a) {
-    ov.querySelectorAll('[data-close]').forEach(function (b) { b.onclick = function () { dismissed = actKey(a); ov.hidden = true; }; });
-    ov.querySelectorAll('.vnb').forEach(function (b) { b.onclick = function () { hap(); my.g = b.dataset.n; saveMy(); send({ t: 'g', v: my.g, gen: a.gen }); ov.dataset.k = ''; renderAct(); }; });
-    ov.querySelectorAll('.vob').forEach(function (b) { b.onclick = function () { hap(); my.q = my.q || {}; my.q[a.idx] = b.dataset.k; saveMy(); send({ t: 'a', q: a.idx, o: b.dataset.k, gen: a.gen }); ov.dataset.k = ''; renderAct(); }; });
-    if (a.type === 'quiz' && a.phase === 'q') {
-      var end = lastState + a.left;
-      (function tick() { var e = $('#vtb'), left = Math.max(0, end - Date.now()); if (e) e.style.width = (left / a.dur * 100) + '%'; if (left > 0 && e) raf = requestAnimationFrame(tick); })();
-    }
-  }
-  function send(m) { pending = m; if (net && net.connected()) net.pub(base + '/up/' + pid, m); }
-  // pending answer is re-sent by the heartbeat until the activity moves on
-  setInterval(function () {
-    var a = S && S.act;
-    if (pending && (!a || (pending.t === 'a' && (a.type !== 'quiz' || a.phase !== 'q' || a.idx !== pending.q)) || (pending.t === 'g' && (a.type !== 'guess' || a.result)))) pending = null;
-  }, 2000);
+  function renderAct() {}   // (no pop-up activities any more: the balloon game runs inside its slide)
 
   var pb = $('#p'), nb = $('#n'); if (pb) pb.innerHTML = '◀<span> Prev</span>'; if (nb) nb.innerHTML = '<span>Next </span>▶';
 

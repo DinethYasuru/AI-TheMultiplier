@@ -100,45 +100,6 @@ input[type=range]::-moz-range-thumb{width:2rem;height:2rem;border-radius:50%;bac
 .mini h3{font-size:.95rem}
 .mini p{font-size:.76rem}
 .none{color:var(--mut);padding:2rem;text-align:center}
-/* quiz */
-.qz{max-width:46rem}
-.qz .q{font:700 clamp(1.3rem,2.6vw,2.6rem) Manrope,sans-serif;letter-spacing:-.02em;margin-bottom:1.2rem;line-height:1.15}
-.qz .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.7rem}
-.opt{display:flex;gap:.7rem;align-items:center;padding:.7rem .9rem;border-radius:1rem;background:var(--glass);border:1px solid var(--bd);cursor:pointer;text-align:left;transition:.2s;font-weight:600;font-size:.95rem}
-.opt .logo{width:2.4rem}
-.opt:hover{border-color:#fff}
-.opt.ok{background:rgba(52,168,83,.25);border-color:var(--grn);animation:pop .4s}
-.opt.no{background:rgba(234,67,53,.22);border-color:var(--red);animation:shake .4s}
-@keyframes pop{50%{transform:scale(1.06)}}
-@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-.qz .bar{height:.35rem;border-radius:9px;background:rgba(255,255,255,.12);margin-bottom:1.1rem;overflow:hidden}
-.qz .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--grn));transition:width .4s}
-.qz .fb{margin-top:1rem;min-height:2.6em;color:var(--mut);font-size:.95rem}
-.score{font:800 clamp(3rem,9vw,8rem) Manrope;letter-spacing:-.05em}
-.btn{margin-top:1.2rem;padding:.75rem 1.4rem;border-radius:99px;border:0;background:#fff;color:#0b0f1c;font-weight:700;cursor:pointer}
-
-/* guess game */
-.names{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}
-.nm{display:flex;align-items:center;gap:.6rem;padding:.55rem 1.1rem .55rem .55rem;border-radius:99px;background:var(--glass);border:1px solid var(--bd);cursor:pointer;font:700 clamp(1rem,1.7vw,1.7rem) Manrope,sans-serif;transition:transform .25s,opacity .5s,background .25s,box-shadow .25s}
-.nm i{font-style:normal;display:grid;place-items:center;width:2.2em;height:2.2em;border-radius:50%;background:hsl(var(--h) 70% 55%);color:#0b0f1c;font-size:.8em}
-.nm:hover{transform:translateY(-4px) scale(1.04);background:rgba(255,255,255,.12)}
-.nm.no{background:rgba(234,67,53,.2);border-color:var(--red);text-decoration:line-through;color:var(--mut);animation:shake .45s;cursor:default}
-.nm.yes{background:rgba(52,168,83,.28);border-color:var(--grn);transform:scale(1.25);box-shadow:0 0 50px -4px var(--grn);animation:pop .6s}
-.nm.fade{opacity:.12;transform:scale(.9);pointer-events:none}
-.gmsg{margin-top:1.4rem;font:700 clamp(1.1rem,2vw,2rem) Manrope,sans-serif;min-height:1.4em;color:var(--yel)}
-.rev{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:clamp(1rem,3vw,3rem);align-items:center}
-.rev .rn{font-size:clamp(3.4rem,10vw,10rem);line-height:.95}
-.rev svg{width:clamp(4rem,9vw,8rem);display:block;margin-bottom:.6rem}
-.rev svg g{transform-origin:50px 50px;animation:spin 3s linear infinite}
-.news{display:flex;gap:.9rem;align-items:stretch;border-radius:1rem;overflow:hidden;background:var(--glass);border:1px solid var(--bd);text-decoration:none;color:inherit;margin-bottom:.8rem;transition:.25s}
-.news:hover{transform:translateX(6px);border-color:#fff}
-.news img{width:38%;object-fit:cover;object-position:top;flex:none;background:#fff}
-.news div{padding:.8rem .9rem .8rem 0;min-width:0}
-.news .src{display:block;font-size:.66rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--yel);margin-bottom:.3rem}
-.news b{font:700 clamp(.85rem,1.2vw,1.2rem) Manrope,sans-serif;line-height:1.25}
-.news small{display:block;color:var(--mut);margin-top:.3rem;font-size:.75rem;line-height:1.35}
-.btnrow{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1rem}
-.btn.ghost{background:var(--glass);color:var(--fg);border:1px solid var(--bd)}
 /* HUD */
 .hud{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.6rem clamp(.8rem,2.4vw,2rem) calc(.7rem + env(safe-area-inset-bottom));z-index:30;font-size:.75rem;color:var(--mut);background:linear-gradient(transparent,rgba(6,8,15,.85) 55%)}
 .hud button{background:var(--glass);border:1px solid var(--bd);color:var(--fg);border-radius:99px;min-width:2.8rem;height:2.8rem;cursor:pointer;backdrop-filter:blur(10px);display:grid;place-items:center}
@@ -313,7 +274,7 @@ input[type=range]::-moz-range-thumb{width:2rem;height:2rem;border-radius:50%;bac
   <div class="grid gt tools" data-group="earthapps"></div>
 </section>
 <section class="slide" data-id="guessq" data-ch="google">
-  <span class="kick" style="--k:#ea4335"><b></b>Google · Hurricane quiz</span>
+  <span class="kick" style="--k:#ea4335"><b></b>Google · Guess the hurricane</span>
   <div class="gq">
     <svg class="gqsvg" viewBox="0 0 100 100" width="120" height="120" style="width:clamp(5rem,12vw,9rem);height:auto;max-width:9rem;display:block;margin-bottom:1rem"><defs><linearGradient id="cg4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbbc04"/><stop offset="1" stop-color="#ea4335"/></linearGradient></defs><g fill="none" stroke="url(#cg4)" stroke-linecap="round"><path d="M50 40a10 10 0 1 1-10 10" stroke-width="4"/><path d="M50 28a22 22 0 1 1-22 22" stroke-width="4.5" opacity=".85"/><path d="M50 14a36 36 0 1 1-36 36" stroke-width="5" opacity=".6"/><path d="M50 4a46 46 0 0 1 46 46" stroke-width="3" opacity=".35"/></g></svg>
     <h2>Google predicted a <span class="grad">hurricane</span> early, in the Caribbean islands.</h2>
@@ -344,10 +305,6 @@ input[type=range]::-moz-range-thumb{width:2rem;height:2rem;border-radius:50%;bac
     <div class="ex-top"><input type="search" id="q" placeholder="Search tools…" autocomplete="off" aria-label="Search tools"><div class="fl" id="fl"></div></div>
     <div class="grid gt" id="exg"></div>
   </div>
-</section>
-<section class="slide" data-id="quiz" data-ch="google">
-  <span class="kick" style="--k:#34a853"><b></b>Quick quiz</span>
-  <div class="qz" id="quiz"></div>
 </section>
 
 <!-- 4-8 -->
@@ -497,7 +454,7 @@ document.querySelectorAll('.tools').forEach(b=>b.innerHTML=GROUPS[b.dataset.grou
 document.getElementById('bub').innerHTML=['gemini','antigravity','notebooklm','earthengine','deepmind'].map((n,k)=>`<div class="logo img" style="--c1:${['#4285f4','#8ab4f8','#34a853','#fbbc04','#ea4335'][k]};--c2:#fff" data-go="google"><img src="${L(n)}" alt="${n}"></div>`).join('');
 const AG=[['aws','Keynote','AWS','Data with cloud services',L('aws'),['#ff9900','#ffcf66'],1],['uoc','Talk','Univ. of Colombo','Faculty of Medicine data',L('colombo'),Y],['google','Keynote · focus','Google','AI for science & Earth',L('google'),B],['agentic','Session','The Agentic Age','Prompting → autonomous systems','agent',G],['gov','Panel','AI Governance & Policy','Discussion','scale',R],['breakouts','Breakouts','3 industries','Finance · Health · Manufacturing','factory',Y],['culture','Session','AI-ready culture','Building one','people',B],['y2027','Closer','2027','What to expect','trend',G]];
 document.getElementById('agenda').innerHTML=AG.map(a=>`<div class="card go" data-go="${a[0]}" style="${st(a[5])}">${a[4].includes('/')?`<div class="logo img ${a[6]?'full':''}" style="width:3rem"><img src="${a[4]}" alt=""></div>`:`<div class="logo" style="width:3rem">${svg(a[4])}</div>`}<div class="lb">${a[1]}</div><h3>${a[2]}</h3><p>${a[3]}</p></div>`).join('');
-const GI=[['research','Research & build','3 tools',B,'gemini'],['genomics','Genomics & life science','6 tools',G,'alphafold'],['earthsys','Earth, people & chips','4 tools',R,'earthengine'],['earthapps','AI for weather & Earth','5 applications',Y,'maps'],['guessq','Guess the hurricane','Play with the room 🎈',R,'deepmind'],['explorer','Explorer','All 18, searchable',['#c58af9','#8ab4f8'],'deepmind'],['quiz','Quick quiz','4 questions',G,'antigravity']];
+const GI=[['research','Research & build','3 tools',B,'gemini'],['genomics','Genomics & life science','6 tools',G,'alphafold'],['earthsys','Earth, people & chips','4 tools',R,'earthengine'],['earthapps','AI for weather & Earth','5 applications',Y,'maps'],['guessq','Guess the hurricane','Play with the room 🎈',R,'deepmind'],['explorer','Explorer','All 18, searchable',['#c58af9','#8ab4f8'],'deepmind']];
 document.getElementById('gintro').innerHTML=GI.map(a=>`<div class="card go" data-go="${a[0]}" style="${st(a[3])}"><div class="logo img" style="width:3.4rem"><img src="${L(a[4])}" alt=""></div><div class="lb">Tap to open</div><h3>${a[1]}</h3><p>${a[2]}</p></div>`).join('');
 
 /* ---------- explorer ---------- */
@@ -546,7 +503,6 @@ function go(k,noHash){i=Math.max(0,Math.min(S.length-1,k));S.forEach((e,j)=>{e.c
   const ab=document.querySelector('.chbar button.on');if(ab)ab.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
   if(c!==prevCh&&prevCh!==null&&!noHash)flash(c);prevCh=c;
   if(!noHash){try{history.replaceState(null,'','#'+S[i].dataset.id)}catch(e){}}
-  if(S[i].dataset.id==='quiz'&&!quizStarted)quizReset();
   window.LIVE&&LIVE.onSlide&&LIVE.onSlide(S[i].dataset.id);
   window.VIEW&&VIEW.onSlide&&VIEW.onSlide(S[i].dataset.id);
   window.BAL&&BAL.onSlide&&BAL.onSlide(S[i].dataset.id);}
@@ -607,23 +563,6 @@ function cy(){const v=5-(+cyr.value);document.getElementById('cyday').textConten
   cys.style.transform=`scale(${.55+(5-v)*.09})`;cys.style.filter=`drop-shadow(0 0 ${6+(5-v)*7}px rgba(234,67,53,${.25+(5-v)*.1}))`;cys.querySelector('g').style.setProperty('--sp',(7-(5-v)*1.2)+'s')}
 cyr.addEventListener('input',cy);cy();
 
-/* ---------- quiz ---------- */
-const QZ=[
-['Which tool would you use to predict a cyclone days ahead?','wx',['achip','wx','fold','anti'],'AI for Weather / WeatherNext 3 predicted Cyclone Melissa 5 days ahead.'],
-['You need to spot which genetic mutations may cause disease.','miss',['dcons','miss','flood','eai'],'AlphaMissense classifies missense variants as likely benign or pathogenic.'],
-['Build software while AI agents plan, code and test.','anti',['anti','dsom','aearth','air'],'Antigravity is Google’s agent-first coding environment.'],
-['Generate and rank new research hypotheses.','cosci',['fold','cosci','fire','achip'],'AI Co-scientist is a multi-agent virtual research collaborator.']
-];
-let qi=0,score=0,quizStarted=false;const quiz=document.getElementById('quiz');
-function quizReset(){if(window.LIVE&&LIVE.takeQuiz&&LIVE.takeQuiz()){quizStarted=true;return}qi=0;score=0;quizStarted=true;quizShow()}
-function quizShow(){
-  if(qi>=QZ.length){quiz.innerHTML=`<div class="score grad">${score}/${QZ.length}</div><p class="lead" style="margin-top:0">${score===QZ.length?'Perfect! You know your Google AI.':score>=2?'Nice work! Check the Explorer for the rest.':'Have a look at the tools and try again.'}</p><button class="btn" id="qr">Play again</button> <button class="btn" id="qe">Open Explorer</button>`;
-    if(score===QZ.length)confetti();quiz.querySelector('#qr').onclick=quizReset;quiz.querySelector('#qe').onclick=()=>goId('explorer');return}
-  const q=QZ[qi];
-  quiz.innerHTML=`<div class="bar"><i style="width:${qi/QZ.length*100}%"></i></div><div class="q">${q[0]}</div><div class="opts">${[...q[2]].sort(()=>Math.random()-.5).map(id=>`<button class="opt" data-q="${id}">${logo(T[id])}<span>${T[id].n}</span></button>`).join('')}</div><div class="fb" id="fb">Question ${qi+1} of ${QZ.length}</div>`;
-  quiz.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(quiz.dataset.lock)return;quiz.dataset.lock=1;hap();const ok=b.dataset.q===q[1];b.classList.add(ok?'ok':'no');if(ok)score++;else quiz.querySelector(`[data-q="${q[1]}"]`).classList.add('ok');
-    document.getElementById('fb').textContent=(ok?'✅ Correct. ':'❌ Not quite. ')+q[3];setTimeout(()=>{delete quiz.dataset.lock;qi++;quizShow()},1900)})}
-
 /* ---------- constellation background ---------- */
 const cv=document.getElementById('bg'),cx=cv.getContext('2d');let W,H,P=[],pmx=-999,pmy=-999;
 function rs(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);const n=W<640?34:70;P=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,c:['#4285f4','#ea4335','#fbbc04','#34a853'][Math.random()*4|0]}))}
@@ -643,7 +582,7 @@ function confetti(){const c=document.getElementById('cf'),x=c.getContext('2d');c
 
 /* ---------- timer / init ---------- */
 setInterval(()=>{if(!t0)return;const d=Math.floor((Date.now()-t0)/1000);document.getElementById('t').textContent=Math.floor(d/60)+':'+String(d%60).padStart(2,'0')},500);
-window.DECK={S,T,QZ,NAMES,logo,go,goId,goSlide:id=>{const k=S.findIndex(s=>s.dataset.id===id);if(k>=0)go(k)},openTool:id=>open(id,null),closeTool:()=>{if(cur)close()},toast,confetti,quizEl:quiz,cur:()=>i,chapterName:()=>CH[chIdx(chOf(i))].n,chapterColor:()=>CH[chIdx(chOf(i))].c,ALL,soloQuiz:()=>{qi=0;score=0;quizStarted=true;quizShow()}};
+window.DECK={S,T,NAMES,logo,go,goId,goSlide:id=>{const k=S.findIndex(s=>s.dataset.id===id);if(k>=0)go(k)},openTool:id=>open(id,null),closeTool:()=>{if(cur)close()},toast,confetti,cur:()=>i,chapterName:()=>CH[chIdx(chOf(i))].n,chapterColor:()=>CH[chIdx(chOf(i))].c,ALL};
 renderEx();updateSeen();
 const h=location.hash.slice(1);go(Math.max(0,S.findIndex(s=>s.dataset.id===h)),true);
 </script>

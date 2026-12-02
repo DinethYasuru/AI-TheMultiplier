@@ -1,7 +1,7 @@
 /* Presenter side of the live session. Runs inside index.html.
    - Creates a session code + QR on the "Join" slide
    - Keeps every player forever (they only ever go "offline", never removed)
-   - Drives the guess game and the live quiz, collects reactions */
+   - Drives the balloon game, collects reactions */
 (function () {
   var LL = window.LIVELIB, D = window.DECK;
   if (!LL || !D || window.VIEWER) return;
@@ -19,7 +19,6 @@
   var net = null, status = 'connecting', base = '', hbTimer = null, started = false, probeRes = [], lastErr = '', retryT = null, okIdx = [], upStates = [];
   var BNAMES = LL.NAMES;
   var G = { };        // guess: votes live in H.votes
-  var QS = { phase: 'idle', idx: 0, opts: [], t0: 0, dur: 20000, ans: {}, timer: null, counts: {} };
 
   /* ---------- helpers ---------- */
   var players = function () { return H ? H.players : {}; };
@@ -41,17 +40,6 @@
   /* ---------- state published to phones ---------- */
   function actPayload() {
     var id = curId();
-    if (id === 'quiz' && QS.phase !== 'idle') {
-      var q = D.QZ[QS.idx] || [];
-      var a = { type: 'quiz', phase: QS.phase, idx: QS.idx, total: D.QZ.length, gen: H.qGen };
-      if (QS.phase === 'q' || QS.phase === 'reveal') {
-        a.text = q[0];
-        a.opts = QS.opts.map(function (k) { return { k: k, n: D.T[k].n }; });
-        a.dur = QS.dur; a.left = Math.max(0, QS.dur - (Date.now() - QS.t0));
-      }
-      if (QS.phase === 'reveal') { a.correct = q[1]; a.counts = QS.counts; a.expl = q[3]; }
-      return a;
-    }
     return slideAct();
   }
   var FOCUS = null;
@@ -95,12 +83,6 @@
       if (!H.gRev && m.gen === H.gGen && D.NAMES.indexOf(m.v) >= 0 && !H.votes[pid]) { H.votes[pid] = m.v; save(); renderGuessVotes(); }
       return;
     }
-    if (m.t === 'a') {
-      if (QS.phase === 'q' && m.q === QS.idx && m.gen === H.qGen && !QS.ans[pid] && QS.opts.indexOf(m.o) >= 0) {
-        QS.ans[pid] = { o: m.o, t: Date.now() - QS.t0 }; renderQuizCount();
-        if (answeredAll()) setTimeout(reveal, 400);
-      }
-    }
   }
 
   /* ---------- connection ---------- */
@@ -139,7 +121,7 @@
   function newSession() {
     if (pids().length && !confirm('Start a brand-new session? Everyone will need to rejoin with the new code.')) return;
     try { localStorage.removeItem(KEY); } catch (e) {}
-    if (net) net.end(); net = null; H = null; QS.phase = 'idle'; clearInterval(QS.timer);
+    if (net) net.end(); net = null; H = null; 
     init();
   }
 
@@ -248,74 +230,6 @@
     save(); publishState(); pubAll();
   }
 
-  /* ---------- live quiz ---------- */
-  var QDUR = 20000;
-  function answeredAll() { var on = onlineIds(); return on.length > 0 && on.every(function (k) { return QS.ans[k]; }); }
-  function takeQuiz() {
-    if (!H || !pids().length) return false;
-    clearInterval(QS.timer); QS.phase = 'lobby'; QS.idx = 0; QS.ans = {};
-    H.qGen++; pids().forEach(function (k) { players()[k].qs = 0; if (players()[k].res && players()[k].res.k === 'quiz') players()[k].res = null; });
-    save(); renderQuiz(); publishState(); pubAll(); return true;
-  }
-  function startQ() {
-    var q = D.QZ[QS.idx]; QS.opts = shuffle(q[2]); QS.ans = {}; QS.counts = {}; QS.t0 = Date.now(); QS.dur = QDUR; QS.phase = 'q';
-    clearInterval(QS.timer); QS.timer = setInterval(tick, 100);
-    renderQuiz(); publishState();
-  }
-  function tick() {
-    var left = QS.dur - (Date.now() - QS.t0), bar = $('#lqbar i');
-    if (bar) bar.style.width = Math.max(0, left / QS.dur * 100) + '%';
-    var t = $('#lqt'); if (t) t.textContent = Math.max(0, Math.ceil(left / 1000));
-    if (left <= 0) reveal();
-  }
-  function reveal() {
-    if (QS.phase !== 'q') return; clearInterval(QS.timer); QS.phase = 'reveal';
-    var q = D.QZ[QS.idx]; QS.counts = {};
-    pids().forEach(function (k) {
-      var p = players()[k], a = QS.ans[k];
-      if (!a) { p.res = { k: 'quiz', idx: QS.idx, ok: false, pts: 0, none: true }; return; }
-      QS.counts[a.o] = (QS.counts[a.o] || 0) + 1;
-      var ok = a.o === q[1], pts = ok ? 500 + Math.round(500 * Math.max(0, 1 - a.t / QS.dur)) : 0;
-      p.qs = (p.qs || 0) + pts; p.res = { k: 'quiz', idx: QS.idx, ok: ok, pts: pts, o: a.o };
-    });
-    save(); renderQuiz(); publishState(); pubAll();
-  }
-  function nextQ() {
-    if (QS.idx + 1 < D.QZ.length) { QS.idx++; startQ(); }
-    else { QS.phase = 'end'; pids().forEach(function (k) { var p = players()[k]; p.res = { k: 'final' }; }); save(); renderQuiz(); publishState(); pubAll(); D.confetti(); }
-  }
-  function leaderboard(n) {
-    var r = ranking().slice(0, n), top = Math.max(1, r.length ? score(players()[r[0]]) : 1);
-    return '<ol class="lbd">' + r.map(function (k, i) {
-      var p = players()[k];
-      return '<li style="--w:' + Math.max(6, score(p) / top * 100) + '%"><i>' + (i + 1) + '</i><b>' + p.av + '</b><span>' + esc(p.n) + '</span><em>' + score(p) + '</em></li>';
-    }).join('') + '</ol>';
-  }
-  function renderQuizCount() { var e = $('#lqcnt'); if (e) e.textContent = Object.keys(QS.ans).length + ' / ' + onlineIds().length + ' answered'; }
-  function renderQuiz() {
-    var root = D.quizEl, q = D.QZ[QS.idx], SH = ['▲', '◆', '●', '■'];
-    if (QS.phase === 'lobby') {
-      root.innerHTML = '<div class="lq"><h2>Quick <span class="grad">quiz</span></h2><p class="lead" style="margin-top:0">' + onlineIds().length + ' player' + (onlineIds().length === 1 ? '' : 's') + ' ready on their phones. Answer fast: faster = more points.</p><div class="btnrow"><button class="btn" id="lqs">Start quiz →</button><button class="btn ghost" id="lqsolo">Play solo on this screen</button></div></div>';
-      $('#lqs').onclick = startQ; $('#lqsolo').onclick = function () { QS.phase = 'idle'; publishState(); D.soloQuiz(); };
-    } else if (QS.phase === 'q' || QS.phase === 'reveal') {
-      var rv = QS.phase === 'reveal', tot = Math.max(1, Object.keys(QS.ans).length);
-      root.innerHTML = '<div class="lq"><div class="lq-top"><span>Question ' + (QS.idx + 1) + ' / ' + D.QZ.length + '</span><span id="lqcnt"></span>' + (rv ? '' : '<span class="tm"><b id="lqt">20</b>s</span>') + '</div>' +
-        (rv ? '' : '<div class="qbar" id="lqbar"><i style="width:100%"></i></div>') +
-        '<div class="q">' + esc(q[0]) + '</div><div class="lq-opts">' +
-        QS.opts.map(function (k, i) {
-          var c = QS.counts[k] || 0;
-          return '<div class="lo q' + i + (rv ? (k === q[1] ? ' ok' : ' dim') : '') + '">' + D.logo(D.T[k]) + '<span><i>' + SH[i] + '</i> ' + esc(D.T[k].n) + '</span>' + (rv ? '<em>' + c + '</em><u style="width:' + (c / tot * 100) + '%"></u>' : '') + '</div>';
-        }).join('') + '</div>' +
-        (rv ? '<p class="expl">' + esc(q[3]) + '</p><div class="btnrow"><button class="btn" id="lqn">' + (QS.idx + 1 < D.QZ.length ? 'Next question →' : 'See the leaderboard →') + '</button><button class="btn ghost" id="lqlb">Leaderboard</button></div>' : '<div class="btnrow"><button class="btn ghost" id="lqrv">Reveal now</button></div>') + '</div>';
-      renderQuizCount(); if (!rv) tick();
-      var b; if ((b = $('#lqn'))) b.onclick = nextQ; if ((b = $('#lqrv'))) b.onclick = reveal;
-      if ((b = $('#lqlb'))) b.onclick = function () { var e = $('#lqboard'); if (e) { e.remove(); return; } var d = document.createElement('div'); d.id = 'lqboard'; d.className = 'lq'; d.innerHTML = leaderboard(5); root.appendChild(d); };
-    } else if (QS.phase === 'end') {
-      root.innerHTML = '<div class="lq"><h2>🏆 <span class="grad">Leaderboard</span></h2>' + leaderboard(5) + '<div class="btnrow"><button class="btn" id="lqagain">Play again</button><button class="btn ghost" id="lqnx">Next →</button></div></div>';
-      $('#lqagain').onclick = takeQuiz; $('#lqnx').onclick = function () { D.go(D.cur() + 1); };
-    }
-  }
-
   /* ---------- balloon game hooks ---------- */
   if (window.BAL) {
     BAL.hooks.names = function () { return pids().map(function (k) { return players()[k].n; }); };
@@ -332,11 +246,10 @@
       if (!H) return;
       if (id === 'join') renderPlayers();
       if (id === 'guess') renderGuessVotes();
-      if (id === 'quiz' && QS.phase !== 'idle') renderQuiz();
       publishState();
     },
     onTool: function (id) { FOCUS = id; publishState(); },
-    takeQuiz: takeQuiz, onGuessReset: onGuessReset, onGuessReveal: onGuessReveal,
+    onGuessReset: onGuessReset, onGuessReveal: onGuessReveal,
     active: function () { return pids().length > 0; }
   };
   var lb = $('#livebadge'); if (lb) lb.onclick = function () { D.goId('join'); };
