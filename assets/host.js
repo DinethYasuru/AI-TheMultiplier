@@ -16,8 +16,8 @@
   if (H && (!H.code || Date.now() - H.ts > 12 * 3600e3)) H = null;
   function save() { if (!H) return; H.ts = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(H)); } catch (e) {} }
 
-  var net = null, status = 'connecting', base = '', hbTimer = null, started = false, probeRes = [null, null, null], lastErr = '', retryT = null;
-  var BNAMES = ['HiveMQ', 'EMQX', 'Mosquitto'];
+  var net = null, status = 'connecting', base = '', hbTimer = null, started = false, probeRes = [], lastErr = '', retryT = null, okIdx = [], upStates = [];
+  var BNAMES = LL.NAMES;
   var G = { };        // guess: votes live in H.votes
   var QS = { phase: 'idle', idx: 0, opts: [], t0: 0, dur: 20000, ans: {}, timer: null, counts: {} };
 
@@ -109,12 +109,12 @@
     try { await init2(); } catch (e) { console.error(e); status = 'nobroker'; lastErr = String(e && e.message || e); renderJoin(); }
   }
   async function init2() {
-    if (!H) { status = 'probing'; probeRes = [null, null, null]; }
+    status = 'probing'; probeRes = LL.BROKERS.map(function () { return null; });
     renderJoin();
+    okIdx = await LL.findBrokers(function (i, ok) { probeRes[i] = ok; renderStatus(); });
+    if (!okIdx.length) { status = 'nobroker'; renderJoin(); retryT = setTimeout(init, 15000); return; }
     if (!H) {
-      var idx = await LL.findBroker(function (i, ok) { probeRes[i] = ok; renderStatus(); });
-      if (idx < 0) { status = 'nobroker'; renderJoin(); retryT = setTimeout(init, 15000); return; }
-      H = { code: LL.newCode(idx), players: {}, votes: {}, gGen: 0, gRev: false, qGen: 0, ts: Date.now() };
+      H = { code: LL.newCode(okIdx[0]), players: {}, votes: {}, gGen: 0, gRev: false, qGen: 0, ts: Date.now() };
       save();
     }
     H.votes = {}; H.gRev = false; H.gGen = (H.gGen || 0) + 1; H.qGen = (H.qGen || 0) + 1; // a refreshed deck starts a fresh round
@@ -125,9 +125,10 @@
     if (net) net.end();
     base = LL.base(H.code);
     status = 'connecting'; renderJoin();
-    net = LL.connect({
-      url: LL.brokerFor(H.code), clientId: 'h-' + H.code + '-' + LL.rid(5), subs: [base + '/up/+'],
-      onStatus: function (s, err) { status = s; if (err) lastErr = String(err).slice(0, 80); renderStatus(); },
+    var urls = okIdx.map(function (i) { return LL.BROKERS[i]; });
+    net = LL.connectMany(urls, {
+      clientId: 'h-' + H.code + '-' + LL.rid(5), subs: [base + '/up/+'],
+      onStatus: function (s, err, st) { status = s; upStates = st || []; if (err) lastErr = String(err).slice(0, 80); renderStatus(); },
       onUp: function () { publishState(); pubAll(); },
       onMessage: onMessage
     });
@@ -196,7 +197,7 @@
         txt = BNAMES.map(function (n, i) { return n + ' ' + (probeRes[i] === null ? '…' : probeRes[i] ? '✓' : '✗'); }).join(' · ');
         if (status === 'nobroker') txt += ' — this network may block live connections; try Wi-Fi/hotspot, or retry.';
       } else if (H) {
-        txt = 'Server: ' + (LL.forced ? 'custom' : BNAMES[LL.idxOf(H.code)]) + (status !== 'up' && lastErr ? ' · ' + lastErr : '');
+        txt = 'Routes: ' + upStates.map(function (x) { var n = BNAMES[LL.BROKERS.indexOf(x.url)] || '?'; return n + (x.up ? ' ✓' : ' …'); }).join(' · ') + (status !== 'up' && lastErr ? ' · ' + lastErr : '');
       }
       d.textContent = txt;
     }

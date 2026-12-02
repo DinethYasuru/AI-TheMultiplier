@@ -4,10 +4,12 @@
 (function () {
   // Order matters: a session code encodes which broker it uses (see idxOf), so host and players always agree.
   var BROKERS = [
+    'wss://mqtt.eclipseprojects.io:443/mqtt',   // port 443: passes almost every network
     'wss://broker.hivemq.com:8884/mqtt',
     'wss://broker.emqx.io:8084/mqtt',
     'wss://test.mosquitto.org:8081'
   ];
+  var NAMES = ['Eclipse', 'HiveMQ', 'EMQX', 'Mosquitto'];
   var AL = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; // no 0/O/1/I/L to avoid typing mix-ups
 
   // Optional override (testing / private broker): ?broker=wss://host:port/mqtt  (remembered for the tab)
@@ -18,15 +20,18 @@
     else forced = sessionStorage.getItem('aimult.broker');
   } catch (e) {}
 
+  // A custom list (comma separated) replaces the public ones: handy for tests or a private broker.
+  if (forced) { BROKERS = forced.split(',').map(function (x) { return x.trim(); }).filter(Boolean); NAMES = BROKERS.map(function (_, i) { return 'Route ' + (i + 1); }); }
+
   function normCode(c) { return String(c || '').toUpperCase().replace(/[^A-Z2-9]/g, '').slice(0, 5); }
   function idxOf(code) { var s = 0; for (var i = 0; i < code.length; i++) s += code.charCodeAt(i); return s % BROKERS.length; }
-  function brokerFor(code) { return forced || BROKERS[idxOf(normCode(code))]; }
+  function brokerFor(code) { return BROKERS[idxOf(normCode(code))]; }
   function newCode(idx) {
     var c;
     do {
       c = '';
       for (var i = 0; i < 5; i++) c += AL[Math.floor(Math.random() * AL.length)];
-    } while (idx != null && !forced && idxOf(c) !== idx);
+    } while (idx != null && idxOf(c) !== idx);
     return c;
   }
   function rid(n) { var s = ''; for (var i = 0; i < n; i++) s += AL[Math.floor(Math.random() * AL.length)].toLowerCase(); return s; }
@@ -54,6 +59,16 @@
     }));
     for (var i = 0; i < res.length; i++) if (res[i]) return i;
     return -1;
+  }
+
+  // Every reachable broker (indexes), probed in parallel. The presenter connects to ALL of them so a phone
+  // that can only reach one of them (blocked ports) still gets through.
+  async function findBrokers(onProgress) {
+    var res = await Promise.all(BROKERS.map(function (u, i) {
+      return probe(u, 5000).then(function (ok) { if (onProgress) onProgress(i, ok); return ok; });
+    }));
+    var out = []; res.forEach(function (ok, i) { if (ok) out.push(i); });
+    return out;
   }
 
   // Resilient connection: auto-reconnect forever, resubscribe on every (re)connect.
@@ -87,8 +102,30 @@
     };
   }
 
+  // Several connections at once; publishes go to every live one, messages from any are delivered.
+  function connectMany(urls, o) {
+    var list = urls.map(function (u, i) {
+      var item = { url: u, st: 'connecting', h: null };
+      item.h = connect({
+        url: u, clientId: o.clientId + '-' + i, subs: o.subs,
+        onStatus: function (s, e) { item.st = s; if (o.onStatus) o.onStatus(agg(), e, states()); },
+        onUp: function () { if (o.onUp) o.onUp(i); },
+        onMessage: o.onMessage
+      });
+      return item;
+    });
+    function agg() { return list.some(function (x) { return x.h && x.h.connected(); }) ? 'up' : 'retry'; }
+    function states() { return list.map(function (x) { return { url: x.url, up: !!(x.h && x.h.connected()) }; }); }
+    return {
+      pub: function (t, j, retain) { list.forEach(function (x) { if (x.h && x.h.connected()) x.h.pub(t, j, retain); }); },
+      end: function () { list.forEach(function (x) { if (x.h) x.h.end(); }); },
+      connected: function () { return list.some(function (x) { return x.h && x.h.connected(); }); },
+      states: states
+    };
+  }
+
   window.LIVELIB = {
-    BROKERS: BROKERS, forced: forced, normCode: normCode, idxOf: idxOf, brokerFor: brokerFor,
+    BROKERS: BROKERS, NAMES: NAMES, forced: forced, findBrokers: findBrokers, connectMany: connectMany, normCode: normCode, idxOf: idxOf, brokerFor: brokerFor,
     newCode: newCode, probe: probe, findBroker: findBroker, connect: connect, rid: rid,
     base: function (code) { return 'aimultiplier/v1/' + normCode(code); }
   };

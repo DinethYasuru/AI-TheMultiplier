@@ -139,3 +139,5 @@
 }
 .viewer .hud .nv button#p,.viewer .hud .nv button#n{display:flex;align-items:center;justify-content:center;white-space:nowrap}
 .hud .vme{display:flex;align-items:center;height:2.8rem}
+#vnet{position:fixed;top:3.7rem;left:50%;transform:translateX(-50%);z-index:66;padding:.5rem 1rem;border-radius:99px;background:#fbbc04;color:#0b0f1c;font-weight:700;font-size:.78rem;box-shadow:0 10px 30px -8px rgba(0,0,0,.6);white-space:nowrap}
+#vnet[hidden]{display:none}

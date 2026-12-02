@@ -47,16 +47,30 @@
   }
 
   /* ---------- connection: never gives up, never drops the identity ---------- */
-  function enter() {
-    pid = P.pid; base = LL.base(CODE); joined = false;
-    paintMe();
+  var order = [], k = 0, rot = null, lastUp = 0, t0 = Date.now(), curUrl = '';
+  function dial() {
     if (net) net.end();
+    curUrl = order[k % order.length];
     net = LL.connect({
-      url: LL.brokerFor(CODE), clientId: 'c-' + pid + '-' + LL.rid(4), subs: [base + '/state', base + '/down/' + pid],
-      onStatus: function () { paintMe(); }, onUp: sendJoin, onMessage: onMsg
+      url: curUrl, clientId: 'c-' + pid + '-' + LL.rid(4), subs: [base + '/state', base + '/down/' + pid],
+      onStatus: function (s) { if (s === 'up') lastUp = Date.now(); paintMe(); },
+      onUp: function () { lastUp = Date.now(); sendJoin(); }, onMessage: onMsg
     });
+    clearTimeout(rot);
+    rot = setTimeout(function () { if (!net || !net.connected()) { k++; dial(); } }, 5000);   // this route is blocked: try the next one
+    paintMe();
+  }
+  function enter() {
+    pid = P.pid; base = LL.base(CODE); joined = false; t0 = Date.now(); lastUp = Date.now();
+    var n = LL.BROKERS.length, st = LL.idxOf(CODE);
+    order = LL.BROKERS.map(function (_, i) { return LL.BROKERS[(st + i) % n]; });
+    k = 0; paintMe(); dial();
     clearInterval(hb);
-    hb = setInterval(function () { if (net && net.connected()) { net.pub(base + '/up/' + pid, { t: 'hb' }); if (!joined) sendJoin(); if (pending) net.pub(base + '/up/' + pid, pending); } paintMe(); }, 4000);
+    hb = setInterval(function () {
+      if (net && net.connected()) { net.pub(base + '/up/' + pid, { t: 'hb' }); if (!joined) sendJoin(); if (pending) net.pub(base + '/up/' + pid, pending); }
+      else if (Date.now() - lastUp > 20000) { k++; lastUp = Date.now(); dial(); }                // lost for a while: rotate routes
+      paintMe();
+    }, 4000);
     wake();
   }
   function sendJoin() { if (net) net.pub(base + '/up/' + pid, { t: 'join', n: P.n, av: P.av }); }
@@ -110,6 +124,11 @@
     var up = net && net.connected(), ok = up && joined && Date.now() - lastState < 30000;
     b.innerHTML = '<span class="dot ' + (ok ? 'ok' : 'wait') + '"></span>' + esc(P.av) + ' ' + esc(P.n) + (ME && ME.score ? ' · <b>' + ME.score + '</b>' : '');
     b.title = ok ? 'Connected' : (up ? 'Waiting for the presenter…' : 'Reconnecting… you stay in the game');
+    var nb = $('#vnet');
+    if (!nb) { nb = document.createElement('div'); nb.id = 'vnet'; document.body.appendChild(nb); }
+    var bad = !(up && joined);
+    nb.hidden = !(bad && Date.now() - t0 > 4000);
+    if (!nb.hidden) nb.textContent = up ? '⚠ Connected, waiting for the presenter…' : '⚠ Not connected yet — trying route ' + ((k % order.length) + 1) + ' of ' + order.length + '…';
   }
   document.addEventListener('click', function (e) {
     if (e.target.closest('#vme')) { if (confirm('Leave this session?')) { try { localStorage.removeItem(KEY); } catch (x) {} location.href = 'play.html'; } return; }
