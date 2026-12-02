@@ -542,13 +542,13 @@ document.getElementById('pc').onclick=()=>chap(-1);document.getElementById('nc')
 
 /* ---------- modal ---------- */
 const ov=document.getElementById('ov'),mod=document.getElementById('mod');let cur=null,list=[];
-function open(id,from){cur=id;const t=T[id];list=from&&from.length>1?from:GROUPS[gOf(id)];const idx=list.indexOf(id);hap();
+function open(id,from){window.LIVE&&LIVE.onTool&&LIVE.onTool(id);cur=id;const t=T[id];list=from&&from.length>1?from:GROUPS[gOf(id)];const idx=list.indexOf(id);hap();
   mod.style.cssText=st(t.c);
   mod.innerHTML=`<div class="grab"></div><button class="x" id="mx" aria-label="Close">✕</button><div class="top">${logo(t)}<div><h3>${t.n}</h3><span class="pill">${t.g}</span><span class="by">${t.by}</span></div></div>${shotHtml(t)}<div class="lbl">What it does</div><p class="what">${t.w}</p>${t.k?`<div class="kn">${t.k}</div>`:''}${t.u?`<a class="live" href="${t.u}" target="_blank" rel="noopener">Open live site ↗</a>`:''}<div class="nav"><button id="mp">← prev</button><span>${idx+1} / ${list.length}</span><button id="mn">next →</button></div>`;
   ov.classList.add('on');seen.add(id);updateSeen();
   mod.querySelector('.x').onclick=close;mod.querySelector('#mp').onclick=()=>step(-1);mod.querySelector('#mn').onclick=()=>step(1);mod.scrollTop=0}
 function step(d){open(list[(list.indexOf(cur)+d+list.length)%list.length],list)}
-function close(){ov.classList.remove('on');cur=null;mod.style.transform=''}
+function close(){window.LIVE&&LIVE.onTool&&LIVE.onTool(null);ov.classList.remove('on');cur=null;mod.style.transform=''}
 ov.addEventListener('click',e=>{if(e.target===ov)close()});
 document.addEventListener('click',e=>{
   const tl=e.target.closest('.tool');if(tl){const inEx=!!tl.closest('#exg');return open(tl.dataset.t,inEx?visible():null)}
@@ -644,7 +644,7 @@ function confetti(){const c=document.getElementById('cf'),x=c.getContext('2d');c
 
 /* ---------- timer / init ---------- */
 setInterval(()=>{if(!t0)return;const d=Math.floor((Date.now()-t0)/1000);document.getElementById('t').textContent=Math.floor(d/60)+':'+String(d%60).padStart(2,'0')},500);
-window.DECK={S,T,QZ,NAMES,logo,go,goId,confetti,quizEl:quiz,cur:()=>i,chapterName:()=>CH[chIdx(chOf(i))].n,soloQuiz:()=>{qi=0;score=0;quizStarted=true;quizShow()}};
+window.DECK={S,T,QZ,NAMES,logo,go,goId,confetti,quizEl:quiz,cur:()=>i,chapterName:()=>CH[chIdx(chOf(i))].n,chapterColor:()=>CH[chIdx(chOf(i))].c,ALL,soloQuiz:()=>{qi=0;score=0;quizStarted=true;quizShow()}};
 renderEx();updateSeen();
 const h=location.hash.slice(1);go(Math.max(0,S.findIndex(s=>s.dataset.id===h)),true);
 </script>

@@ -57,6 +57,33 @@ input.code{text-align:center;letter-spacing:.5em;font:800 1.7rem Manrope;text-tr
 .spin{width:2.4rem;height:2.4rem;border-radius:50%;border:4px solid rgba(255,255,255,.15);border-top-color:#fff;animation:sp 1s linear infinite;margin:0 auto 1rem}
 @keyframes sp{to{transform:rotate(360deg)}}
 .pop{animation:pop .5s}@keyframes pop{0%{transform:scale(.8);opacity:0}60%{transform:scale(1.06)}100%{transform:none;opacity:1}}
+
+.kk{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--ch,#8ab4f8);font-weight:600;margin-bottom:.6rem}
+.bul{list-style:none;display:grid;gap:.6rem;margin-top:.9rem}
+.bul li{padding-left:1.2rem;position:relative;line-height:1.4}
+.bul li:before{content:"";position:absolute;left:0;top:.5em;width:.55rem;height:.55rem;border-radius:50%;background:var(--ch,#8ab4f8)}
+.cd{padding:.8rem 1rem;border-radius:1rem;background:rgba(255,255,255,.05);border:1px solid var(--bd);margin-top:.6rem}
+.cd small{color:var(--ch);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+.cd b{display:block;font:800 1.05rem Manrope;margin:.1rem 0}
+.cd span{color:var(--mut);font-size:.85rem}
+.tl{display:grid;gap:.6rem;margin-top:1rem}
+.tb{display:flex;gap:.8rem;align-items:center;text-align:left;padding:.7rem .8rem;border-radius:1rem;background:var(--glass);border:1px solid var(--bd);cursor:pointer;width:100%}
+.tb img{width:2.6rem;height:2.6rem;border-radius:22%;background:#fff;padding:.3rem;object-fit:contain;flex:none}
+.tb b{display:block;font:800 1rem Manrope}
+.tb span{color:var(--mut);font-size:.8rem}
+.tb.seen:after{content:"✓";margin-left:auto;color:var(--ch)}
+.shot2{display:block;margin-top:1rem;border-radius:.9rem;overflow:hidden;border:1px solid var(--bd)}
+.shot2 img{display:block;width:100%;max-height:28vh;object-fit:cover;object-position:top}
+#sheet{position:fixed;inset:0;z-index:50;background:rgba(3,5,10,.75);display:flex;align-items:flex-end;justify-content:center}
+#sheet>div{width:100%;max-width:34rem;max-height:88dvh;overflow:auto;border-radius:1.6rem 1.6rem 0 0;padding:1.4rem 1.2rem calc(1.2rem + env(safe-area-inset-bottom));background:#0d1120;border:1px solid var(--bd);animation:up .35s}
+@keyframes up{from{transform:translateY(100%)}}
+#sheet .top{display:flex;gap:.9rem;align-items:center;margin-bottom:.9rem}
+#sheet .top img{width:3.8rem;height:3.8rem;border-radius:22%;background:#fff;padding:.5rem;object-fit:contain;box-shadow:0 0 0 2px var(--ch)}
+#sheet h3{font:800 1.4rem Manrope}
+#sheet .pill{display:inline-block;margin-top:.3rem;padding:.2rem .6rem;border-radius:99px;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--ch);color:var(--ch)}
+#sheet .kn{margin-top:.9rem;padding:.7rem .9rem;border-left:3px solid var(--ch);background:rgba(255,255,255,.06);border-radius:.6rem;font-size:.9rem}
+#sheet .lv{display:inline-block;margin-top:1rem;padding:.7rem 1.1rem;border-radius:99px;background:var(--ch);color:#0b0f1c;font-weight:800;text-decoration:none}
+#sheet .x{width:100%;margin-top:1rem;padding:.8rem;border-radius:1rem;border:1px solid var(--bd);background:var(--glass);cursor:pointer}
 </style>
 </head>
 <body>
@@ -65,6 +92,7 @@ input.code{text-align:center;letter-spacing:.5em;font:800 1.7rem Manrope;text-tr
 <main id="main"></main>
 <div class="foot" id="foot" hidden>Keep this page open — it reconnects by itself. <a href="#" id="leave">Not you? Leave</a></div>
 <div class="rx" id="rx" hidden></div>
+<div id="sheet" hidden></div>
 
 <script src="assets/vendor/mqtt.min.js"></script>
 <script src="assets/live.js"></script>
@@ -117,7 +145,8 @@ function enter(){
   wake();
 }
 const sendJoin=()=>net&&net.pub(base+'/up/'+pid,{t:'join',n:P.n,av:P.av});
-function onMsg(topic,m){
+function onMsg(topic,m){try{onMsg2(topic,m)}finally{paintConn()}}
+function onMsg2(topic,m){
   if(topic.endsWith('/state')){S=m;lastState=Date.now();S._at=Date.now();
     const a=S.act||{};if(a.type==='quiz'&&a.phase==='q')a._end=S._at+a.left;
     if(pending&&pending.t==='a'&&(a.type!=='quiz'||a.phase!=='q'||a.idx!==pending.q))pending=null;
@@ -144,6 +173,33 @@ let lastRx=0;
 $('#rx').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||Date.now()-lastRx<350||!net)return;lastRx=Date.now();hap();net.pub(base+'/up/'+pid,{t:'r',e:b.dataset.e})});
 $('#leave').onclick=e=>{e.preventDefault();if(confirm('Leave this session?')){try{localStorage.removeItem(KEY)}catch(x){}location.href=location.pathname}};
 
+
+/* ---------- mirror of the presenter's slide ---------- */
+const seenT=new Set();let sheetId=null,lastFocus=null;
+function toolOf(a,id){return (a.tools||[]).find(t=>t.id===id)}
+function syncSheet(a){
+  const f=(a&&a.focus)||null;
+  if(f!==lastFocus){ if(f){sheetId=f;openSheet(a)} else if(lastFocus&&sheetId===lastFocus){closeSheet()} lastFocus=f }
+  else if(a&&a.type!=='slide'&&sheetId){closeSheet()}
+}
+function openSheet(a){
+  a=a||(S&&S.act)||{};const t=toolOf(a,sheetId);const sh=$('#sheet');
+  if(!t){sh.hidden=true;return}
+  seenT.add(t.id);sh.style.setProperty('--ch',t.c[0]);sh.hidden=false;
+  sh.innerHTML=`<div><div class="top"><img src="assets/logos/${esc(t.l)}.png" alt=""><div><h3>${esc(t.n)}</h3><span class="pill">${esc(t.g)}</span></div></div>${t.sh?`<a class="shot2" href="${esc(t.u)}" target="_blank" rel="noopener"><img src="assets/shots/${esc(t.sh)}.jpg" alt=""></a>`:''}<p style="margin-top:.9rem;color:#e8ebff;line-height:1.55">${esc(t.w)}</p>${t.k?`<div class="kn">${esc(t.k)}</div>`:''}${t.u?`<a class="lv" href="${esc(t.u)}" target="_blank" rel="noopener">Open live site ↗</a>`:''}<button class="x" id="sx">Close</button></div>`;
+  $('#sx').onclick=closeSheet;sh.onclick=e=>{if(e.target===sh)closeSheet()};
+}
+function closeSheet(){sheetId=null;$('#sheet').hidden=true;lastKey='';render()}
+function renderSlide(a){
+  const ch=a.color||'#8ab4f8';
+  const bul=(a.items&&a.items.length)?`<ul class="bul">${a.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
+  const cards=(a.cards||[]).map(c=>`<div class="cd">${c.l?`<small>${esc(c.l)}</small>`:''}<b>${esc(c.t)}</b>${c.p?`<span>${esc(c.p)}</span>`:''}</div>`).join('');
+  const tools=(a.tools&&a.tools.length)?`<div class="tl">${a.tools.map(t=>`<button class="tb ${seenT.has(t.id)?'seen':''}" data-t="${esc(t.id)}"><img src="assets/logos/${esc(t.l)}.png" alt=""><div><b>${esc(t.n)}</b><span>${esc(t.s)}</span></div></button>`).join('')}</div><p style="margin-top:.8rem;font-size:.8rem">Tap a tool to read more 👆</p>`:'';
+  const shot=a.shot?`<a class="shot2" href="${esc(a.shotUrl||'#')}" target="_blank" rel="noopener"><img src="${esc(a.shot)}" alt=""></a>`:'';
+  main.innerHTML=`<div class="card pop" style="--ch:${ch};border-top:4px solid ${ch}"><div class="kk">${esc(a.kick||S.chapter||'')}</div><h2 style="margin-bottom:.4rem">${esc(a.title||S.label||'')}</h2>${a.lead?`<p>${esc(a.lead)}</p>`:''}${bul}${cards}${tools}${shot}</div>`;
+  main.querySelectorAll('.tb').forEach(b=>b.onclick=()=>{hap();sheetId=b.dataset.t;openSheet(a);lastKey='';render()});
+}
+
 /* ---------- activities ---------- */
 let my=JSON.parse(localStorage.getItem('aimult.my.'+(P&&P.code))||'{}');
 const saveMy=()=>{try{localStorage.setItem('aimult.my.'+P.code,JSON.stringify(my))}catch(e){}};
@@ -153,9 +209,11 @@ function sendPending(m){pending=m;retryPending()}
 let lastKey='',raf=0;
 function render(force){
   const a=(S&&S.act)||{type:'none'};
-  const key=JSON.stringify([a.type,a.phase,a.idx,a.gen,a.result,a.correct,my.g,my.q,ME&&ME.score,ME&&ME.rank,ME&&ME.last,!!S,S&&S.label,joined]);
+  const key=JSON.stringify([a.type,a.phase,a.idx,a.gen,a.result,a.correct,my.g,my.q,ME&&ME.score,ME&&ME.rank,ME&&ME.last,!!S,S&&S.label,joined,a.id,a.title,a.focus,a.tools&&a.tools.length,[...seenT]]);
   if(!force&&key===lastKey)return;lastKey=key;cancelAnimationFrame(raf);
   if(!S){main.innerHTML=`<div class="card center pop"><div class="spin"></div><h2>You’re in${joined?'':'…'}</h2><p>${joined?'Waiting for the presenter to start…':'Joining the session…'}</p></div>`;return}
+  syncSheet(a);
+  if(a.type==='slide')return renderSlide(a);
   if(a.type==='guess')return renderGuess(a);
   if(a.type==='quiz'&&a.phase)return renderQuiz(a);
   const sc=ME&&ME.score?`<p style="margin-top:1rem">Score <b style="color:#fff">${ME.score}</b> · Rank <b style="color:#fff">#${ME.rank}</b> of ${ME.total}</p>`:'';

@@ -52,7 +52,23 @@
       if (QS.phase === 'reveal') { a.correct = q[1]; a.counts = QS.counts; a.expl = q[3]; }
       return a;
     }
-    return { type: 'none' };
+    return slideAct();
+  }
+  var FOCUS = null;
+  function toolInfo(id) {
+    var t = D.T[id]; return { id: id, n: t.n, s: t.s, w: t.w, k: t.k || '', g: t.g, by: t.by, sh: t.sh || '', u: t.u || '', c: t.c, l: t.l };
+  }
+  function slideAct() {
+    var el = D.S[D.cur()];
+    var q = function (x) { return el.querySelector(x); };
+    var tx = function (n) { return n ? n.textContent.replace(/\s+/g, ' ').trim() : ''; };
+    var a = { type: 'slide', id: el.dataset.id, color: D.chapterColor(), kick: tx(q('.kick')), title: (function () { var n = q('h1,h2,.quote'); if (!n) return ''; var c = n.cloneNode(true); [].forEach.call(c.querySelectorAll('.hint'), function (h) { h.remove(); }); [].forEach.call(c.querySelectorAll('br'), function (b) { b.replaceWith(' '); }); return tx(c); })(), lead: tx(q('.lead')), focus: FOCUS };
+    a.items = [].map.call(el.querySelectorAll('.list li'), tx);
+    a.cards = [].map.call(el.querySelectorAll('.card:not(.tool)'), function (c) { return { l: tx(c.querySelector('.lb')), t: tx(c.querySelector('h3')), p: tx(c.querySelector('p')) }; });
+    var ids = el.dataset.id === 'explorer' ? D.ALL : [].map.call(el.querySelectorAll('.tool'), function (t) { return t.dataset.t; });
+    a.tools = ids.map(toolInfo);
+    var im = q('.shot img'); if (im) { a.shot = im.getAttribute('src'); a.shotUrl = im.closest('a').href; }
+    return a;
   }
   function publishState() {
     if (!net || !H) return;
@@ -311,6 +327,7 @@
       if (id === 'quiz' && QS.phase !== 'idle') renderQuiz();
       publishState();
     },
+    onTool: function (id) { FOCUS = id; publishState(); },
     takeQuiz: takeQuiz, onGuessReset: onGuessReset, onGuessReveal: onGuessReveal,
     active: function () { return pids().length > 0; }
   };
