@@ -17,7 +17,7 @@
   if (old && old.code === CODE && old.n) P = old;
 
   var net = null, base = '', pid = '', S = null, ME = null, joined = false, lastState = 0;
-  var following = true, first = false, lastSync = null, lastSlide = null, lastFocus = null, prog = false, hb = null;
+  var lastAuto = false, following = true, first = false, lastSync = null, lastSlide = null, lastFocus = null, prog = false, hb = null;
   var my = {}, pending = null, dismissed = '', raf = 0;
   function saveMy() { try { localStorage.setItem('aimult.my.' + CODE, JSON.stringify(my)); } catch (e) {} }
   try { my = JSON.parse(localStorage.getItem('aimult.my.' + CODE)) || {}; } catch (e) { my = {}; }
@@ -96,7 +96,8 @@
     var n = m.sync ? m.sync.n : 0;
     if (!first) { first = true; lastSync = n; following = true; goSlide(m.slide); }
     else if (n !== lastSync) { lastSync = n; following = true; goSlide(m.slide); hap(); }
-    else if (following && m.auto && m.slide !== lastSlide) { goSlide(m.slide); }
+    else if (m.auto && (m.slide !== lastSlide || (!lastAuto && !following))) { following = true; goSlide(m.slide); }   // auto: every presenter move (and turning it on) pulls everyone along
+    lastAuto = !!m.auto;
     lastSlide = m.slide;
     // pop the same tool card open / closed as the presenter
     if (following && m.act && m.act.type === 'slide' && D.S[D.cur()].dataset.id === m.slide) {

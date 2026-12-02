@@ -259,7 +259,7 @@
   }
   function paintAuto() { var b = $('#autobtn'); if (b) { b.textContent = 'Auto: ' + (H && H.auto ? 'on' : 'off'); b.classList.toggle('on', !!(H && H.auto)); } }
   var sb = $('#syncbtn'); if (sb) sb.onclick = syncUsers;
-  var ab = $('#autobtn'); if (ab) ab.onclick = function () { if (!H) return; H.auto = !H.auto; save(); paintAuto(); publishState(); D.toast(H.auto ? 'Auto-sync on: everyone follows you' : 'Auto-sync off'); };
+  var ab = $('#autobtn'); if (ab) ab.onclick = function () { if (!H) return; H.auto = !H.auto; if (H.auto) H.syncN = (H.syncN || 0) + 1; save(); paintAuto(); publishState(); D.toast(H.auto ? 'Auto-sync on: everyone follows you' : 'Auto-sync off'); };
   document.addEventListener('keydown', function (e) { if ((e.key === 'y' || e.key === 'Y') && !/INPUT|TEXTAREA/.test((e.target || {}).tagName || '')) syncUsers(); });
   init(); setTimeout(paintAuto, 500);
 })();
