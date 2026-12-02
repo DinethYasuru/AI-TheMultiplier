@@ -70,9 +70,24 @@
     } catch (e) {}
   }
 
+  function bigSound() {                   // low boom + rising chime (synthesised, local to this device)
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      var t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(38, t + .55);
+      g.gain.setValueAtTime(.5, t); g.gain.exponentialRampToValueAtTime(.001, t + .7); o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + .75);
+      [523.25, 659.25, 783.99, 1046.5].forEach(function (f, k) {
+        var q = ac.createOscillator(), h = ac.createGain(), st = t + .35 + k * .11;
+        q.type = 'triangle'; q.frequency.value = f; h.gain.setValueAtTime(0, st); h.gain.linearRampToValueAtTime(.16, st + .03); h.gain.exponentialRampToValueAtTime(.001, st + .6);
+        q.connect(h); h.connect(ac.destination); q.start(st); q.stop(st + .65);
+      });
+    } catch (e) {}
+    popSound();
+  }
+
   /* ================= renderer ================= */
   var view = {
-    root: null, gen: null, balloons: {}, mel: false, melTimer: 0, story: false, opts: {}, optimistic: {}, quip: 0, field: null, msg: null, act: null, seeded: false,
+    root: null, gen: null, balloons: {}, mel: false, melTimer: 0, story: false, opts: {}, optimistic: {}, quip: 0, field: null, msg: null, act: null, seeded: false, drama: false,
     mount: function (root, opts) { this.root = root; this.opts = opts || {}; this.update(null); },
     waiting: function () {
       this.gen = null; this.balloons = {}; this.mel = false; clearTimeout(this.melTimer); this.story = false; this.act = null;
@@ -81,7 +96,7 @@
     },
     frame: function (act) {
       this.root.classList.remove('story');
-      this.gen = act.gen; this.balloons = {}; this.mel = false; clearTimeout(this.melTimer); this.story = false; this.optimistic = {}; this.quip = 0; this.seeded = false;
+      this.drama = false; this.gen = act.gen; this.balloons = {}; this.mel = false; clearTimeout(this.melTimer); this.story = false; this.optimistic = {}; this.quip = 0; this.seeded = false;
       var bubs = ''; for (var i = 0; i < 16; i++) bubs += '<i class="bbub" style="--x:' + rnd(2, 98).toFixed(1) + '%;--s:' + rnd(.4, 1.3).toFixed(2) + 'rem;--d:' + rnd(9, 20).toFixed(1) + 's;--dl:-' + rnd(0, 18).toFixed(1) + 's"></i>';
       this.root.innerHTML =
         '<div class="bl-bg">' + bubs + '</div>' +
@@ -103,7 +118,7 @@
         clearTimeout(this.melTimer);
         this.melTimer = setTimeout(function () { self.addMelissa(); }, act.appearIn);
       }
-      if (act.found && !this.story) this.showStory(act.found.by);
+      if (act.found && !this.story && !this.drama) { this.drama = true; this.startDrama(act.found.by); }
     },
     fill: function () {                     // add balloons that are missing (respecting the on-screen cap)
       var act = this.act; if (!act || this.story) return;
@@ -155,12 +170,14 @@
       try { navigator.vibrate && navigator.vibrate(15); } catch (e) {}
       this.optimistic[name] = Date.now();
       if (name !== 'Melissa' && this.msg) { this.msg.textContent = QUIPS[this.quip++ % QUIPS.length] + ' It’s not ' + name + '.'; this.msg.classList.remove('shake'); void this.msg.offsetWidth; this.msg.classList.add('shake'); }
+      if (name === 'Melissa') { var self = this, el0 = this.balloons[name]; el0.classList.add('swell'); this.optimistic[name] = Date.now() + 5000; setTimeout(function () { self.burst(name); if (self.opts.onPop) self.opts.onPop(name); }, 260); return; }
       this.burst(name);
       if (this.opts.onPop) this.opts.onPop(name);
     },
     burst: function (name) {
       var el = this.balloons[name]; if (!el) return; delete this.balloons[name];
       var body = el.querySelector('.bbody') || el, r = body.getBoundingClientRect(), host = this.field.getBoundingClientRect();
+      if (name === 'Melissa') { this.lastPos = { x: r.left - host.left + r.width / 2, y: r.top - host.top + r.height / 2, c: el.style.getPropertyValue('--c') || '#fff' }; }
       var cx = r.left - host.left + r.width / 2, cy = r.top - host.top + r.height / 2, col = el.style.getPropertyValue('--c') || '#fff', f = this.field;
       popSound();
       var ring = document.createElement('i'); ring.className = 'bring'; ring.style.cssText = 'left:' + cx + 'px;top:' + cy + 'px;border-color:' + col; f.appendChild(ring); setTimeout(function () { ring.remove(); }, 600);
@@ -174,7 +191,40 @@
       el.classList.add('popped'); setTimeout(function () { el.remove(); }, 200);
       var self = this; setTimeout(function () { self.fill(); }, 250);       // a waiting balloon takes its place
     },
-    showStory: function (by) {
+    startDrama: function (by) {
+      var self = this, f = this.field, root = this.root;
+      var pos = this.lastPos || { x: f.clientWidth / 2, y: f.clientHeight / 2, c: '#ff5a4a' };
+      try { navigator.vibrate && navigator.vibrate([40, 30, 120, 40, 200]); } catch (e) {}
+      bigSound();
+      // 1) flash + screen shake
+      var fl = document.createElement('div'); fl.className = 'bl-flash'; root.appendChild(fl); setTimeout(function () { fl.remove(); }, 700);
+      root.classList.add('quake'); setTimeout(function () { root.classList.remove('quake'); }, 900);
+      // 2) shockwaves
+      for (var w = 0; w < 4; w++) {
+        var ring = document.createElement('i'); ring.className = 'bring big'; ring.style.cssText = 'left:' + pos.x + 'px;top:' + pos.y + 'px;border-color:' + (w % 2 ? '#fff' : pos.c) + ';animation-delay:' + (w * 0.12) + 's';
+        root.appendChild(ring); setTimeout(function (n) { return function () { n.remove(); }; }(ring), 1500);
+      }
+      // 3) a huge spray of sparks and streamers
+      for (var k = 0; k < 70; k++) {
+        var sp = document.createElement('i'), a = Math.random() * Math.PI * 2, dist = rnd(120, 420), sz = rnd(.4, 1.1);
+        sp.className = 'bsp' + (k % 2 ? ' shard' : '') + ' hot';
+        sp.style.cssText = 'left:' + pos.x + 'px;top:' + pos.y + 'px;--dx:' + (Math.cos(a) * dist).toFixed(0) + 'px;--dy:' + (Math.sin(a) * dist + 80).toFixed(0) + 'px;--r:' + rnd(-540, 540).toFixed(0) + 'deg;width:' + sz + 'rem;height:' + sz + 'rem;background:' + ['#fbbc04', '#ea4335', '#4285f4', '#34a853', '#fff', pos.c][k % 6];
+        root.appendChild(sp); setTimeout(function (n) { return function () { n.remove(); }; }(sp), 1700);
+      }
+      // 4) every other balloon is blown away, lights drop to a spotlight
+      f.classList.add('blast');
+      var spot = document.createElement('div'); spot.className = 'bl-spot'; root.appendChild(spot);
+      // 5) the name slams in, letter by letter
+      var boom = document.createElement('div'); boom.className = 'bl-boom';
+      boom.innerHTML = '<div class="bb-name">' + 'MELISSA'.split('').map(function (ch, i) { return '<b style="animation-delay:' + (0.35 + i * 0.07).toFixed(2) + 's">' + ch + '</b>'; }).join('') + '<em>!</em></div>' +
+        '<div class="bb-by">🎉 ' + esc(by) + ' found her!</div>';
+      root.appendChild(boom);
+      var D = window.DECK; if (D && D.confetti) { D.confetti(); setTimeout(D.confetti, 650); }
+      // 6) hold the moment, then the story
+      setTimeout(function () { boom.classList.add('out'); spot.classList.add('out'); }, 2300);
+      setTimeout(function () { boom.remove(); spot.remove(); f.classList.remove('blast'); self.showStory(by, true); }, 2800);
+    },
+    showStory: function (by, noConfetti) {
       this.story = true; clearTimeout(this.melTimer);
       var box = this.root.querySelector('#bls'); if (!box) return;
       var canAgain = true, D = window.DECK || {};
@@ -189,7 +239,7 @@
       this.root.classList.add('story'); var f = this.field; if (f) f.classList.add('dim');
       var nx = box.querySelector('#blnext'); if (nx) nx.onclick = function () { if (D.go && D.cur) D.go(D.cur() + 1); };
       var ag = box.querySelector('#blagain'); if (ag) ag.onclick = start;
-      if (D.confetti) D.confetti();
+      if (D.confetti && !noConfetti) D.confetti();
     }
   };
 
