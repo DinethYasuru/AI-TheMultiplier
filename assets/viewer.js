@@ -146,7 +146,7 @@
   var pb = $('#p'), nb = $('#n'); if (pb) pb.innerHTML = '◀<span> Prev</span>'; if (nb) nb.innerHTML = '<span>Next </span>▶';
 
   if (window.BAL) {                                   // each joiner plays their own round, locally
-    BAL.hooks.names = function () { return (S && S.bal && S.bal.names) || []; };
+    BAL.hooks.names = function () { return (S && S.bal && S.bal.pri) || []; };
     BAL.hooks.me = function () { return P ? P.n : 'You'; };
     BAL.hooks.found = function () { D.toast('🎉 You found Melissa!'); };
   }

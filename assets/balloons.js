@@ -5,8 +5,8 @@
    After 5 s a balloon named "Melissa" joins them (looks exactly like the others). Popping it shows the story to everybody.
    The presenter only publishes the list of player names, so each joiner's balloons carry the names of everyone logged in. */
 (function () {
-  var APPEAR = 5000, MAXB = 18;
-  var FUN = ['Sampath', 'Pramu', 'Delgolla', 'Kasun', 'Yogiiii', 'Tiran', 'Illma'];
+  var APPEAR = 5000, MAXB = (window.innerWidth < 640 ? 9 : 18);
+  var FUN = ['Dimali', 'Malmi', 'Yogi', 'Himanshu', 'Binuri', 'Shenali', 'Dewmi', 'Tiran', 'Pramuditha', 'Dakshini', 'Adheesha', 'Sharline', 'Dulakshi', 'Imasha', 'Madhu', 'Kalpanie', 'Tharindu', 'Ruwanthi', 'Sampath', 'Thanuja', 'Yohan', 'Kasun', 'Kenn', 'Sandani', 'Vithusica', 'Akna', 'Kaveen', 'Bawanthi', 'Dilshan', 'Nishadhi', 'Shallene', 'Sandamali', 'Samadhi', 'Heshani', 'Viveka', 'Nipun', 'Jinuka', 'Tharukshi', 'Nihim', 'Nimnadi', 'Udari', 'Shashika', 'Rukaiya', 'Rizwina', 'Nisansala', 'Yasuru', 'Ilma'];   // the team list (first names); "Melissa" joins after 5 s
   var COL = ['#4285f4', '#ea4335', '#34a853', '#c58af9', '#ff8a65', '#00bcd4', '#e91e63', '#7cb342', '#fbbc04', '#5c6bc0'];
   var QUIPS = ['Nope 😄', 'Not even close!', 'Nice try!', 'Haha, no!', 'Cold ❄️', 'Wrong storm!', 'Brave pop 😅', 'Keep going!'];
   var VIEWER = !!window.VIEWER;
@@ -17,13 +17,16 @@
   /* ================= authority (presenter / solo) ================= */
   var R = { gen: 0, t0: 0, names: [], popped: {}, found: null, started: false };
   var hooks = { names: function () { return []; }, publish: function () {}, found: function () {}, send: function () {}, me: function () { return 'the presenter'; } };
-  function roster() {                       // standard names + every logged-in player (no duplicates)
-    var ps = hooks.names().slice(0, 24), low = ps.map(lc);
-    return FUN.filter(function (f) { return low.indexOf(lc(f)) < 0; }).concat(ps).filter(function (n) { return lc(n) !== 'melissa'; });
+  function shuffled(a) { return a.map(function (x) { return [Math.random(), x]; }).sort(function (p, q) { return p[0] - q[0]; }).map(function (x) { return x[1]; }); }
+  function players() { return hooks.names().slice(0, 40).filter(function (n) { return lc(n) !== 'melissa'; }); }
+  function roster() {                       // logged-in players first (always shown), then the team list in random order
+    var ps = players(), low = ps.map(lc);
+    return ps.concat(shuffled(FUN.filter(function (f) { return low.indexOf(lc(f)) < 0; })));
   }
-  function start() { R = { gen: R.gen + 1, t0: Date.now(), names: roster(), popped: {}, found: null, started: true }; push(); }
+  function start() { R = { gen: R.gen + 1, t0: Date.now(), names: roster(), pri: players(), popped: {}, found: null, started: true }; push(); }
   function sync() {                         // a new player logged in mid-round: they get a balloon too
     if (!R.started || R.found) return;
+    var cur = players(); R.pri = cur;
     roster().forEach(function (n) { if (R.names.indexOf(n) < 0 && !(n in R.popped)) R.names.push(n); });
     push();
   }
@@ -38,7 +41,7 @@
   }
   function toAct() {
     if (!R.started) return null;
-    return { gen: R.gen, appearIn: Math.max(0, APPEAR - (Date.now() - R.t0)), names: R.names.slice(), popped: Object.keys(R.popped), found: R.found ? { by: R.found.by } : null };
+    return { gen: R.gen, appearIn: Math.max(0, APPEAR - (Date.now() - R.t0)), names: R.names.slice(), pri: (R.pri || []).slice(), popped: Object.keys(R.popped), found: R.found ? { by: R.found.by } : null };
   }
   function push() { view.update(toAct()); if (!VIEWER) hooks.publish(); }
 
@@ -92,8 +95,10 @@
     fill: function () {                     // add balloons that are missing (respecting the on-screen cap)
       var act = this.act; if (!act || this.story) return;
       var self = this, popped = {}, now = Date.now(); act.popped.forEach(function (n) { popped[n] = 1; });
-      act.names.forEach(function (n, i) {
-        if (self.balloons[n] || popped[n] || self.count() >= MAXB) return;
+      var pri = {}; (act.pri || []).forEach(function (n) { pri[n] = 1; });
+      var order = act.names.slice().sort(function (a, b) { return (pri[b] ? 1 : 0) - (pri[a] ? 1 : 0); });
+      order.forEach(function (n, i) {
+        if (self.balloons[n] || popped[n] || self.count() >= MAXB + (pri[n] ? 12 : 0)) return;
         if (self.optimistic[n] && now - self.optimistic[n] < 3000) return;
         self.add(n, i, !self.seeded);
       });
@@ -103,7 +108,8 @@
       var el = document.createElement('div'); el.className = 'bln';
       var depth = [0.72, 0.86, 1, 1.14][Math.floor(Math.random() * 4)];       // parallax: far balloons are smaller and slower
       var d = rnd(15, 24) / depth, c = COL[(i + name.length * 3) % COL.length];
-      el.style.cssText = '--x:' + rnd(3, 88).toFixed(1) + '%;--d:' + d.toFixed(1) + 's;--dl:' + (scatter ? -rnd(0, d).toFixed(1) : -0.01) +
+      var L = name.length, f = L <= 6 ? 1 : L <= 8 ? 0.88 : L <= 10 ? 0.76 : 0.66;
+      el.style.cssText = '--f:' + f + ';--x:' + rnd(3, 88).toFixed(1) + '%;--d:' + d.toFixed(1) + 's;--dl:' + (scatter ? -rnd(0, d).toFixed(1) : -0.01) +
         's;--c:' + c + ';--sz:' + depth.toFixed(2) + ';--dd:' + rnd(4, 7).toFixed(1) + 's;--dx:' + rnd(14, 38).toFixed(0) + 'px;--sw:' + rnd(2.4, 4).toFixed(1) +
         's;--br:' + rnd(2.6, 4.2).toFixed(1) + 's;--bd:-' + rnd(0, 3).toFixed(1) + 's;z-index:' + Math.round(depth * 10);
       el.innerHTML = '<div class="bdr"><div class="bsw"><div class="bbody"><i class="bshine"></i><span>' + esc(name) + '</span></div><i class="bknot"></i><i class="bstr"></i></div></div>';

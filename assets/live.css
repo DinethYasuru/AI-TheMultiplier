@@ -174,14 +174,14 @@
 @keyframes drift{from{transform:translate3d(calc(var(--dx) * -1),0,0)}to{transform:translate3d(var(--dx),0,0)}}
 .bsw{display:flex;flex-direction:column;align-items:center;transform-origin:50% 100%;animation:sway var(--sw) ease-in-out infinite alternate}
 @keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
-.bbody{position:relative;font-size:calc(1.05rem * var(--sz));min-width:5.6em;padding:1.35em 1.1em 1.9em;border-radius:50% 50% 47% 47%/58% 58% 42% 42%;
-  background:radial-gradient(circle at 32% 24%,rgba(255,255,255,.35),transparent 40%),var(--c);color:#fff;text-align:center;font-family:Manrope,sans-serif;font-weight:800;
-  box-shadow:inset -8px -12px 22px rgba(0,0,0,.28),inset 4px 6px 14px rgba(255,255,255,.18),0 16px 34px -12px var(--c);white-space:nowrap;user-select:none;transition:filter .2s;
+.bbody{position:relative;display:flex;align-items:center;justify-content:center;font-size:calc(1.05rem * var(--sz) * var(--f,1));width:calc(6.4em / var(--f,1));height:calc(7.7em / var(--f,1));padding:0 .3em 1.1em;border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;
+  background:radial-gradient(ellipse at 34% 24%,rgba(255,255,255,.42),transparent 42%),radial-gradient(ellipse at 70% 80%,rgba(0,0,0,.18),transparent 55%),var(--c);color:#fff;text-align:center;font-family:Manrope,sans-serif;font-weight:800;
+  box-shadow:inset -10px -16px 26px rgba(0,0,0,.3),inset 5px 8px 16px rgba(255,255,255,.2),0 18px 36px -12px var(--c);white-space:nowrap;user-select:none;transition:filter .2s;
   animation:inflate .9s cubic-bezier(.2,1.5,.4,1) backwards,breathe var(--br) ease-in-out .9s infinite alternate}
 @keyframes inflate{from{transform:scale(0)}}
 @keyframes breathe{from{transform:scale(1,1)}to{transform:scale(1.05,.965)}}
-.bbody span{position:relative;text-shadow:0 1px 6px rgba(0,0,0,.25)}
-.bshine{position:absolute;top:11%;left:17%;width:27%;height:19%;border-radius:50%;background:rgba(255,255,255,.55);filter:blur(1.2px);transform:rotate(-32deg)}
+.bbody span{position:relative;text-shadow:0 1px 6px rgba(0,0,0,.3)}
+.bshine{position:absolute;top:9%;left:16%;width:24%;height:17%;border-radius:50%;background:rgba(255,255,255,.55);filter:blur(1.2px);transform:rotate(-32deg)}
 .bknot{display:block;width:0;height:0;margin-top:-3px;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:11px solid var(--c)}
 .bstr{display:block;width:2px;height:calc(5rem * var(--sz));background:linear-gradient(rgba(255,255,255,.6),rgba(255,255,255,.04));transform-origin:50% 0;animation:strw 2.1s ease-in-out infinite alternate}
 @keyframes strw{from{transform:skewX(-10deg)}to{transform:skewX(10deg)}}
