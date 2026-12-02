@@ -38,6 +38,17 @@ p.lead{font-size:clamp(16px,1.9vw,28px);color:var(--mut);max-width:44ch;margin-t
 .hud{position:fixed;bottom:2.5vh;left:0;right:0;display:flex;justify-content:space-between;padding:0 4vw;z-index:5;font-size:12px;color:var(--mut);letter-spacing:.1em}
 .hud button{background:#f5c842;border:0;color:#0c0a08;font-weight:700;border-radius:99px;padding:.8vh 1.2vw;cursor:pointer;font:inherit}
 .timer{font-variant-numeric:tabular-nums}
+
+.tiles{display:flex;flex-wrap:wrap;gap:1vh .8vw;margin-top:1.6vh}
+.t{padding:.8vh 1vw;border-radius:99px;background:#fff;border:1px solid var(--bd);box-shadow:var(--sh);font-size:clamp(13px,1.45vw,22px);font-weight:600}
+.t small{color:var(--mut);font-weight:400;margin-left:.4em;font-size:.8em}
+.card.k{border-top-color:var(--fg)}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2vw}
+.flow .card{padding:2.2vh 1.2vw}
+.flow .card h3{font-size:clamp(16px,1.8vw,26px)}
+.flow .card.hot{border-top-color:#e8b84b;background:linear-gradient(180deg,#fff8e1,#fff)}
+.stat{font-size:clamp(70px,12vw,180px);font-weight:900;line-height:.9;letter-spacing:-.04em}
+@media(max-width:800px){.flow{grid-template-columns:1fr 1fr}}
 @media(max-width:800px){.grid,.big{grid-template-columns:1fr}.slide{overflow:auto;justify-content:flex-start;padding-top:8vh}}
 </style>
 </head>
@@ -49,98 +60,100 @@ p.lead{font-size:clamp(16px,1.9vw,28px);color:var(--mut);max-width:44ch;margin-t
 <section class="slide on">
   <span class="tag">Team Debrief · 5 min</span>
   <h1>AI Asia<br><span class="g">Summit 2026</span></h1>
-  <p class="lead">“AI the Multiplier” — what I learned and what we can use.</p>
+  <p class="lead">“AI the Multiplier” — what I saw, and what Google showed that matters to us.</p>
   <div class="meta"><span class="chip">12 Nov 2026</span><span class="chip">Cinnamon Grand, Colombo</span><span class="chip">SLASSCOM</span></div>
 </section>
 
-<!-- 2 Summit at a glance -->
+<!-- 2 Day flow -->
 <section class="slide">
-  <span class="tag">0:30 · The event</span>
-  <h2>Sri Lanka’s <span class="g">AI engine</span></h2>
+  <span class="tag">0:20 · The day</span>
+  <h2>The day, <span class="g">in one line each</span></h2>
+  <div class="flow">
+    <div class="card"><div class="n">KEYNOTE</div><h3>AWS</h3><p>Data on cloud services</p></div>
+    <div class="card"><div class="n">TALK</div><h3>Univ. of Colombo</h3><p>Medical data, seeking collaborators</p></div>
+    <div class="card hot"><div class="n">KEYNOTE · OUR FOCUS</div><h3>Google</h3><p>AI for science &amp; Earth</p></div>
+    <div class="card"><div class="n">TALK</div><h3>The Agentic Age</h3><p>Prompting → autonomous systems</p></div>
+    <div class="card"><div class="n">PANEL</div><h3>AI Governance &amp; Policy</h3><p>Discussion</p></div>
+    <div class="card"><div class="n">BREAKOUTS</div><h3>3 industries</h3><p>Banking &amp; Finance · Healthcare &amp; Life Sciences · Manufacturing &amp; Supply Chain</p></div>
+    <div class="card"><div class="n">SESSION</div><h3>AI-Ready Culture</h3><p>Building it</p></div>
+    <div class="card"><div class="n">CLOSER</div><h3>2027</h3><p>What to expect</p></div>
+  </div>
+</section>
+
+<!-- 3 AWS + UoC -->
+<section class="slide">
+  <span class="tag">0:30 · The opening</span>
+  <div class="big">
+    <div><div class="num g">Data</div></div>
+    <div>
+      <h2>Everything starts <span class="g">with data</span></h2>
+      <ul class="pts">
+        <li>AWS keynote: all about data on cloud services</li>
+        <li>University of Colombo, Faculty of Medicine: sitting on huge medical data<small>…and waiting for people to collaborate and build useful applications</small></li>
+      </ul>
+    </div>
+  </div>
+  <div class="for"><b>Takeaway:</b> the data exists and the partners are open. The gap is people who build.</div>
+</section>
+
+<!-- 4 Google models -->
+<section class="slide">
+  <span class="tag">1:00 · Google keynote · The toolbox</span>
+  <h2>Google’s AI for <span class="g">science</span></h2>
   <div class="grid">
-    <div class="card"><div class="n">SINCE</div><h3>2018</h3><p>Sri Lanka’s #1 AI summit</p></div>
-    <div class="card"><div class="n">PEOPLE</div><h3>1000+</h3><p>Participants from across the ecosystem</p></div>
-    <div class="card"><div class="n">VOICES</div><h3>30+</h3><p>Global speakers, 6 thematic pillars</p></div>
+    <div class="card"><div class="n">RESEARCH &amp; BUILD</div>
+      <div class="tiles"><span class="t">Gemini Notebook</span><span class="t">AI Co-scientist</span><span class="t">Antigravity</span></div></div>
+    <div class="card"><div class="n">GENOMICS &amp; LIFE SCIENCE</div>
+      <div class="tiles"><span class="t">AlphaFold</span><span class="t">AlphaGenome</span><span class="t">AlphaMissense</span><span class="t">DeepVariant</span><span class="t">DeepSomatic</span><span class="t">DeepConsensus</span></div></div>
+    <div class="card"><div class="n">EARTH &amp; SYSTEMS</div>
+      <div class="tiles"><span class="t">AlphaEarth</span><span class="t">Population Dynamics</span><span class="t">Earth AI</span><span class="t">AlphaChip</span></div></div>
   </div>
-  <div class="for"><b>Theme:</b> AI is a multiplier — it amplifies whatever strategy, data and culture you already have.</div>
+  <div class="for"><b>Link:</b> Sri Lanka’s medical data + these genomics models = a real collaboration opportunity.</div>
 </section>
 
-<!-- 3 Takeaway 1 -->
+<!-- 5 Google Earth AI -->
 <section class="slide">
-  <span class="tag">Takeaway 1 · 1:00</span>
+  <span class="tag">1:00 · Google keynote · In action</span>
   <div class="big">
-    <div><div class="num g">ROI</div></div>
+    <div><div class="stat g">5 days</div><p class="lead">Cyclone <b>Melissa</b> predicted 5 days in advance.</p></div>
     <div>
-      <h2>Beyond the hype: <span class="g">cost &amp; governance</span></h2>
+      <h2>AI for <span class="g">Earth</span></h2>
       <ul class="pts">
-        <li>AI FinOps — track what AI really costs<small>Pillars 01–02: infrastructure, SLMs, implementation cost</small></li>
-        <li>Small Language Models can beat “biggest model” on cost</li>
-        <li>Governance is how adoption becomes sustainable</li>
+        <li>Agriculture<small>APIs available</small></li>
+        <li>Weather<small>WeatherNext 3 model</small></li>
+        <li>Flood Hub</li>
+        <li>Wildfire<small>accurate down to a 25 m² area</small></li>
+        <li>Air quality</li>
       </ul>
     </div>
   </div>
-  <div class="for"><b>For us:</b> measure cost per use-case, pick the smallest model that does the job.</div>
 </section>
 
-<!-- 4 Takeaway 2 -->
+<!-- 6 Agentic + governance -->
 <section class="slide">
-  <span class="tag">Takeaway 2 · 1:00</span>
-  <div class="big">
-    <div><div class="num g">Agents</div></div>
-    <div>
-      <h2>The <span class="g">Agentic Age</span></h2>
-      <ul class="pts">
-        <li>From prompting → autonomous agents<small>Pillar 03: frontier tech</small></li>
-        <li>Multi-agent systems split work between specialists</li>
-        <li>Humans move from doing to supervising</li>
-      </ul>
-    </div>
-  </div>
-  <div class="for"><b>For us:</b> find one repetitive workflow an agent could own end-to-end.</div>
-</section>
-
-<!-- 5 Takeaway 3 -->
-<section class="slide">
-  <span class="tag">Takeaway 3 · 1:00</span>
-  <div class="big">
-    <div><div class="num g">People</div></div>
-    <div>
-      <h2>Build an <span class="g">AI-ready culture</span></h2>
-      <ul class="pts">
-        <li>Workforce transformation over replacement<small>Pillar 04: human systems</small></li>
-        <li>Responsible AI as a default, not an afterthought</li>
-        <li>Human-AI collaboration is the new team skill</li>
-      </ul>
-    </div>
-  </div>
-  <div class="for"><b>For us:</b> share prompts, tools and wins openly — learn as a team.</div>
-</section>
-
-<!-- 6 Pillars overview -->
-<section class="slide">
-  <span class="tag">Also on the agenda</span>
-  <h2>Six pillars, <span class="g">one direction</span></h2>
+  <span class="tag">0:45 · The rest of the day</span>
+  <h2>From prompts to <span class="g">autonomous systems</span></h2>
   <div class="grid">
-    <div class="card"><div class="n">01</div><h3>Economics of AI</h3><p>Infrastructure, SLMs, ROI</p></div>
-    <div class="card"><div class="n">05</div><h3>The Next Frontier</h3><p>Digital sovereignty, 2027+</p></div>
-    <div class="card"><div class="n">06</div><h3>Industry Breakouts</h3><p>Finance, Healthcare, Manufacturing</p></div>
+    <div class="card k"><div class="n">AGENTIC AGE</div><h3>Prompting → autonomy</h3><p>AI moves from answering to doing the work.</p></div>
+    <div class="card k"><div class="n">GOVERNANCE &amp; POLICY</div><h3>Panel discussion</h3><p>Rules and guardrails for adoption.</p></div>
+    <div class="card k"><div class="n">BREAKOUTS · CULTURE · 2027</div><h3>Industry + people</h3><p>Finance, Healthcare, Manufacturing &amp; Supply Chain; building an AI-ready culture; what to expect in 2027.</p></div>
   </div>
 </section>
 
 <!-- 7 Action -->
 <section class="slide">
-  <span class="tag">Try this week · 1:00</span>
-  <h2>Three things <span class="g">we can do now</span></h2>
+  <span class="tag">0:45 · Try this week</span>
+  <h2>What <span class="g">we can do</span></h2>
   <ul class="pts">
-    <li>Pick <b>one</b> workflow to automate or assist with AI</li>
-    <li>Track its cost &amp; time saved — prove the ROI</li>
-    <li>Share what worked in our team channel on Friday</li>
+    <li>Explore Google’s Earth AI &amp; agriculture / weather APIs for our use cases</li>
+    <li>Look at medical-data collaboration with the University of Colombo</li>
+    <li>Pick one agentic workflow to prototype</li>
   </ul>
 </section>
 
 <!-- 8 Close -->
 <section class="slide">
-  <span class="tag">0:30 · Close</span>
+  <span class="tag">0:10 · Close</span>
   <h1>AI is a <span class="g">multiplier.</span></h1>
   <p class="lead">Questions? I’ll share notes and links after. Thank you.</p>
 </section>
