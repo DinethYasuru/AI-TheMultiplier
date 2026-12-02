@@ -196,12 +196,17 @@ input[type=range]::-moz-range-thumb{width:2rem;height:2rem;border-radius:50%;bac
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="assets/live.css?v=1796202922">
+<link rel="stylesheet" href="assets/live.css?v=1796203004">
 <script>(function(){var c=(new URLSearchParams(location.search).get("c")||"").toUpperCase().replace(/[^A-Z2-9]/g,"").slice(0,5);window.VIEWER=c.length===5?c:"";if(window.VIEWER)document.documentElement.classList.add("viewer")})()</script>
 </head>
 <body>
 <canvas id="bg"></canvas>
 <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <radialGradient id="bgShade" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></radialGradient>
+  <radialGradient id="bgBounce" cx="62%" cy="88%" r="45%"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  <linearGradient id="bgRim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
+</defs></svg>
 <div class="prog" id="bar"></div>
 <nav class="chbar" id="chbar" aria-label="Chapters"></nav><div class="cflash" id="cflash"></div>
 <main class="deck" id="deck">
@@ -403,7 +408,7 @@ input[type=range]::-moz-range-thumb{width:2rem;height:2rem;border-radius:50%;bac
 <script>if(window.VIEWER){var _j=document.querySelector('[data-id="join"]');if(_j)_j.remove();var _t=document.querySelector('[data-id="title"]');if(_t)_t.classList.add("on")}</script>
 <script src="assets/vendor/qrcode.js"></script>
 <script src="assets/vendor/mqtt.min.js"></script>
-<script src="assets/live.js?v=1796202922"></script>
+<script src="assets/live.js?v=1796203004"></script>
 <script>
 /* ---------- icons (fallback glyphs / badges) ---------- */
 const IC={
@@ -611,8 +616,8 @@ window.DECK={S,T,NAMES,logo,go,goId,goSlide:id=>{const k=S.findIndex(s=>s.datase
 renderEx();updateSeen();
 const h=location.hash.slice(1);go(Math.max(0,S.findIndex(s=>s.dataset.id===h)),true);
 </script>
-<script src="assets/balloons.js?v=1796202922"></script>
-<script src="assets/host.js?v=1796202922"></script>
-<script src="assets/viewer.js?v=1796202922"></script>
+<script src="assets/balloons.js?v=1796203004"></script>
+<script src="assets/host.js?v=1796203004"></script>
+<script src="assets/viewer.js?v=1796203004"></script>
 </body>
 </html>

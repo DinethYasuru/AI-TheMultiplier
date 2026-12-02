@@ -112,7 +112,17 @@
       el.style.cssText = '--f:' + f + ';--x:' + rnd(3, 88).toFixed(1) + '%;--d:' + d.toFixed(1) + 's;--dl:' + (scatter ? -rnd(0, d).toFixed(1) : -0.01) +
         's;--c:' + c + ';--sz:' + depth.toFixed(2) + ';--dd:' + rnd(4, 7).toFixed(1) + 's;--dx:' + rnd(14, 38).toFixed(0) + 'px;--sw:' + rnd(2.4, 4).toFixed(1) +
         's;--br:' + rnd(2.6, 4.2).toFixed(1) + 's;--bd:-' + rnd(0, 3).toFixed(1) + 's;z-index:' + Math.round(depth * 10);
-      el.innerHTML = '<div class="bdr"><div class="bsw"><div class="bbody"><i class="bshine"></i><span>' + esc(name) + '</span></div><i class="bknot"></i><i class="bstr"></i></div></div>';
+      el.innerHTML = '<div class="bdr"><div class="bsw"><div class="bbody">' +
+        '<svg class="bsvg" viewBox="0 0 100 128" aria-hidden="true">' +
+          '<path class="bfill" d="M50 2C77 2 98 22 98 50C98 78 74 102 58 112L50 114L42 112C26 102 2 78 2 50C2 22 23 2 50 2Z"/>' +
+          '<path d="M50 2C77 2 98 22 98 50C98 78 74 102 58 112L50 114L42 112C26 102 2 78 2 50C2 22 23 2 50 2Z" fill="url(#bgShade)"/>' +
+          '<path d="M50 2C77 2 98 22 98 50C98 78 74 102 58 112L50 114L42 112C26 102 2 78 2 50C2 22 23 2 50 2Z" fill="url(#bgBounce)"/>' +
+          '<path d="M50 2C77 2 98 22 98 50C98 78 74 102 58 112L50 114L42 112C26 102 2 78 2 50C2 22 23 2 50 2Z" fill="none" stroke="url(#bgRim)" stroke-width="2"/>' +
+          '<path d="M19 40C19 24 31 13 46 11" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="5" stroke-linecap="round"/>' +
+          '<ellipse cx="30" cy="27" rx="7" ry="4.6" transform="rotate(-38 30 27)" fill="rgba(255,255,255,.8)"/>' +
+          '<path class="bfill" d="M50 112C46 114 42 119 40 124C45 122 48 123 50 124C52 123 55 122 60 124C58 119 54 114 50 112Z"/>' +
+          '<path d="M50 112C46 114 42 119 40 124C45 122 48 123 50 124C52 123 55 122 60 124C58 119 54 114 50 112Z" fill="rgba(0,0,0,.28)"/>' +
+        '</svg><span>' + esc(name) + '</span></div><svg class="bstr" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true"><path d="M10 0C2 22 18 40 10 62C4 80 14 90 10 100" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.6" stroke-linecap="round"/></svg></div></div>';
       var self = this;
       el.addEventListener('pointerdown', function (e) { e.preventDefault(); self.userPop(name); });
       this.field.appendChild(el); this.balloons[name] = el;
