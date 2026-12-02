@@ -7,7 +7,20 @@
 (function () {
   var APPEAR = 5000, MAXB = (window.innerWidth < 640 ? 9 : 18);
   var FUN = ['Dimali', 'Malmi', 'Yogi', 'Himanshu', 'Binuri', 'Shenali', 'Dewmi', 'Tiran', 'Pramuditha', 'Dakshini', 'Adheesha', 'Sharline', 'Dulakshi', 'Imasha', 'Madhu', 'Kalpanie', 'Tharindu', 'Ruwanthi', 'Sampath', 'Thanuja', 'Yohan', 'Kasun', 'Kenn', 'Sandani', 'Vithusica', 'Akna', 'Kaveen', 'Bawanthi', 'Dilshan', 'Nishadhi', 'Shallene', 'Sandamali', 'Samadhi', 'Heshani', 'Viveka', 'Nipun', 'Jinuka', 'Tharukshi', 'Nihim', 'Nimnadi', 'Udari', 'Shashika', 'Rukaiya', 'Rizwina', 'Nisansala', 'Yasuru', 'Ilma'];   // the team list (first names); "Melissa" joins after 5 s
-  var COL = ['#4285f4', '#ea4335', '#34a853', '#c58af9', '#ff8a65', '#00bcd4', '#e91e63', '#7cb342', '#fbbc04', '#5c6bc0'];
+  // natural latex colours: each balloon blends a light tone into a deep one, with a slight hue shift
+  var PAL = [
+    ['#ff8a7a', '#e5322a', '#8c0f12'],   // red
+    ['#7db8ff', '#2f6fe0', '#143a8f'],   // blue
+    ['#8ee6a8', '#1fa65a', '#0b5b32'],   // green
+    ['#d6a8ff', '#9a55e0', '#4c1d8f'],   // purple
+    ['#ffc08a', '#f2711c', '#a3360a'],   // orange
+    ['#8cf0ea', '#14b5c4', '#0a5f73'],   // teal
+    ['#ff9ec7', '#e0266f', '#85104a'],   // pink
+    ['#fff08a', '#f5b50a', '#a86a00'],   // yellow
+    ['#c3d86e', '#6f9a1c', '#365209'],   // lime
+    ['#a9b4ff', '#4d57d4', '#222a85']    // indigo
+  ];
+  var gid = 0;
   var QUIPS = ['Nope 😄', 'Not even close!', 'Nice try!', 'Haha, no!', 'Cold ❄️', 'Wrong storm!', 'Brave pop 😅', 'Keep going!'];
   var VIEWER = !!window.VIEWER;
   var lc = function (s) { return String(s).toLowerCase(); };
@@ -107,42 +120,35 @@
     add: function (name, i, scatter) {
       var el = document.createElement('div'); el.className = 'bln';
       var depth = [0.72, 0.86, 1, 1.14][Math.floor(Math.random() * 4)];       // parallax: far balloons are smaller and slower
-      var d = rnd(15, 24) / depth, c = COL[(i + name.length * 3) % COL.length];
+      var d = rnd(15, 24) / depth, pal = PAL[(i + name.length * 3) % PAL.length], c = pal[1], id = 'bg' + (++gid);
       var L = name.length, f = L <= 6 ? 1 : L <= 8 ? 0.88 : L <= 10 ? 0.76 : 0.66;
       el.style.cssText = '--f:' + f + ';--x:' + rnd(3, 88).toFixed(1) + '%;--d:' + d.toFixed(1) + 's;--dl:' + (scatter ? -rnd(0, d).toFixed(1) : -0.01) +
         's;--c:' + c + ';--sz:' + depth.toFixed(2) + ';--dd:' + rnd(4, 7).toFixed(1) + 's;--dx:' + rnd(14, 38).toFixed(0) + 'px;--sw:' + rnd(2.4, 4).toFixed(1) +
         's;--br:' + rnd(2.6, 4.2).toFixed(1) + 's;--bd:-' + rnd(0, 3).toFixed(1) + 's;z-index:' + Math.round(depth * 10);
+      var B = 'M50 2C77 2 97 23 97 51C97 80 79 103 61 110.5C57 112 55 113 54 114.5L46 114.5C45 113 43 112 39 110.5C21 103 3 80 3 51C3 23 23 2 50 2Z';
+      var K = 'M46 114.5C45 118 47 121 50 121C53 121 55 118 54 114.5Z';
       el.innerHTML = '<div class="bdr"><div class="bsw"><div class="bbody">' +
-        '<svg class="bsvg" viewBox="0 0 100 128" aria-hidden="true">' +
-          '<path class="bfill" d="M50 2C77 2 97 23 97 51C97 80 79 103 61 110.5C57 112 55 113 54 114.5L46 114.5C45 113 43 112 39 110.5C21 103 3 80 3 51C3 23 23 2 50 2Z"/>' +
-          '<path d="M50 2C77 2 97 23 97 51C97 80 79 103 61 110.5C57 112 55 113 54 114.5L46 114.5C45 113 43 112 39 110.5C21 103 3 80 3 51C3 23 23 2 50 2Z" fill="url(#bgShade)"/>' +
-          '<path d="M50 2C77 2 97 23 97 51C97 80 79 103 61 110.5C57 112 55 113 54 114.5L46 114.5C45 113 43 112 39 110.5C21 103 3 80 3 51C3 23 23 2 50 2Z" fill="url(#bgBounce)"/>' +
-          '<path d="M50 2C77 2 97 23 97 51C97 80 79 103 61 110.5C57 112 55 113 54 114.5L46 114.5C45 113 43 112 39 110.5C21 103 3 80 3 51C3 23 23 2 50 2Z" fill="none" stroke="url(#bgRim)" stroke-width="1.6"/>' +
-          '<ellipse cx="30" cy="36" rx="13" ry="22" transform="rotate(-22 30 36)" fill="rgba(255,255,255,.42)" filter="url(#bgBlur)"/>' +
-          '<ellipse cx="27" cy="26" rx="4.2" ry="8" transform="rotate(-26 27 26)" fill="rgba(255,255,255,.55)" filter="url(#bgBlurS)"/>' +
-          '<path class="bfill" d="M46 114.5C45 118 47 121 50 121C53 121 55 118 54 114.5Z"/>' +
-          '<path d="M46 114.5C45 118 47 121 50 121C53 121 55 118 54 114.5Z" fill="rgba(0,0,0,.3)"/>' +
-          '<ellipse cx="49" cy="117" rx="1.2" ry="1.8" fill="rgba(255,255,255,.55)"/>' +
+        '<svg class="bsvg" viewBox="0 0 100 128" aria-hidden="true"><defs>' +
+          '<radialGradient id="' + id + '" cx="34%" cy="26%" r="95%"><stop offset="0" stop-color="' + pal[0] + '"/><stop offset=".5" stop-color="' + pal[1] + '"/><stop offset="1" stop-color="' + pal[2] + '"/></radialGradient>' +
+          '<linearGradient id="' + id + 'k" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + pal[1] + '"/><stop offset="1" stop-color="' + pal[2] + '"/></linearGradient></defs>' +
+          '<path d="' + B + '" fill="url(#' + id + ')"/>' +
+          '<path d="' + B + '" fill="url(#bgShade)"/>' +
+          '<path d="' + B + '" fill="url(#bgBounce)"/>' +
+          '<path d="' + B + '" fill="none" stroke="url(#bgRim)" stroke-width="1.6"/>' +
+          '<ellipse cx="30" cy="36" rx="13" ry="22" transform="rotate(-22 30 36)" fill="rgba(255,255,255,.38)" filter="url(#bgBlur)"/>' +
+          '<ellipse cx="27" cy="26" rx="4.2" ry="8" transform="rotate(-26 27 26)" fill="rgba(255,255,255,.5)" filter="url(#bgBlurS)"/>' +
+          '<path d="' + K + '" fill="url(#' + id + 'k)"/>' +
+          '<ellipse cx="49" cy="117" rx="1.2" ry="1.8" fill="rgba(255,255,255,.5)"/>' +
         '</svg><span>' + esc(name) + '</span></div>' +
-        '<svg class="bstr" viewBox="0 0 24 120" aria-hidden="true"><path d="M12 0C3 9 21 17 12 28C3 39 21 47 12 58C3 69 21 77 12 88C5 97 17 104 12 118" fill="none" stroke="var(--c)" stroke-width="2.6" stroke-linecap="round"/><path d="M12 0C3 9 21 17 12 28C3 39 21 47 12 58C3 69 21 77 12 88C5 97 17 104 12 118" fill="none" stroke="rgba(255,255,255,.45)" stroke-width=".9" stroke-linecap="round"/></svg>' +
+        '<svg class="bstr" viewBox="0 0 24 120" aria-hidden="true"><path d="M12 0C3 9 21 17 12 28C3 39 21 47 12 58C3 69 21 77 12 88C5 97 17 104 12 118" fill="none" stroke="' + pal[1] + '" stroke-width="2.6" stroke-linecap="round"/><path d="M12 0C3 9 21 17 12 28C3 39 21 47 12 58C3 69 21 77 12 88C5 97 17 104 12 118" fill="none" stroke="rgba(255,255,255,.45)" stroke-width=".9" stroke-linecap="round"/></svg>' +
         '</div></div>';
-        '<svg class="bsvg" viewBox="0 0 100 128" aria-hidden="true">' +
-          '<path class="bfill" d="M50 2C77 2 98 22 98 50C98 78 74 102 58 112L50 114L42 112C26 102 2 78 2 50C2 22 23 2 50 2Z"/>' +
-          '<path d="M50 2C77 2 98 22 98 50C98 78 74 102 58 112L50 114L42 112C26 102 2 78 2 50C2 22 23 2 50 2Z" fill="url(#bgShade)"/>' +
-          '<path d="M50 2C77 2 98 22 98 50C98 78 74 102 58 112L50 114L42 112C26 102 2 78 2 50C2 22 23 2 50 2Z" fill="url(#bgBounce)"/>' +
-          '<path d="M50 2C77 2 98 22 98 50C98 78 74 102 58 112L50 114L42 112C26 102 2 78 2 50C2 22 23 2 50 2Z" fill="none" stroke="url(#bgRim)" stroke-width="2"/>' +
-          '<path d="M19 40C19 24 31 13 46 11" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="5" stroke-linecap="round"/>' +
-          '<ellipse cx="30" cy="27" rx="7" ry="4.6" transform="rotate(-38 30 27)" fill="rgba(255,255,255,.8)"/>' +
-          '<path class="bfill" d="M50 112C46 114 42 119 40 124C45 122 48 123 50 124C52 123 55 122 60 124C58 119 54 114 50 112Z"/>' +
-          '<path d="M50 112C46 114 42 119 40 124C45 122 48 123 50 124C52 123 55 122 60 124C58 119 54 114 50 112Z" fill="rgba(0,0,0,.28)"/>' +
-        '</svg><span>' + esc(name) + '</span></div><svg class="bstr" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true"><path d="M10 0C2 22 18 40 10 62C4 80 14 90 10 100" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.6" stroke-linecap="round"/></svg></div></div>';
       var self = this;
       el.addEventListener('pointerdown', function (e) { e.preventDefault(); self.userPop(name); });
       this.field.appendChild(el); this.balloons[name] = el;
     },
     addMelissa: function () {               // looks exactly like the others (no highlight)
       if (this.mel || this.story || !this.field) return;
-      this.mel = true; this.add('Melissa', Math.floor(Math.random() * COL.length), false);
+      this.mel = true; this.add('Melissa', Math.floor(Math.random() * PAL.length), false);
     },
     userPop: function (name) {
       if (this.balloons[name] == null || this.story) return;
