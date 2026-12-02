@@ -244,6 +244,12 @@
   window.LIVE = {
     onSlide: function (id) {
       if (!H) return;
+      // the Hurricane game and its story are played freely: bring everyone here once, then switch Auto off
+      if ((id === 'guessq' || id === 'guess') && H.auto) {
+        H.auto = false; H.syncN = (H.syncN || 0) + 1; save();
+        var ab = $('#autobtn'); if (ab) { ab.textContent = 'Auto: off'; ab.classList.remove('on'); }
+        D.toast('Auto-sync switched off for the hurricane game');
+      }
       if (id === 'join') renderPlayers();
       if (id === 'guess') renderGuessVotes();
       publishState();

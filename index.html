@@ -102,6 +102,22 @@ input[type=range]::-moz-range-thumb{width:2rem;height:2rem;border-radius:50%;bac
 .none{color:var(--mut);padding:2rem;text-align:center}
 .btn{margin-top:1.2rem;padding:.75rem 1.4rem;border-radius:99px;border:0;background:#fff;color:#0b0f1c;font-weight:700;cursor:pointer;font-size:.95rem}
 .btn.ghost{background:var(--glass);color:var(--fg);border:1px solid var(--bd)}
+/* story / news cards */
+.rev{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:clamp(1rem,3vw,3rem);align-items:center}
+.rev .rn{font-size:clamp(3.4rem,10vw,10rem);line-height:.95}
+.rev svg{width:clamp(4rem,9vw,8rem);display:block;margin-bottom:.6rem}
+.rev svg g{transform-origin:50px 50px;animation:spin 3s linear infinite}
+.news{display:flex;gap:.9rem;align-items:stretch;border-radius:1rem;overflow:hidden;background:var(--glass);border:1px solid var(--bd);text-decoration:none;color:inherit;margin-bottom:.8rem;transition:.25s}
+.news:hover{transform:translateX(6px);border-color:#fff}
+.news img{width:38%;object-fit:cover;object-position:top;flex:none;background:#fff}
+.news div{padding:.8rem .9rem .8rem 0;min-width:0}
+.news .src{display:block;font-size:.66rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--yel);margin-bottom:.3rem}
+.news b{font:700 clamp(.85rem,1.2vw,1.2rem) Manrope,sans-serif;line-height:1.25}
+.news small{display:block;color:var(--mut);margin-top:.3rem;font-size:.75rem;line-height:1.35}
+.btnrow{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1rem}
+.btn.ghost{background:var(--glass);color:var(--fg);border:1px solid var(--bd)}
+@keyframes pop{50%{transform:scale(1.06)}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 /* HUD */
 .hud{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.6rem clamp(.8rem,2.4vw,2rem) calc(.7rem + env(safe-area-inset-bottom));z-index:30;font-size:.75rem;color:var(--mut);background:linear-gradient(transparent,rgba(6,8,15,.85) 55%)}
 .hud button{background:var(--glass);border:1px solid var(--bd);color:var(--fg);border-radius:99px;min-width:2.8rem;height:2.8rem;cursor:pointer;backdrop-filter:blur(10px);display:grid;place-items:center}
