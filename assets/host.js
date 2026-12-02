@@ -16,7 +16,8 @@
   if (H && (!H.code || Date.now() - H.ts > 12 * 3600e3)) H = null;
   function save() { if (!H) return; H.ts = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(H)); } catch (e) {} }
 
-  var net = null, status = 'connecting', base = '', hbTimer = null, started = false;
+  var net = null, status = 'connecting', base = '', hbTimer = null, started = false, probeRes = [null, null, null], lastErr = '', retryT = null;
+  var BNAMES = ['HiveMQ', 'EMQX', 'Mosquitto'];
   var G = { };        // guess: votes live in H.votes
   var QS = { phase: 'idle', idx: 0, opts: [], t0: 0, dur: 20000, ans: {}, timer: null, counts: {} };
 
@@ -116,10 +117,15 @@
 
   /* ---------- connection ---------- */
   async function init() {
+    clearTimeout(retryT);
+    try { await init2(); } catch (e) { console.error(e); status = 'nobroker'; lastErr = String(e && e.message || e); renderJoin(); }
+  }
+  async function init2() {
+    if (!H) { status = 'probing'; probeRes = [null, null, null]; }
     renderJoin();
     if (!H) {
-      var idx = await LL.findBroker();
-      if (idx < 0) { status = 'nobroker'; renderJoin(); return; }
+      var idx = await LL.findBroker(function (i, ok) { probeRes[i] = ok; renderStatus(); });
+      if (idx < 0) { status = 'nobroker'; renderJoin(); retryT = setTimeout(init, 15000); return; }
       H = { code: LL.newCode(idx), players: {}, votes: {}, gGen: 0, gRev: false, qGen: 0, ts: Date.now() };
       save();
     }
@@ -133,7 +139,7 @@
     status = 'connecting'; renderJoin();
     net = LL.connect({
       url: LL.brokerFor(H.code), clientId: 'h-' + H.code + '-' + LL.rid(5), subs: [base + '/up/+'],
-      onStatus: function (s) { status = s; renderStatus(); },
+      onStatus: function (s, err) { status = s; if (err) lastErr = String(err).slice(0, 80); renderStatus(); },
       onUp: function () { publishState(); pubAll(); },
       onMessage: onMessage
     });
@@ -157,13 +163,19 @@
   }
   var rendered = {};
   function renderJoin() {
+    try { renderJoin2(); } catch (e) {
+      console.error(e); var r0 = $('#joinroot');
+      if (r0) r0.innerHTML = '<div class="jn-warn">Join screen error: ' + esc(e.message || e) + '. The session code is <b>' + (H ? esc(H.code) : '…') + '</b> — players can type it at play.html.</div>';
+    }
+  }
+  function renderJoin2() {
     var root = $('#joinroot'); if (!root) return;
     var url = H ? joinUrl() : '';
     var nonweb = /^file:/.test(location.protocol) || /^(localhost|127\.|0\.0\.0\.0)/.test(location.hostname);
     var show = url.replace(/^https?:\/\//, '').replace(/\?c=.*/, '');
     root.innerHTML =
       '<div class="jn-l">' +
-        '<div class="jn-st" id="jnst"></div>' +
+        '<div class="jn-st" id="jnst"></div><div class="jn-diag" id="jndiag"></div>' +
         '<div class="jn-mid">' +
           '<div class="jn-qr">' + (H ? qrSvg(url) : '<div class="jn-wait">' + (status === 'nobroker' ? 'Can’t reach the live server from this network.' : 'Starting…') + '</div>') + '</div>' +
           '<div class="jn-col"><div class="jn-lbl">Code</div><div class="jn-code" aria-label="Session code">' + (H ? H.code.split('').map(function (c) { return '<b>' + c + '</b>'; }).join('') : '<b>·</b><b>·</b><b>·</b><b>·</b><b>·</b>') + '</div>' +
@@ -186,9 +198,20 @@
   }
   function renderStatus() {
     var el = $('#jnst'); if (!el) return;
-    var map = { up: ['ok', 'Live'], retry: ['wait', 'Reconnecting…'], down: ['wait', 'Reconnecting…'], connecting: ['wait', 'Connecting…'], nobroker: ['bad', 'Server unreachable'], nolib: ['bad', 'Live library missing'] };
+    var map = { up: ['ok', 'Live'], retry: ['wait', 'Reconnecting…'], down: ['wait', 'Reconnecting…'], connecting: ['wait', 'Connecting…'], probing: ['wait', 'Looking for a live server…'], nobroker: ['bad', 'Server unreachable — retrying'], nolib: ['bad', 'Live library missing'] };
     var s = map[status] || map.connecting;
     el.innerHTML = '<span class="dot ' + s[0] + '"></span>' + s[1];
+    var d = $('#jndiag');
+    if (d) {
+      var txt = '';
+      if (status === 'probing' || status === 'nobroker') {
+        txt = BNAMES.map(function (n, i) { return n + ' ' + (probeRes[i] === null ? '…' : probeRes[i] ? '✓' : '✗'); }).join(' · ');
+        if (status === 'nobroker') txt += ' — this network may block live connections; try Wi-Fi/hotspot, or retry.';
+      } else if (H) {
+        txt = 'Server: ' + (LL.forced ? 'custom' : BNAMES[LL.idxOf(H.code)]) + (status !== 'up' && lastErr ? ' · ' + lastErr : '');
+      }
+      d.textContent = txt;
+    }
     badge();
   }
   function renderPlayers() {

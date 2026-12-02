@@ -68,3 +68,5 @@
 .fx span{display:block;font-size:clamp(2rem,5vw,4rem)}
 .fx small{display:block;font-size:.7rem;color:#fff;background:rgba(0,0,0,.5);padding:.1rem .5rem;border-radius:99px}
 @keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}10%{opacity:1;transform:translateY(-2rem) scale(1.1)}100%{transform:translateY(-70vh) scale(1) rotate(8deg);opacity:0}}
+
+.jn-diag{font-size:.74rem;color:var(--mut);max-width:34rem;line-height:1.4}

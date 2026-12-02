@@ -46,28 +46,35 @@
     });
   }
   // Returns the index of the first reachable broker, or -1.
-  async function findBroker() {
+  // All brokers are probed in parallel (max ~5s); the first reachable one in list order wins.
+  async function findBroker(onProgress) {
     if (forced) return 0;
-    for (var i = 0; i < BROKERS.length; i++) { if (await probe(BROKERS[i], 6000)) return i; }
+    var res = await Promise.all(BROKERS.map(function (u, i) {
+      return probe(u, 5000).then(function (ok) { if (onProgress) onProgress(i, ok); return ok; });
+    }));
+    for (var i = 0; i < res.length; i++) if (res[i]) return i;
     return -1;
   }
 
   // Resilient connection: auto-reconnect forever, resubscribe on every (re)connect.
   function connect(o) {
     if (typeof mqtt === 'undefined') { o.onStatus && o.onStatus('nolib'); return null; }
+    var ended = false;
     var c = mqtt.connect(o.url, {
       clientId: o.clientId, clean: true, keepalive: 20,
       reconnectPeriod: 1500, connectTimeout: 8000, resubscribe: true
     });
     c.on('connect', function () {
+      if (ended) return;
       (o.subs || []).forEach(function (t) { c.subscribe(t, { qos: 0 }); });
       o.onStatus && o.onStatus('up');
       o.onUp && o.onUp();
     });
-    c.on('reconnect', function () { o.onStatus && o.onStatus('retry'); });
-    c.on('offline', function () { o.onStatus && o.onStatus('down'); });
-    c.on('close', function () { o.onStatus && o.onStatus('down'); });
-    c.on('error', function () { o.onStatus && o.onStatus('down'); });
+    // Events from a client we closed on purpose must never touch the UI state.
+    c.on('reconnect', function () { if (!ended && o.onStatus) o.onStatus('retry'); });
+    c.on('offline', function () { if (!ended && o.onStatus) o.onStatus('down'); });
+    c.on('close', function () { if (!ended && o.onStatus) o.onStatus('down'); });
+    c.on('error', function (e) { if (!ended && o.onStatus) o.onStatus('down', e && e.message); });
     c.on('message', function (t, m) {
       var j; try { j = JSON.parse(m.toString()); } catch (e) { return; }
       o.onMessage && o.onMessage(t, j);
@@ -75,7 +82,7 @@
     return {
       c: c,
       pub: function (t, j, retain) { try { c.publish(t, JSON.stringify(j), { qos: 0, retain: !!retain }); } catch (e) {} },
-      end: function () { try { c.end(true); } catch (e) {} },
+      end: function () { ended = true; try { c.end(true); } catch (e) {} },
       connected: function () { return c.connected; }
     };
   }
