@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Asia Summit 2026 – Team Debrief</title>
+<style>
+:root{--bg:#0b0d17;--fg:#f2f4ff;--mut:#9aa3c7;--a:#7c5cff;--b:#00d4ff;--c:#ff5ca8;--card:rgba(255,255,255,.06);--bd:rgba(255,255,255,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+body:before,body:after{content:"";position:fixed;width:60vmax;height:60vmax;border-radius:50%;filter:blur(120px);opacity:.28;z-index:0;pointer-events:none}
+body:before{background:var(--a);top:-25vmax;left:-15vmax}
+body:after{background:var(--b);bottom:-30vmax;right:-20vmax;opacity:.2}
+.deck{position:relative;z-index:1;height:100%}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:6vh 8vw;opacity:0;transform:translateY(24px) scale(.99);pointer-events:none;transition:opacity .5s,transform .5s}
+.slide.on{opacity:1;transform:none;pointer-events:auto}
+.tag{display:inline-block;font-size:clamp(11px,1.1vw,15px);letter-spacing:.2em;text-transform:uppercase;color:var(--b);font-weight:600;margin-bottom:2.2vh}
+h1{font-size:clamp(40px,8vw,120px);line-height:.98;font-weight:800;letter-spacing:-.03em}
+h2{font-size:clamp(30px,4.6vw,68px);line-height:1.05;font-weight:800;letter-spacing:-.02em;margin-bottom:3vh}
+.g{background:linear-gradient(90deg,var(--a),var(--b),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+p.lead{font-size:clamp(16px,1.9vw,28px);color:var(--mut);max-width:44ch;margin-top:3vh;line-height:1.4}
+.meta{margin-top:5vh;display:flex;gap:1.2vw;flex-wrap:wrap}
+.chip{padding:.7vh 1.2vw;border:1px solid var(--bd);border-radius:99px;background:var(--card);font-size:clamp(12px,1.2vw,18px);color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6vw}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:3vh 1.8vw;backdrop-filter:blur(12px)}
+.card .n{font-size:clamp(12px,1.1vw,16px);letter-spacing:.15em;color:var(--c);font-weight:700}
+.card h3{font-size:clamp(20px,2.4vw,36px);line-height:1.1;margin:1.4vh 0;font-weight:700}
+.card p{font-size:clamp(14px,1.35vw,20px);color:var(--mut);line-height:1.4}
+.big{display:grid;grid-template-columns:1.1fr 1fr;gap:4vw;align-items:center}
+.big .num{font-size:clamp(90px,18vw,280px);font-weight:900;line-height:.85;letter-spacing:-.05em}
+.pts{list-style:none;display:grid;gap:2vh}
+.pts li{font-size:clamp(16px,2vw,30px);line-height:1.3;padding-left:1.6em;position:relative}
+.pts li:before{content:"";position:absolute;left:0;top:.5em;width:.7em;height:.7em;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--b))}
+.pts small{display:block;color:var(--mut);font-size:.65em;margin-top:.3vh}
+.for{margin-top:3.5vh;padding:2vh 1.6vw;border-left:4px solid var(--a);background:var(--card);border-radius:0 14px 14px 0;font-size:clamp(14px,1.6vw,24px)}
+.for b{color:var(--b)}
+.bar{position:fixed;left:0;top:0;height:4px;background:linear-gradient(90deg,var(--a),var(--b),var(--c));z-index:5;transition:width .4s}
+.hud{position:fixed;bottom:2.5vh;left:0;right:0;display:flex;justify-content:space-between;padding:0 4vw;z-index:5;font-size:12px;color:var(--mut);letter-spacing:.1em}
+.hud button{background:var(--card);border:1px solid var(--bd);color:var(--fg);border-radius:99px;padding:.8vh 1.2vw;cursor:pointer;font:inherit}
+.timer{font-variant-numeric:tabular-nums}
+@media(max-width:800px){.grid,.big{grid-template-columns:1fr}.slide{overflow:auto;justify-content:flex-start;padding-top:8vh}}
+</style>
+</head>
+<body>
+<div class="bar" id="bar"></div>
+<main class="deck" id="deck">
+
+<!-- 1 Title -->
+<section class="slide on">
+  <span class="tag">Team Debrief · 5 min</span>
+  <h1>AI Asia<br><span class="g">Summit 2026</span></h1>
+  <p class="lead">“AI the Multiplier” — what I learned and what we can use.</p>
+  <div class="meta"><span class="chip">12 Nov 2026</span><span class="chip">Cinnamon Grand, Colombo</span><span class="chip">SLASSCOM</span></div>
+</section>
+
+<!-- 2 Summit at a glance -->
+<section class="slide">
+  <span class="tag">0:30 · The event</span>
+  <h2>Sri Lanka’s <span class="g">AI engine</span></h2>
+  <div class="grid">
+    <div class="card"><div class="n">SINCE</div><h3>2018</h3><p>Sri Lanka’s #1 AI summit</p></div>
+    <div class="card"><div class="n">PEOPLE</div><h3>1000+</h3><p>Participants from across the ecosystem</p></div>
+    <div class="card"><div class="n">VOICES</div><h3>30+</h3><p>Global speakers, 6 thematic pillars</p></div>
+  </div>
+  <div class="for"><b>Theme:</b> AI is a multiplier — it amplifies whatever strategy, data and culture you already have.</div>
+</section>
+
+<!-- 3 Takeaway 1 -->
+<section class="slide">
+  <span class="tag">Takeaway 1 · 1:00</span>
+  <div class="big">
+    <div><div class="num g">ROI</div></div>
+    <div>
+      <h2>Beyond the hype: <span class="g">cost &amp; governance</span></h2>
+      <ul class="pts">
+        <li>AI FinOps — track what AI really costs<small>Pillars 01–02: infrastructure, SLMs, implementation cost</small></li>
+        <li>Small Language Models can beat “biggest model” on cost</li>
+        <li>Governance is how adoption becomes sustainable</li>
+      </ul>
+    </div>
+  </div>
+  <div class="for"><b>For us:</b> measure cost per use-case, pick the smallest model that does the job.</div>
+</section>
+
+<!-- 4 Takeaway 2 -->
+<section class="slide">
+  <span class="tag">Takeaway 2 · 1:00</span>
+  <div class="big">
+    <div><div class="num g">Agents</div></div>
+    <div>
+      <h2>The <span class="g">Agentic Age</span></h2>
+      <ul class="pts">
+        <li>From prompting → autonomous agents<small>Pillar 03: frontier tech</small></li>
+        <li>Multi-agent systems split work between specialists</li>
+        <li>Humans move from doing to supervising</li>
+      </ul>
+    </div>
+  </div>
+  <div class="for"><b>For us:</b> find one repetitive workflow an agent could own end-to-end.</div>
+</section>
+
+<!-- 5 Takeaway 3 -->
+<section class="slide">
+  <span class="tag">Takeaway 3 · 1:00</span>
+  <div class="big">
+    <div><div class="num g">People</div></div>
+    <div>
+      <h2>Build an <span class="g">AI-ready culture</span></h2>
+      <ul class="pts">
+        <li>Workforce transformation over replacement<small>Pillar 04: human systems</small></li>
+        <li>Responsible AI as a default, not an afterthought</li>
+        <li>Human-AI collaboration is the new team skill</li>
+      </ul>
+    </div>
+  </div>
+  <div class="for"><b>For us:</b> share prompts, tools and wins openly — learn as a team.</div>
+</section>
+
+<!-- 6 Pillars overview -->
+<section class="slide">
+  <span class="tag">Also on the agenda</span>
+  <h2>Six pillars, <span class="g">one direction</span></h2>
+  <div class="grid">
+    <div class="card"><div class="n">01</div><h3>Economics of AI</h3><p>Infrastructure, SLMs, ROI</p></div>
+    <div class="card"><div class="n">05</div><h3>The Next Frontier</h3><p>Digital sovereignty, 2027+</p></div>
+    <div class="card"><div class="n">06</div><h3>Industry Breakouts</h3><p>Finance, Healthcare, Manufacturing</p></div>
+  </div>
+</section>
+
+<!-- 7 Action -->
+<section class="slide">
+  <span class="tag">Try this week · 1:00</span>
+  <h2>Three things <span class="g">we can do now</span></h2>
+  <ul class="pts">
+    <li>Pick <b>one</b> workflow to automate or assist with AI</li>
+    <li>Track its cost &amp; time saved — prove the ROI</li>
+    <li>Share what worked in our team channel on Friday</li>
+  </ul>
+</section>
+
+<!-- 8 Close -->
+<section class="slide">
+  <span class="tag">0:30 · Close</span>
+  <h1>AI is a <span class="g">multiplier.</span></h1>
+  <p class="lead">Questions? I’ll share notes and links after. Thank you.</p>
+</section>
+
+</main>
+<div class="hud"><span class="timer" id="t">0:00</span><span id="c">1 / 8</span><span><button id="p">◀</button> <button id="n">▶</button></span></div>
+<script>
+const s=[...document.querySelectorAll('.slide')];let i=0,t0=null;
+const bar=document.getElementById('bar'),c=document.getElementById('c');
+function go(k){i=Math.max(0,Math.min(s.length-1,k));s.forEach((e,j)=>e.classList.toggle('on',j===i));bar.style.width=((i+1)/s.length*100)+'%';c.textContent=(i+1)+' / '+s.length;if(!t0&&i>0)t0=Date.now();}
+document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(i+1)}if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(i-1)}if(e.key==='f')document.documentElement.requestFullscreen?.()});
+document.getElementById('n').onclick=()=>go(i+1);document.getElementById('p').onclick=()=>go(i-1);
+let x0;document.addEventListener('touchstart',e=>x0=e.touches[0].clientX);document.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)go(i+(d<0?1:-1))});
+setInterval(()=>{if(!t0)return;const d=Math.floor((Date.now()-t0)/1000);document.getElementById('t').textContent=Math.floor(d/60)+':'+String(d%60).padStart(2,'0')},500);
+go(0);
+</script>
+</body>
+</html>
